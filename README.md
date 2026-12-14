@@ -4,6 +4,8 @@ An interactive, illustrated English course for Arabic speakers, starting at CEFR
 
 دورة إنجليزية تفاعلية بالصور والألوان للناطقين بالعربية، تبدأ من المستوى A1.
 
+**Open it:** https://hussenfadhel.github.io/visual-english-path/
+
 ## What's inside
 
 - A roadmap of the six CEFR levels and a 10-unit A1 plan
