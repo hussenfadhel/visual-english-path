@@ -1,0 +1,22 @@
+# Visual English path
+
+An interactive, illustrated English course for Arabic speakers, starting at CEFR level A1.
+
+دورة إنجليزية تفاعلية بالصور والألوان للناطقين بالعربية، تبدأ من المستوى A1.
+
+## What's inside
+
+- A roadmap of the six CEFR levels and a 10-unit A1 plan
+- A quick A1 check that shows which units you can skip
+- Lesson 1: am / is / are, with animations, colour-coded sentences, exercises, a role-play and a scored test
+- A progress record with recurring mistakes and spaced review dates (1, 3, 7, 14 and 30 days)
+
+## Run it
+
+Open `index.html` in any modern browser. It is a single file with no build step.
+
+## Notes for this hosted version
+
+- Progress is saved in the browser you use (localStorage), so each device keeps its own record.
+- Audio uses the browser's built-in English voice.
+- Claude feedback on writing and the speaking check work only in the Claude artifact version of the page. Here the page uses simpler built-in checks.

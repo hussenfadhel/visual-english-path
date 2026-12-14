@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual English path</title>
+<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through a visual lesson on am, is and are with colour-coded sentences, animations, drag-and-drop sentence building, translation, a chat role-play and a scored quiz. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111318);--ink:light-dark(#15171c,#eceef3);--mute:light-dark(#596070,#a4aab7);
+--sf:light-dark(#f2f4f7,#1a1d25);--ln:light-dark(#dce0e7,#2e333e);--board:#1f2b3a;--chalk:#f4f1e8;
+--s:#2563eb;--v:#dc2626;--o:#15803d;--adj:#9333ea;--adv:#c2410c;--prep:#64748b;--aux:#eab308;
+--s-t:light-dark(#1d4ed8,#93b4ff);--v-t:light-dark(#c81e1e,#ff9494);--o-t:light-dark(#15803d,#78dfa5);--adj-t:light-dark(#8b2fd6,#d6a6ff);--adv-t:light-dark(#c2410c,#ffad78);--prep-t:light-dark(#556070,#b8bfcb);--aux-t:light-dark(#9a6206,#f4cf4c);
+--ok:light-dark(#e3f6ea,#10301f);--okI:light-dark(#0e6a3a,#93e6b6);--bad:light-dark(#fdeaee,#3b1820);--badI:light-dark(#a3182b,#ffb3be);--hi:light-dark(#fff3bf,#3a3313)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0 0 .45em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,32px);font-weight:700;margin-top:1.2em}
+h2:first-child{margin-top:0}
+h3{font-size:20px;font-weight:700;margin-top:1.5em}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-inline-start:1.3em}
+a{color:inherit}
+svg{display:block;max-width:100%}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",sans-serif}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.narrow{max-width:780px}
+.alt{background:var(--sf)}
+.board{background:var(--board);color:var(--chalk);color-scheme:dark}
+.lead{font-size:18px;color:var(--mute);max-width:64ch}
+.board .lead{color:#cfd6e0}
+.note{color:var(--mute);font-size:15px}
+.lab{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:.2em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--ln)}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px max(5vw,16px);max-width:1280px;margin-inline:auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 20px/1 "Baloo Bhaijaan 2",sans-serif;text-decoration:none;margin-inline-end:auto}
+.lvl{font:800 14px/1 "Baloo Bhaijaan 2",sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:6px 8px 4px}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--mute)}
+.tabs a[aria-current=page]{background:var(--sf);color:var(--ink)}
+.due{width:9px;height:9px;border-radius:50%;background:var(--v)}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
+button:disabled{opacity:.45;cursor:default}
+.ghost{background:transparent;color:var(--ink)}
+.board button,.board .btn{border-color:var(--chalk);background:var(--chalk);color:var(--board)}
+.board .ghost{background:transparent;color:var(--chalk)}
+.big{font-size:18px;padding:12px 22px}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.spk svg,.mic svg{width:20px;height:20px}
+.sm{min-height:36px;min-width:36px;padding:4px 8px;border-radius:10px}
+body.noaudio .spk{display:none}
+body:not(.ai) .needai{display:none!important}
+input[type=text],textarea{font-size:16px;line-height:1.5;font-family:inherit;width:100%;padding:10px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input.en,textarea.en{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}
+/* grammar colours */
+.chip{display:inline-flex;align-items:center;padding:3px 12px 1px;border-radius:10px;font:600 20px/1.5 "Baloo Bhaijaan 2",sans-serif;background:var(--sf);color:var(--ink);border:2px solid var(--ln);direction:ltr;white-space:nowrap}
+.board .chip:not(.s):not(.v):not(.o):not(.adj):not(.adv):not(.prep):not(.aux){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:var(--chalk)}
+.chip.s{background:var(--s);border-color:var(--s);color:#fff}.chip.v{background:var(--v);border-color:var(--v);color:#fff}.chip.o{background:var(--o);border-color:var(--o);color:#fff}.chip.adj{background:var(--adj);border-color:var(--adj);color:#fff}.chip.adv{background:var(--adv);border-color:var(--adv);color:#fff}.chip.prep{background:var(--prep);border-color:var(--prep);color:#fff}.chip.aux{background:var(--aux);border-color:var(--aux);color:#1c1700}
+.g{font-weight:700;text-decoration:underline 3px;text-underline-offset:5px}
+.g.s{color:var(--s-t)}.g.v{color:var(--v-t)}.g.o{color:var(--o-t)}.g.adj{color:var(--adj-t)}.g.adv{color:var(--adv-t)}.g.prep{color:var(--prep-t)}.g.aux{color:var(--aux-t)}
+.sent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;min-height:52px}
+.punct{font:700 24px/1 "Baloo Bhaijaan 2",sans-serif}
+.plus{font-weight:700;color:var(--mute)}
+.slot{display:inline-block;min-width:76px;height:40px;border:2px dashed currentColor;border-radius:10px;opacity:.6}
+@keyframes drop{0%{transform:translateY(-70px) rotate(-10deg);opacity:0}70%{transform:translateY(6px)}100%{transform:none;opacity:1}}
+.drop{animation:drop .75s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.pop{animation:pop .4s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* roadmap */
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.mix{margin-top:22px;max-width:420px}
+.mixbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:rgba(255,255,255,.15)}
+.mixbar i{display:block;background:var(--chalk)}
+.mixlab{display:flex;justify-content:space-between;font-size:14px;color:#cfd6e0;margin-top:4px}
+.units{list-style:none;padding:0;display:grid;gap:10px;counter-reset:u}
+.unit{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--ln);border-radius:16px}
+.unit.cur{border-color:var(--ink);background:var(--sf)}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 18px/1 "Baloo Bhaijaan 2",sans-serif;background:var(--sf);border:2px solid var(--ln)}
+.unit.cur .num,.unit.mastered .num{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.unit h3{margin:0;font-size:18px}
+.unit .ex{margin:2px 0 0;font-size:17px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sf);border:1px solid var(--ln);white-space:nowrap}
+.badge.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.badge.okb{background:var(--ok);color:var(--okI);border-color:transparent}
+.badge.badb{background:var(--bad);color:var(--badI);border-color:transparent}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.lv{background:var(--bg);border:2px solid var(--ln);border-radius:18px;padding:18px}
+.lv.cur{border-color:var(--ink)}
+.lv .code{font:800 34px/1 "Baloo Bhaijaan 2",sans-serif}
+.lv .nm{font-weight:600;margin-bottom:.6em}
+.lv .fx{font-size:14.5px;color:var(--mute)}
+.lv .mixbar{background:var(--sf);border:1px solid var(--ln);height:10px}
+.lv .mixbar i{background:var(--ink)}
+.lv .mixlab{color:var(--mute);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:10px 18px}
+.key div{display:flex;align-items:center;gap:8px}
+/* lesson */
+.lhead .kick{color:#cfd6e0;margin-bottom:.2em}
+.stepper{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 10px;margin-top:14px}
+.stepper button{flex:none;min-height:40px;padding:4px 14px;border-radius:999px;font-size:15px;background:transparent;color:var(--chalk);border:2px solid rgba(255,255,255,.3)}
+.stepper button.seen{border-color:rgba(255,255,255,.7)}
+.stepper button[aria-selected=true]{background:var(--chalk);color:var(--board);border-color:var(--chalk)}
+.pbar{height:8px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:currentColor;transition:width .4s}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.can li{margin-bottom:.5em}
+.pic{margin:0;background:var(--board);border-radius:22px;padding:20px;color:var(--chalk);color-scheme:dark;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:8px}
+.bubble{background:#fff;color:#15171c;border-radius:18px;padding:12px 14px;display:grid;gap:8px;align-self:start;margin-top:10px;color-scheme:light}
+.bubble .sent{min-height:0;gap:6px}
+.bubble .chip{font-size:17px;padding:2px 9px 0}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:1.2em}
+.card{border:2px solid var(--ln);border-radius:18px;padding:18px}
+.bigline{font:700 28px/1.4 "Baloo Bhaijaan 2",sans-serif;margin:.2em 0 .4em}
+.gapq{display:inline-block;min-width:60px;border-bottom:3px dashed var(--v-t);color:var(--v-t);text-align:center}
+.why{background:var(--hi);border-radius:14px;padding:14px 16px}
+.bridge{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:1em 0 1.4em;text-align:center}
+.bridge .end{border:2px solid var(--ln);border-radius:14px;padding:10px}
+.bridge .mid{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bridge svg{width:150px}
+.demo{border-radius:22px;padding:clamp(18px,3vw,30px)}
+.bigar{font:700 26px/1.4 "IBM Plex Sans Arabic",sans-serif;margin-bottom:.6em}
+.demo .sent{font-size:22px;margin-bottom:16px}
+.bnote{margin:12px 0 0;min-height:1.7em;color:#e6e2d6}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dbtn{width:100%;flex-direction:column;background:var(--sf);color:var(--ink);border:2px solid var(--ln);border-radius:18px;padding:12px 8px;gap:6px}
+.dbtn:hover{border-color:var(--ink)}
+.dbtn svg{width:100%;max-width:170px}
+.dl{font-size:15px;font-weight:600}
+.dex{font-size:15px;color:var(--mute)}
+.placed{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 0;min-height:44px}
+.placed .chip{font-size:16px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;padding:12px;border:2px dashed var(--ln);border-radius:16px;min-height:64px}
+.pick{cursor:pointer;min-height:44px}
+.pick.sel{outline:3px solid var(--ink);outline-offset:2px}
+.pats{display:grid;gap:12px}
+.pat{border:2px solid var(--ln);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.pat .pl{font-weight:700}
+.pat .chip{font-size:17px}
+.pat .ex{font-size:20px;margin:0}
+.tf{border-radius:22px;padding:clamp(18px,3vw,30px)}
+.tf .sent{font-size:24px;min-height:60px}
+.tf .chip{font-size:24px}
+.ctr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ctr div{border:2px solid var(--ln);border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;direction:ltr;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:17px}
+.ctr b{color:var(--v-t)}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ctx .card h3{margin-top:0}
+.line{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--ln)}
+.line:first-of-type{border-top:0}
+.line .en{font-size:19px;display:block}
+.line .tr{display:block;color:var(--mute);font-size:15px}
+.lr{display:grid;gap:14px}
+.lri{border:2px solid var(--ln);border-radius:18px;padding:16px}
+.syl{display:flex;flex-wrap:wrap;gap:4px 10px;direction:ltr;align-items:flex-end;margin:6px 0 10px}
+.syl span{display:flex;flex-direction:column;align-items:center;font:600 22px/1.2 "Baloo Bhaijaan 2",sans-serif}
+.syl i{display:block;border-radius:50%;background:currentColor;margin-bottom:6px}
+.syl .k0 i{width:7px;height:7px;opacity:.35}.syl .k1 i{width:11px;height:11px;opacity:.6}.syl .k2 i{width:18px;height:18px}
+.syl .k2{color:var(--v-t)}
+.syl .gapw{width:10px}
+.heard{direction:ltr;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px;min-height:1.5em}
+.heard .hit{color:var(--okI);font-weight:700}.heard .miss{color:var(--badI);text-decoration:line-through}
+.mic.live{background:var(--v);border-color:var(--v);color:#fff}
+.mics{display:none}body.mic .mics{display:inline-flex}body.mic .nomic{display:none}
+.errs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.err{border:2px solid var(--ln);border-radius:18px;padding:16px;display:grid;gap:8px;align-content:start}
+.xbad{font:600 21px/1.4 "Baloo Bhaijaan 2",sans-serif;direction:ltr;text-align:left;color:var(--badI);text-decoration:line-through 2px;margin:0}
+.xgood{font:600 21px/1.4 "Baloo Bhaijaan 2",sans-serif;direction:ltr;text-align:left}
+.xl{font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;justify-self:start}
+.xl.n{background:var(--bad);color:var(--badI)}.xl.y{background:var(--ok);color:var(--okI)}
+.items{display:grid;gap:14px;counter-reset:it}
+.item{border:2px solid var(--ln);border-radius:18px;padding:16px}
+.q{font-size:20px;margin-bottom:.5em}
+.q.en{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:22px;text-align:left}
+.blank{display:inline-block;min-width:60px;border-bottom:3px solid var(--v-t);text-align:center;color:transparent}
+.hint{color:var(--mute);margin-bottom:.6em}
+.hint.bigh{font-size:21px;color:var(--ink);font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}
+.opt{background:var(--bg);color:var(--ink);border-color:var(--ln);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:19px;min-width:72px}
+.opt.right{background:var(--ok);border-color:var(--okI);color:var(--okI);opacity:1}
+.opt.wrong{background:var(--bad);border-color:var(--badI);color:var(--badI);opacity:1}
+.fb{margin:10px 0 0;padding:0;border-radius:12px;min-height:0}
+.fb.ok,.fb.bad,.fb.info{padding:10px 14px}
+.fb.ok{background:var(--ok);color:var(--okI)}.fb.bad{background:var(--bad);color:var(--badI)}.fb.info{background:var(--sf)}
+.fb .en{font-weight:700}
+.bline{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;min-height:60px;padding:10px;border-radius:14px;background:var(--sf);border:2px solid var(--ln);margin-bottom:10px;align-items:center}
+.bline:empty::before{content:"ضع الكلمات هنا";color:var(--mute);direction:rtl;width:100%;text-align:right}
+.chip.pk{cursor:pointer;min-height:44px}
+.chip.drag{opacity:.4}
+.strike{text-decoration:line-through 2px;color:var(--badI)}
+.ai-out{margin-top:10px}
+.aiv{border-radius:14px;padding:12px 14px;background:var(--sf);border:2px solid var(--ln)}
+.aiv.ok{border-color:var(--okI)}
+.aiv .sent{min-height:0;gap:6px;margin-bottom:.6em}
+.aiv .chip{font-size:17px}
+.chat{display:grid;gap:12px;margin-bottom:14px}
+.msg{display:flex;gap:10px;align-items:flex-end;direction:ltr}
+.msg.me{justify-content:flex-end}
+.av{width:44px;height:44px;border-radius:50%;background:var(--board);flex:none}
+.bub{max-width:min(520px,85%);border-radius:18px;padding:10px 14px;background:var(--sf);border:2px solid var(--ln)}
+.msg.me .bub{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bub .en{font-size:19px;margin:0;text-align:left}
+.bub .tr{margin:4px 0 0;color:var(--mute);font-size:15px;direction:rtl;text-align:right}
+.bub .spk{margin-top:6px}
+.reply{display:grid;gap:8px;direction:ltr}
+.reply .opt{justify-content:flex-start;text-align:left;width:100%}
+.mn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mn .card{text-align:center;display:grid;gap:6px;justify-items:center}
+.mn .card svg{max-width:180px;width:100%}
+.mn .card .chip{font-size:24px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.fc{perspective:900px;min-height:170px}
+.fci{position:relative;height:100%;min-height:170px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border-radius:18px}
+.fc.on .fci{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--ln);background:var(--bg);display:grid;align-content:center;justify-items:center;gap:6px;padding:12px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--sf)}
+.face .w{font:800 26px/1.1 "Baloo Bhaijaan 2",sans-serif}
+.face .x{font-size:15px;color:var(--mute)}
+.fc.known .face.front{border-color:var(--okI)}
+.fcb{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.fcb button{min-height:38px;padding:4px 10px;font-size:14px}
+.scene{border-radius:16px;overflow:hidden;max-width:520px;margin-bottom:12px}
+.res{display:grid;gap:14px}
+.score{font:800 clamp(44px,8vw,72px)/1 "Baloo Bhaijaan 2",sans-serif}
+.bars{display:grid;gap:10px}
+.brow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3em;gap:10px;align-items:center}
+.btrack{height:14px;border-radius:7px;background:var(--sf);border:1px solid var(--ln);overflow:hidden}
+.btrack i{display:block;height:100%;background:var(--ink)}
+.btrack i.w{background:var(--v)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:10px}
+.kpi{border:2px solid var(--ln);border-radius:18px;padding:16px}
+.kpi b{display:block;font:800 34px/1.1 "Baloo Bhaijaan 2",sans-serif}
+.kpi span{color:var(--mute);font-size:14px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.rung{border-radius:10px;border:2px solid var(--ln);padding:8px 4px;text-align:center;font:800 18px/1 "Baloo Bhaijaan 2",sans-serif;position:relative;overflow:hidden}
+.rung i{position:absolute;inset:0 auto 0 0;background:var(--hi);z-index:-1}
+.rung.cur{border-color:var(--ink)}
+.rung{isolation:isolate}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px}
+.pgrid .card h3{margin-top:0}
+.vocab{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
+.vocab .chip{font-size:16px}
+pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:14px;white-space:pre-wrap;direction:ltr;text-align:left;font:14px/1.6 ui-monospace,Consolas,monospace;max-height:360px;overflow:auto}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:2px solid var(--ln)}
+.empty{color:var(--mute)}
+.chk-q{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:26px;direction:ltr;text-align:left;margin:.4em 0 .6em}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.stairs{order:-1}}
+@media(max-width:600px){.doors,.mn{grid-template-columns:minmax(0,1fr)}.dbtn{flex-direction:row;justify-content:flex-start;text-align:right}.dbtn svg{width:110px;flex:none}.unit{grid-template-columns:40px minmax(0,1fr)}.unit .act{grid-column:2}.brow{grid-template-columns:minmax(0,1fr) 3em}.brow .btrack{grid-column:1/-1;grid-row:2}.ladder .rung{font-size:15px}.pic{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="bar">
+  <a class="brand" href="#roadmap"><span class="lvl en" id="lvlBadge">A1</span><span>رحلتي في الإنجليزية</span></a>
+  <nav class="tabs" aria-label="أقسام الصفحة">
+   <a href="#roadmap" data-v="roadmap">الخريطة</a>
+   <a href="#a1-check" data-v="a1-check">فحص A1</a>
+   <a href="#lesson-be" data-v="lesson-be">الدرس 1</a>
+   <a href="#progress" data-v="progress">تقدّمي <span class="due" id="dueDot" hidden title="مراجعة مستحقة"></span></a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<!-- ============ ROADMAP ============ -->
+<section id="v-roadmap" class="view">
+ <div class="band board">
+  <div class="in hgrid">
+   <div>
+    <p class="lead">مستواك الآن: <b class="en">A1</b> · مبتدئ</p>
+    <h1>من أول جملة إلى الطلاقة، درجة بعد درجة</h1>
+    <p class="lead">اخترت البدء من A1. كل درس يشرح فكرة واحدة بالصور والألوان، ثم يختبر استخدامك الحقيقي لها. لن تنتقل إلى المستوى التالي بمجرد إنهاء الدروس، بل عندما تثبت أنك تستخدم اللغة وحدك.</p>
+    <div class="row">
+     <a class="btn big" href="#lesson-be">ابدأ الدرس 1: <span class="en">am / is / are</span></a>
+     <a class="btn ghost" href="#a1-check">فحص A1 السريع</a>
+    </div>
+    <div class="mix" aria-label="نسبة العربية إلى الإنجليزية في شرح المستوى A1">
+     <div class="mixbar"><i style="width:70%"></i></div>
+     <div class="mixlab"><span>الشرح بالعربية 70%</span><span class="en">English 30%</span></div>
+    </div>
+   </div>
+   <div class="stairs" id="stairs"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>خطتك في المستوى A1</h2>
+   <p class="lead" id="recText">نقطة البداية هي الوحدة 1. إذا كنت تعرف بعض هذه الوحدات، خذ فحص A1 السريع (3 دقائق) وسنعلّم ما يمكنك تخطّيه.</p>
+   <ol class="units" id="units"></ol>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>المستويات الستة</h2>
+   <p class="lead">تزداد الإنجليزية في الشرح مع كل مستوى، حتى تفكّر وتكتب بها مباشرة.</p>
+   <div class="levels" id="levels"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>مفتاح الألوان، ثابت في كل الدروس</h2>
+   <p class="lead">كل لون وظيفة. عندما ترى الأحمر تعرف أنه الفعل، أينما جاء في الجملة.</p>
+   <div class="key" id="key"></div>
+   <p class="sent en" style="margin-top:18px" id="keyEx"></p>
+  </div>
+ </div>
+</section>
+
+<!-- ============ A1 CHECK ============ -->
+<section id="v-a1-check" class="view" hidden>
+ <div class="band">
+  <div class="in narrow">
+   <h1>فحص A1 السريع</h1>
+   <p class="lead">13 سؤالًا قصيرًا عن موضوعات A1. لا تخمّن: إذا لم تعرف، اختر «لا أعرف»، فهذا يجعل خطتك أدق. لن ترى الإجابات حتى تنتهي.</p>
+   <div id="chk"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ LESSON ============ -->
+<section id="v-lesson-be" class="view" hidden>
+ <div class="band board lhead" id="lhead">
+  <div class="in">
+   <p class="kick">المستوى A1 · الدرس 1</p>
+   <h1>الفعل المختفي: <span class="en">am / is / are</span></h1>
+   <div class="stepper" id="stepper" role="tablist" aria-label="أجزاء الدرس"></div>
+   <div class="pbar"><i id="lbar"></i></div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="in">
+
+  <!-- 0 objective -->
+  <div class="step" data-s="0">
+   <div class="two">
+    <div>
+     <h2>بعد هذا الدرس ستستطيع:</h2>
+     <ul class="can">
+      <li>أن تقول من أنت وماذا تعمل: <span class="en" data-g="I^s +'m^v a developer."></span></li>
+      <li>أن تختار <b class="en">am</b> أو <b class="en">is</b> أو <b class="en">are</b> بسرعة ودون تردد.</li>
+      <li>أن تنفي وتسأل: <span class="en" data-g="I^s +'m^v not^adv tired^adj."></span> · <span class="en" data-g="Are^v you^s ready^adj?"></span></li>
+      <li>أن تتجنب أشهر خطأ عند العرب: <span class="en strike">I student.</span></li>
+     </ul>
+     <p class="note">المدة: حوالي 25 دقيقة. يمكنك التوقف والعودة، فتقدّمك محفوظ.</p>
+    </div>
+    <figure class="pic" id="introPic"></figure>
+   </div>
+  </div>
+
+  <!-- 1 concept -->
+  <div class="step" data-s="1" hidden>
+   <h2>في العربية تكتمل الجملة دون فعل، أما في الإنجليزية فلا</h2>
+   <div class="compare">
+    <div class="card"><p class="lab">العربية</p><p class="bigline">أنا مهندس.</p><p>اسم + اسم = جملة كاملة. لا نحتاج فعلًا.</p></div>
+    <div class="card"><p class="lab">الإنجليزية</p><p class="bigline en">I <span class="gapq">?</span> an engineer.</p><p>هنا خانة فارغة. الإنجليزية لا تقبل جملة بلا فعل.</p></div>
+   </div>
+   <p><b>القاعدة الذهبية: كل جملة إنجليزية = فاعل + فعل.</b> إذا لم يكن في الجملة فعل حقيقي مثل يعمل أو يذهب أو يكتب، نضع فعل الكينونة <b class="en">be</b>، ومعناه تقريبًا «يكون».</p>
+   <p>في الحاضر له ثلاثة أشكال فقط: <span class="en g v">am</span> و<span class="en g v">is</span> و<span class="en g v">are</span>. فكّر فيه كأنه <b>جسر</b> يربط الشخص بالمعلومة عنه:</p>
+   <div class="bridge">
+    <div class="end"><p class="lab">مَن أو ماذا؟</p><span class="chip s">I / She / The server</span></div>
+    <div class="mid" id="bridgeSvg"></div>
+    <div class="end"><p class="lab">ماذا هو؟ كيف؟ أين؟</p><span class="en">a teacher · <span class="g adj">tired</span> · <span class="g prep">at</span> home</span></div>
+   </div>
+   <p class="why"><b>لماذا؟</b> الإنجليزية لغة ترتيب ثابت: موقع الكلمة يحدد وظيفتها، والفعل هو مركز الجملة. إذا حذفته تفككت الجملة، حتى لو فهمها السامع.</p>
+  </div>
+
+  <!-- 2 visual -->
+  <div class="step" data-s="2" hidden>
+   <h2>شاهد الجسر وهو يكمل الجملة</h2>
+   <p>الجملة العربية فوق والإنجليزية تحتها. اضغط «ضع الجسر» لترى ما ينقص.</p>
+   <div class="board demo">
+    <p class="bigar" id="brAr"></p>
+    <div class="sent en" id="brEn"></div>
+    <div class="row"><button type="button" id="brPlay">ضع الجسر</button><button type="button" class="ghost" id="brNext">مثال آخر</button><button type="button" class="ghost spk" id="brSay" data-say="">استمع</button></div>
+    <p class="bnote" id="brNote" aria-live="polite"></p>
+   </div>
+   <h2>من يأخذ ماذا؟</h2>
+   <p>ثلاثة أبواب، وكل فاعل يدخل بابًا واحدًا فقط.</p>
+   <div class="doors" id="doors"></div>
+   <h3>لعبة الفرز</h3>
+   <p>اضغط كلمة، ثم اضغط الباب المناسب لها.</p>
+   <div class="pool en" id="sortPool"></div>
+   <p class="fb" id="sortMsg" aria-live="polite"></p>
+  </div>
+
+  <!-- 3 pattern -->
+  <div class="step" data-s="3" hidden>
+   <h2>ثلاثة قوالب تكفيك</h2>
+   <div class="pats" id="pats"></div>
+   <h3>حرّك الجسر بنفسك</h3>
+   <p>نفس الكلمات، لكن تغيير موقع <span class="en g v">is</span> يغيّر المعنى من خبر إلى سؤال.</p>
+   <div class="board tf">
+    <div class="sent en" id="tf"></div>
+    <div class="row" style="margin-top:14px"><button type="button" data-tf="pos">جملة عادية</button><button type="button" class="ghost" data-tf="neg">نفي</button><button type="button" class="ghost" data-tf="q">سؤال</button><button type="button" class="ghost spk" id="tfSay" data-say="He is a teacher.">استمع</button></div>
+    <p class="bnote" id="tfNote" aria-live="polite"></p>
+   </div>
+   <p class="why" style="margin-top:14px"><b>لاحظ:</b> في العربية نسأل بإضافة «هل» أو برفع نبرة الصوت، ويبقى الترتيب كما هو. في الإنجليزية <b>نحرّك</b> الفعل إلى أول الجملة، فالموقع نفسه هو علامة السؤال.</p>
+   <h3>الاختصارات: هكذا يتكلم الناس فعلًا</h3>
+   <div class="ctr" id="ctr"></div>
+   <p class="note" style="margin-top:8px">لا توجد كلمة <span class="en strike">amn't</span>. قل: <span class="en" data-g="I^s +'m^v not^adv."></span></p>
+   <h3>الإجابات القصيرة</h3>
+   <div class="card">
+    <p class="en" style="font-size:20px;margin:0" data-g="Are^v you^s busy^adj? — Yes, I^s am^v. / No, I^s +'m^v not^adv."></p>
+    <p class="en" style="font-size:20px" data-g="Is^v it^s ready^adj? — Yes, it^s is^v. / No, it^s is^v +n't^adv."></p>
+    <p style="margin:0">لا تنهِ الجملة بالاختصار: قل <span class="en">Yes, I am.</span> وليس <span class="en strike">Yes, I'm.</span></p>
+   </div>
+  </div>
+
+  <!-- 4 examples -->
+  <div class="step" data-s="4" hidden>
+   <h2>أمثلة من حياتك</h2>
+   <p>اضغط زر الصوت لتسمع كل جملة. لاحظ أن كل جملة فيها جسر أحمر.</p>
+   <div class="ctx" id="ctx"></div>
+   <h2>اسمع، ثم قلها بصوتك</h2>
+   <p class="note"><span class="mics">عند الضغط على «قلها» يحوّل المتصفح كلامك إلى نص، ونقارن الكلمات فقط. هذا لا يقيس جودة النطق أو اللكنة.</span><span class="nomic">التعرّف على الكلام غير متاح في هذه النافذة. اسمع الجملة، ثم اقرأها بصوت عالٍ 3 مرات، وسجّل نفسك بهاتفك وقارن بالتسجيل.</span></p>
+   <p class="note">النقاط فوق المقاطع تُظهر النبر: النقطة الكبيرة هي المقطع الذي تضغط عليه بصوتك.</p>
+   <div class="lr" id="lr"></div>
+  </div>
+
+  <!-- 5 mistakes -->
+  <div class="step" data-s="5" hidden>
+   <h2>أخطاء يقع فيها العرب كثيرًا</h2>
+   <p>اقرأ الجملة الخاطئة وحاول أن تجد الخطأ بنفسك أولًا، ثم اكشف التصحيح.</p>
+   <div class="errs" id="errs"></div>
+  </div>
+
+  <!-- 6 exercises -->
+  <div class="step" data-s="6" hidden>
+   <h2>تمارين</h2>
+   <p>لن ترى الإجابة قبل أن تحاول. أخطاؤك تُسجّل لنعرف ما نراجعه معك.</p>
+   <h3>اختر الجسر الصحيح</h3>
+   <div class="items" id="exMC"></div>
+   <h3>رتّب الجملة</h3>
+   <p class="note">اضغط الكلمات بالترتيب أو اسحبها إلى السطر. انتبه: في كل سؤال كلمة زائدة.</p>
+   <div class="items" id="exBuild"></div>
+   <h3>صحّح الخطأ</h3>
+   <div class="items" id="exFix"></div>
+   <h3>ترجم إلى الإنجليزية</h3>
+   <p class="note">لا تترجم كلمة بكلمة. اسأل نفسك أولًا: أين الجسر؟</p>
+   <div class="items" id="exTr"></div>
+   <h3>ترجم إلى العربية</h3>
+   <div class="items" id="exTrAr"></div>
+  </div>
+
+  <!-- 7 conversation -->
+  <div class="step" data-s="7" hidden>
+   <h2>أول يوم في العمل</h2>
+   <p>لينا قائدة فريقك الجديد. اختر الرد الصحيح في كل مرة، وفي النهاية اكتب ردّك بنفسك.</p>
+   <div class="chat" id="chat" aria-live="polite"></div>
+   <div class="reply" id="reply"></div>
+   <p class="fb" id="cfb" aria-live="polite"></p>
+  </div>
+
+  <!-- 8 memory -->
+  <div class="step" data-s="8" hidden>
+   <h2>صورة تتذكرها</h2>
+   <div class="mn" id="mn"></div>
+   <p class="why" style="margin-top:14px"><b>جملة واحدة تحفظها:</b> لا جسر، لا جملة. كلما قلت جملة بلا فعل حقيقي، ضع <span class="en">am / is / are</span>.</p>
+   <h2>بطاقات الكلمات</h2>
+   <p>اضغط البطاقة لتقلبها. عندما تتذكر المعنى دون قلبها، اضغط «أعرفها».</p>
+   <div class="cards" id="cards"></div>
+  </div>
+
+  <!-- 9 test -->
+  <div class="step" data-s="9" hidden>
+   <h2>اختبار الاسترجاع</h2>
+   <div id="testIntro">
+    <p>11 سؤالًا: عشرة تُصحَّح فورًا، والأخير كتابة حرّة تصف فيها صورة. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p>
+    <p class="note">للإتقان تحتاج 8 من 10 على الأقل، ونجاحًا في مهمة الكتابة. بعدها نحدد مواعيد مراجعتك.</p>
+    <button type="button" class="big" id="testGo">ابدأ الاختبار</button>
+   </div>
+   <div id="testBox" hidden>
+    <div class="pbar"><i id="tbar"></i></div>
+    <p class="note" id="tcount" style="margin-top:8px"></p>
+    <div class="item" id="titem"></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="tnext" hidden>السؤال التالي</button></div>
+   </div>
+   <div id="testRes" hidden></div>
+  </div>
+
+  <div class="nav"><button type="button" class="ghost" id="prev">السابق</button><button type="button" id="next">التالي</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PROGRESS ============ -->
+<section id="v-progress" class="view" hidden>
+ <div class="band">
+  <div class="in">
+   <h1>سجلّ تقدّمي</h1>
+   <p class="lead" id="saveState">جارٍ تحميل تقدّمك…</p>
+   <div class="kpis" id="kpis"></div>
+   <h2>مستواك التقديري</h2>
+   <div class="ladder" id="ladder"></div>
+   <p class="note" id="ladderNote"></p>
+   <div class="pgrid">
+    <div class="card"><h3>مفاهيم أتقنتها</h3><ul id="pMast"></ul></div>
+    <div class="card"><h3>تحتاج تقوية</h3><ul id="pWeak"></ul></div>
+    <div class="card"><h3>أخطاؤك المتكررة</h3><div class="bars" id="pMist"></div></div>
+    <div class="card"><h3>مواعيد المراجعة</h3><div id="pRev"></div></div>
+    <div class="card"><h3>كلمات تعلّمتها</h3><div class="vocab" id="pVocab"></div></div>
+    <div class="card"><h3>نتائج الاختبارات</h3><div id="pTests"></div></div>
+   </div>
+   <h2>ملخص تنقله معك</h2>
+   <p>انسخه والصقه في محادثتك مع Claude ليبني الدرس التالي على مستواك الحقيقي.</p>
+   <pre id="pSum"></pre>
+   <div class="row"><button type="button" id="copySum">نسخ الملخص</button><span id="copyMsg" class="note" aria-live="polite"></span></div>
+   <div class="confirm"><button type="button" class="ghost" id="resetP">مسح كل التقدّم</button><span id="resetAsk" hidden>سيُمسح كل شيء ولا يمكن التراجع. <button type="button" id="resetYes">نعم، امسح</button> <button type="button" class="ghost" id="resetNo">إلغاء</button></span></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="v-review" class="view" hidden>
+ <div class="band">
+  <div class="in narrow">
+   <h1>مراجعة متباعدة</h1>
+   <p class="lead">6 أسئلة مختلطة من الدرس 1. نتيجتك تحدد موعد المراجعة التالية: إذا أجبت جيدًا تبتعد المراجعة، وإذا أخطأت تقترب.</p>
+   <div id="revBox"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const toDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fmt=s=>toDate(s).toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ICON={
+ spk:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- colour-coded sentence markup: word^role, + joins to previous, _ = space ---------- */
+function toks(str){
+ return str.split(' ').filter(Boolean).map(t=>{let j=false;if(t[0]==='+'){j=true;t=t.slice(1)}
+  const m=t.match(/^(.+?)\^(s|v|o|adj|adv|prep|aux)([.,?!]*)$/);
+  return m?{w:m[1].replace(/_/g,' '),r:m[2],p:m[3],j}:{w:t.replace(/_/g,' '),r:'',p:'',j}});
+}
+const g=str=>toks(str).map((t,i)=>(i&&!t.j?' ':'')+(t.r?`<span class="g ${t.r}">${esc(t.w)}</span>`:esc(t.w))+esc(t.p)).join('');
+const chips=str=>toks(str).map(t=>`<span class="chip ${t.r}">${esc(t.w)}</span>`+(t.p?`<span class="punct">${esc(t.p)}</span>`:'')).join('');
+const plain=str=>toks(str).map((t,i)=>(i&&!t.j?' ':'')+t.w+t.p).join('');
+const spkBtn=(text,label='')=>`<button type="button" class="ghost spk sm" data-say="${esc(text)}" aria-label="استمع">${ICON.spk}${label}</button>`;
+
+/* ---------- drawings ---------- */
+function person(x,y,s,o={}){
+ const sk=o.skin||'#e2a97e',sh=o.shirt||'#3b6fd8',pa=o.pants||'#2b3140',hr=o.hair||'#2a1c14',hj=o.hj||'#6c3d8f';
+ const R={idle:['M15 -55 Q21 -44 22 -32',22,-31],wave:['M15 -55 Q27 -62 28 -79',28,-81],self:['M15 -55 Q19 -41 6 -45',6,-45]}[o.pose||'idle'];
+ const head=o.hijab
+  ?`<path d="M-19 -78 Q-20 -102 0 -102 Q20 -102 19 -78 Q21 -62 13 -57 L-13 -57 Q-21 -62 -19 -78Z" fill="${hj}"/><path d="M8 -100 Q20 -96 19 -78 Q21 -62 13 -57 L9 -57 Q16 -78 8 -100Z" fill="#000" opacity=".15"/><ellipse cx="0" cy="-80" rx="11.5" ry="13" fill="${sk}"/>`
+  :`<circle cx="0" cy="-80" r="15" fill="${sk}"/><path d="M6 -93.5 A15 15 0 0 1 6 -66.5 A12 13 0 0 0 6 -93.5Z" fill="#000" opacity=".08"/><path d="M-15 -80 Q-17 -99 0 -98 Q17 -99 15 -80 Q12 -91 2 -89 Q-8 -93 -15 -80Z" fill="${hr}"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${s})">
+ <ellipse cx="0" cy="0" rx="20" ry="4" fill="#000" opacity=".22"/>
+ <rect x="-10" y="-32" width="8" height="31" rx="3" fill="${pa}"/><rect x="2" y="-32" width="8" height="31" rx="3" fill="${pa}"/>
+ <path d="M-17 -27 Q-19 -61 0 -63 Q19 -61 17 -27Z" fill="${sh}"/>
+ <path d="M6 -62 Q19 -59 17 -27 L8 -27 Q11 -46 6 -62Z" fill="#000" opacity=".16"/>
+ <path d="M-15 -55 Q-21 -44 -22 -32" stroke="${sh}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="-22" cy="-31" r="3.8" fill="${sk}"/>
+ <path d="${R[0]}" stroke="${sh}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="${R[1]}" cy="${R[2]}" r="3.8" fill="${sk}"/>
+ <rect x="-4" y="-68" width="8" height="7" fill="${sk}"/>
+ ${head}
+ <circle cx="-4.5" cy="-80" r="1.9" fill="#1b1b1b"/><circle cx="4.5" cy="-80" r="1.9" fill="#1b1b1b"/>
+ <path d="M-4.5 -73.5 Q0 -69.5 4.5 -73.5" stroke="#6b2f22" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ <circle cx="-8.5" cy="-75" r="2.4" fill="#ef7f6e" opacity=".45"/><circle cx="8.5" cy="-75" r="2.4" fill="#ef7f6e" opacity=".45"/>
+ </g>`;
+}
+const laptop=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="22" ry="3" fill="#000" opacity=".2"/><rect x="-15" y="-31" width="30" height="25" rx="2" fill="#2b3240"/><rect x="-12" y="-28" width="24" height="18" fill="#7cc4f2"/><path d="M-12 -28h24l-24 18z" fill="#fff" opacity=".18"/><path d="M-20 -1 h40 l-4 -5 h-32z" fill="#8a93a3"/></g>`;
+const LINA={hijab:true,shirt:'#0f766e',hj:'#7a3e6e',skin:'#d9a27a'};
+const avatar=o=>`<svg class="av" viewBox="-24 -106 48 48" aria-hidden="true">${person(0,0,1,o)}</svg>`;
+const DOOR={
+ am:`<svg viewBox="0 0 160 120" aria-hidden="true">${person(80,114,1,{pose:'self',shirt:'#2563eb'})}</svg>`,
+ is:`<svg viewBox="0 0 160 120" aria-hidden="true">${person(40,114,.82,{shirt:'#0f766e'})}${person(88,114,.82,{hijab:true,shirt:'#b45309',hj:'#7a3e6e',skin:'#d9a27a'})}${laptop(136,114,1)}</svg>`,
+ are:`<svg viewBox="0 0 160 120" aria-hidden="true">${person(38,114,.76,{shirt:'#9333ea'})}${person(80,114,.84,{hijab:true,shirt:'#0f766e',hj:'#334155',skin:'#c98d68'})}${person(122,114,.76,{shirt:'#c2410c',hair:'#5a3a22',skin:'#f0c39a'})}</svg>`
+};
+
+function stairsSVG(){
+ const W=640,B=312;let s='';
+ LEVELS.forEach((L,i)=>{const w=95,x=W-30-(i+1)*w,h=58+i*36,y=B-h,cur=i===0;
+  s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${cur?'#f4f1e8':'rgba(255,255,255,'+(0.06+i*0.015).toFixed(3)+')'}" stroke="rgba(244,241,232,.45)" stroke-width="1.5"/>
+  <rect x="${x}" y="${y}" width="${w}" height="7" fill="${cur?'#ffffff':'rgba(255,255,255,.16)'}"/>
+  <text x="${x+w/2}" y="${y+35}" text-anchor="middle" font-size="25" font-weight="800" fill="${cur?'#1f2b3a':'#f4f1e8'}" font-family="Baloo Bhaijaan 2, sans-serif" direction="ltr">${L.c}</text>
+  <text x="${x+w/2}" y="${y+53}" text-anchor="middle" font-size="13" fill="${cur?'#1f2b3a':'rgba(244,241,232,.85)'}" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">${L.ar}</text>`;});
+ s+=`<path d="M88 74 V28" stroke="#f4f1e8" stroke-width="3"/><path d="M88 28 L122 37 L88 46Z" fill="#f4f1e8"/>`;
+ s+=person(562,254,.95,{pose:'wave',shirt:'#2563eb'});
+ s+=`<path d="M497 166 L540 186 L520 160Z" fill="#fff"/><rect x="372" y="118" width="170" height="50" rx="16" fill="#fff"/>
+ <text x="457" y="152" text-anchor="middle" font-size="25" font-weight="700" font-family="Baloo Bhaijaan 2, sans-serif" direction="ltr"><tspan fill="#1d4ed8">I</tspan> <tspan fill="#c81e1e">am</tspan> <tspan fill="#c2410c">here</tspan><tspan fill="#15171c">.</tspan></text>`;
+ return `<svg viewBox="0 0 640 320" role="img" aria-label="درج من ست درجات للمستويات من A1 إلى C2، وشخص يقف على درجة A1 ويقول I am here">${s}</svg>`;
+}
+const SCENE=`<svg viewBox="0 0 360 220" role="img" aria-label="امرأة في مكتب أمام حاسوب محمول، وبجانبها كوب شاي، والساعة على الحائط تشير إلى التاسعة، ومن النافذة تظهر الشمس">
+<rect width="360" height="220" fill="#e7edf5"/><rect y="176" width="360" height="44" fill="#c6d0dd"/>
+<rect x="24" y="22" width="98" height="78" rx="6" fill="#9fd0f5" stroke="#fff" stroke-width="6"/><circle cx="94" cy="48" r="13" fill="#ffd34d"/><path d="M27 86 Q62 66 119 80 V97 H27Z" fill="#bfe3b8"/>
+<circle cx="302" cy="54" r="27" fill="#fff" stroke="#2b3240" stroke-width="4"/><path d="M302 54 V33 M302 54 H285" stroke="#2b3240" stroke-width="4" stroke-linecap="round"/><circle cx="302" cy="54" r="3" fill="#2b3240"/>
+${person(186,172,1,LINA)}
+<rect x="40" y="146" width="280" height="14" rx="3" fill="#8a5a3b"/><rect x="40" y="146" width="280" height="4" fill="#a8744f"/><rect x="48" y="160" width="264" height="44" fill="#74492f"/>
+<path d="M150 146 L156 110 H216 L222 146Z" fill="#3b4252"/><circle cx="186" cy="128" r="5" fill="#cfd6e2"/>
+<path d="M250 128 h22 l-3 18 h-16z" fill="#fff"/><path d="M271 132 q9 3 0 10" stroke="#fff" stroke-width="3" fill="none"/><path d="M256 122 q3 -5 0 -9 M264 122 q3 -5 0 -9" stroke="#9aa6b6" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+/* ---------- data ---------- */
+const LEVELS=[
+ {c:'A1',ar:'مبتدئ',en:'Beginner',can:'تعرّف بنفسك، وتسأل وتجيب عن أمور يومية بسيطة.',fx:'be، المضارع البسيط، الأسئلة الأساسية، a / an، حروف الجر الأساسية',mix:70},
+ {c:'A2',ar:'أساسي',en:'Elementary',can:'تصف روتينك وما فعلته أمس، وتقارن بين الأشياء.',fx:'المضارع المستمر، الماضي البسيط، المستقبل، المقارنة، الأفعال الناقصة',mix:50},
+ {c:'B1',ar:'متوسط',en:'Intermediate',can:'تعبّر عن رأيك وتجربتك، وتتواصل في العمل بوضوح.',fx:'المضارع التام، المبني للمجهول، الكلام المنقول، الشرط، phrasal verbs',mix:30},
+ {c:'B2',ar:'فوق المتوسط',en:'Upper intermediate',can:'تناقش موضوعات تقنية وتكتب رسائل رسمية بحجج منظّمة.',fx:'الشرط المتقدم، أفعال الاستنتاج، المتلازمات اللفظية، الكتابة الرسمية والتقنية',mix:15},
+ {c:'C1',ar:'متقدم',en:'Advanced',can:'تكتب وتتحدث بطلاقة ودقة، وتختار النبرة المناسبة لكل موقف.',fx:'القلب والتوكيد، المفردات الدقيقة، الكتابة الأكاديمية والمهنية',mix:5},
+ {c:'C2',ar:'إتقان',en:'Proficiency',can:'تفهم المعاني الضمنية والفروق الدقيقة، وتغيّر أسلوبك بحرية.',fx:'الدقة اللغوية، الأسلوب، البلاغة، التعبيرات الثقافية',mix:0}
+];
+const UNITS=[
+ {id:'be',ar:'الفعل المختفي: am / is / are',ex:"I^s am^v a developer."},
+ {id:'intro',ar:'التعريف بنفسك: الاسم والعمل والبلد',ex:"My_name^s is^v Omar."},
+ {id:'articles',ar:'أدوات التنكير والتعريف: a / an / the',ex:"She^s is^v an engineer."},
+ {id:'poss',ar:'الملكية: my / your / his / her',ex:"This^s is^v my laptop."},
+ {id:'there',ar:'يوجد: There is / There are',ex:"There is^v a_bug^s in^prep the code."},
+ {id:'pres',ar:'المضارع البسيط: I work / she works',ex:"She^s works^v in^prep a bank."},
+ {id:'do',ar:'السؤال والنفي: do / does',ex:"Do^aux you^s speak^v English^o?"},
+ {id:'prep',ar:'حروف الجر: in / on / at',ex:"The_meeting^s is^v on^prep Monday."},
+ {id:'can',ar:'القدرة: can',ex:"I^s can^aux swim^v."},
+ {id:'daily',ar:'كلمات يومية: الأرقام والوقت والأيام',ex:"It^s +'s^v nine o'clock."}
+];
+const KEY=[['s','الفاعل','Subject'],['v','الفعل','Verb'],['o','المفعول به','Object'],['adj','الصفة','Adjective'],['adv','الظرف','Adverb'],['prep','حرف الجر','Preposition'],['aux','الفعل المساعد','Auxiliary']];
+const TAGS={
+ 'drop-be':{n:'حذف am / is / are',c:'في العربية تكتمل الجملة الاسمية بلا فعل («أنا طالب»)، لكن الإنجليزية تحتاج الجسر دائمًا.'},
+ 'agreement':{n:'اختيار الشكل الخطأ من be',c:'الشكل يتبع الفاعل: I ← am، وشخص أو شيء واحد غيرك ← is، وyou أو الجمع ← are.'},
+ 'be-plus-verb':{n:'am / is / are مع فعل عادي',c:'هذه ترجمة حرفية لـ«أنا أعمل». الفعل الحقيقي لا يحتاج جسرًا: I work.'},
+ 'article':{n:'نسيان a / an',c:'العربية بلا أداة نكرة، أما الإنجليزية فتضع a أو an قبل الاسم المفرد، مثل المهنة.'},
+ 'question-form':{n:'ترتيب السؤال',c:'في العربية نسأل بالنبرة أو بـ«هل» دون تغيير الترتيب، أما في الإنجليزية فيتقدم am / is / are إلى أول الجملة.'},
+ 'word-order':{n:'ترتيب الكلمات',c:'الترتيب الإنجليزي ثابت: الفاعل، ثم الفعل، ثم not إن وُجدت، ثم المعلومة.'},
+ 'drop-it':{n:'حذف الفاعل it',c:'العربية تقول «جيد» وحدها، والإنجليزية تحتاج فاعلًا دائمًا: It is fine.'},
+ 'contraction':{n:'الاختصار في غير مكانه',c:'لا نختصر في آخر الجملة (Yes, I am)، ولا توجد كلمة amn\'t.'},
+ 'spelling':{n:'الإملاء',c:'راجع كتابة الكلمة حرفًا حرفًا.'},
+ 'other':{n:'أخطاء أخرى',c:'قارن جملتك بالجملة الصحيحة كلمة بكلمة.'}
+};
+const BR=[
+ {ar:'أنا مهندس.',pre:'I^s',be:'am',post:'an engineer.',note:'I تأخذ am دائمًا، ولا تأخذ غيرها.'},
+ {ar:'هي سعيدة.',pre:'She^s',be:'is',post:'happy^adj.',note:'شخص واحد غيري ← is.'},
+ {ar:'نحن في المكتب.',pre:'We^s',be:'are',post:'in^prep the office.',note:'جماعة ← are.'},
+ {ar:'الخادم متوقف.',pre:'The_server^s',be:'is',post:'down^adj.',note:'شيء واحد ← is. الأشياء أيضًا تحتاج الجسر.'},
+ {ar:'أنت على حق.',pre:'You^s',be:'are',post:'right^adj.',note:'You تأخذ are دائمًا، حتى لو كنت تخاطب شخصًا واحدًا.'}
+];
+const SORT=[['He','is'],['They','are'],['I','am'],['It','is'],['We','are'],['She','is'],['You','are'],['The server','is'],['My friends','are'],['Sara','is'],['Sara and I','are'],['The tests','are']];
+const SORT_HINT=w=>w==='I'?'I تأخذ am فقط.':w==='You'?'You تأخذ are دائمًا، حتى لو كان شخصًا واحدًا.':w==='Sara and I'?'Sara and I تعني «نحن»، والجماعة تأخذ are.':['They','We','My friends','The tests'].includes(w)?'هذا جمع، والجمع يأخذ are.':'هذا شخص أو شيء واحد غيرك، فيأخذ is.';
+const PATS=[
+ {n:'إثبات',f:[['الفاعل','s'],['am / is / are','v'],['المعلومة','']],ex:'I^s am^v ready^adj.',ar:'أنا جاهز.'},
+ {n:'نفي',f:[['الفاعل','s'],['am / is / are','v'],['not','adv'],['المعلومة','']],ex:'She^s is^v not^adv at^prep home.',ar:'هي ليست في البيت.'},
+ {n:'سؤال',f:[['Am / Is / Are','v'],['الفاعل','s'],['المعلومة',''],['?','']],ex:'Is^v he^s a teacher?',ar:'هل هو معلّم؟'}
+];
+const CONTR=[['I am',"I'm"],['you are',"you're"],['he is',"he's"],['she is',"she's"],['it is',"it's"],['we are',"we're"],['they are',"they're"],['is not',"isn't"],['are not',"aren't"]];
+const CTX=[
+ {h:'تعرّف بنفسك',l:[["Hi, I^s +'m^v Omar.",'مرحبًا، أنا عمر.'],["I^s +'m^v from^prep Amman.",'أنا من عمّان.'],["I^s +'m^v a computer science student.",'أنا طالب علوم حاسوب.']]},
+ {h:'في الجامعة',l:[['The_lecture^s is^v at^prep nine.','المحاضرة في الساعة التاسعة.'],['Our_teacher^s is^v very^adv kind^adj.','أستاذنا لطيف جدًا.'],['The_books^s are^v in^prep the library.','الكتب في المكتبة.']]},
+ {h:'في العمل التقني',l:[['The_server^s is^v down^adj.','الخادم متوقف.'],['The_tests^s are^v green^adj.','الاختبارات ناجحة. (green في البرمجة تعني نجاح الاختبار)'],["Is^v the_API^s ready^adj? — No, it^s is^v +n't^adv.",'هل الواجهة البرمجية جاهزة؟ لا، ليست جاهزة.']]}
+];
+const LR=[
+ {t:"I'm a software developer.",syl:[["I'm",1],['a',0],['soft',2],['ware',0],['',-1],['de',0],['vel',2],['o',0],['per',0]],tip:"I'm تُنطق كلمة واحدة قصيرة /aɪm/. لا تفصلها إلى «آي آم» في الكلام العادي."},
+ {t:'The server is down.',syl:[['The',0],['ser',2],['ver',0],['',-1],['is',0],['down',2]],tip:'is تنتهي بصوت «ز» /ɪz/ وليس «س». جرّب: «إِز».'},
+ {t:'Are you ready?',syl:[['Are',0],['you',1],['rea',2],['dy',0]],tip:'سؤال نعم ولا: يرتفع صوتك في آخر الجملة ↗',rise:true}
+];
+const ERRS=[
+ {bad:'I student.',good:'I^s am^v a student.',why:'«أنا طالب» في العربية بلا فعل، فيُنسى am. والمهنة المفردة تحتاج a أيضًا.'},
+ {bad:'My name Omar.',good:'My_name^s is^v Omar.',why:'«اسمي عمر» بلا فعل في العربية، والإنجليزية تحتاج is بين الاسم والمعلومة.'},
+ {bad:'She are happy.',good:'She^s is^v happy^adj.',why:'are للجمع ولـ you فقط. شخص واحد غيرك يأخذ is.'},
+ {bad:'I am work in a bank.',good:'I^s work^v in^prep a bank.',why:'work فعل حقيقي، فلا نحتاج الجسر. «أنا أعمل» = I work، وليس I am work.'},
+ {bad:'I am agree.',good:'I^s agree^v.',why:'«موافق» صفة في العربية، لكن agree فعل في الإنجليزية. ويمكنك قول: I am OK with that.'},
+ {bad:'He is engineer.',good:'He^s is^v an engineer.',why:'العربية ليس فيها أداة نكرة، والإنجليزية تضع a أو an قبل المهنة المفردة.'},
+ {bad:'You are ready?',good:'Are^v you^s ready^adj?',why:'قد تسمعها في الكلام السريع بنبرة صاعدة، لكن السؤال الصحيح يبدأ بـ Are.'},
+ {bad:'Yes, is fine.',good:"Yes, it^s +'s^v fine^adj.",why:'العربية تحذف الفاعل («نعم، جيد»)، والإنجليزية تحتاج فاعلًا حتى لو كان it.'}
+];
+const WHY_BE={am:'I ← am.',is:'شخص أو شيء واحد غيرك ← is.',are:'you أو الجمع ← are.'};
+const MC=[
+ {t:'mc',q:'I ___ ready.',o:['am','is','are'],a:0,tag:'agreement'},
+ {t:'mc',q:'The meeting ___ at ten.',o:['am','is','are'],a:1,tag:'agreement'},
+ {t:'mc',q:'My colleagues ___ in the office.',o:['am','is','are'],a:2,tag:'agreement'},
+ {t:'mc',q:'You ___ my friend.',o:['am','is','are'],a:2,tag:'agreement',why:'You تأخذ are دائمًا.'},
+ {t:'mc',q:'It ___ cold today.',o:['am','is','are'],a:1,tag:'agreement'},
+ {t:'mc',q:'Sara and I ___ students.',o:['am','is','are'],a:2,tag:'agreement',why:'Sara and I تعني «نحن» ← are.'},
+ {t:'mc',q:'The Wi-Fi ___ slow.',o:['am','is','are'],a:1,tag:'agreement'},
+ {t:'mc',q:'We ___ late!',o:['am','is','are'],a:2,tag:'agreement'}
+];
+const BUILD=[
+ {t:'build',ar:'هي ممرّضة.',w:['She^s','is^v','a','nurse'],x:['are^v'],end:'.',tag:'word-order'},
+ {t:'build',ar:'هل هم في المختبر؟',w:['Are^v','they^s','in^prep','the','lab'],x:['is^v'],end:'?',tag:'question-form'},
+ {t:'build',ar:'الكود ليس جاهزًا.',w:['The_code^s','is^v','not^adv','ready^adj'],x:['am^v'],end:'.',tag:'word-order'},
+ {t:'build',ar:'أنا لست متعبًا.',w:['I^s','am^v','not^adv','tired^adj'],x:['is^v'],end:'.',tag:'word-order'}
+];
+const FIX=[
+ {t:'fix',bad:'He student.',ok:['he is a student'],d:'He^s is^v a student.'},
+ {t:'fix',bad:'They is at the university.',ok:['they are at the university'],d:'They^s are^v at^prep the university.'},
+ {t:'fix',bad:'I am live in Amman.',ok:['i live in amman'],d:'I^s live^v in^prep Amman.'},
+ {t:'fix',bad:'Is ready the report?',ok:['is the report ready'],d:'Is^v the_report^s ready^adj?'}
+];
+const TR=[
+ {t:'tr',ar:'أنا جاهز.',ok:['i am ready'],d:"I^s +'m^v ready^adj."},
+ {t:'tr',ar:'هل أنت مشغول؟',ok:['are you busy'],d:'Are^v you^s busy^adj?'},
+ {t:'tr',ar:'الاجتماع ليس اليوم.',ok:['the meeting is not today','the meeting is not for today'],d:'The_meeting^s is^v not^adv today^adv.'},
+ {t:'tr',ar:'هي مطوّرة برمجيات.',ok:['she is a software developer','she is a developer','she is a software engineer'],d:'She^s is^v a software developer.'},
+ {t:'tr',ar:'زملائي في المكتب.',ok:['my colleagues are in the office','my coworkers are in the office','my co-workers are in the office'],d:'My_colleagues^s are^v in^prep the office.'}
+];
+const TREN=[
+ {t:'tren',en:'The teacher is not here.',model:'المعلّم ليس هنا.'},
+ {t:'tren',en:'Are the tests green?',model:'هل نجحت الاختبارات؟',note:'green هنا من لغة البرمجة، وتعني أن الاختبارات ناجحة.'}
+];
+const CONVO=[
+ {l:"Hi! I'm Lina, the team lead. Are you the new developer?",ar:'مرحبًا! أنا لينا، قائدة الفريق. هل أنت المطوّر الجديد؟',o:[['Yes, I am.',1],["Yes, I'm.",0,'contraction','لا ينتهي الرد القصير باختصار. قل: Yes, I am.'],['Yes, I new developer.',0,'drop-be','ينقصها الجسر: I am the new developer.']]},
+ {l:'Welcome to the team! Where are you from?',ar:'أهلًا بك في الفريق! من أين أنت؟',o:[['I from Amman.',0,'drop-be','«أنا من عمّان» بلا فعل في العربية، لكن الإنجليزية تحتاج am.'],["I'm from Amman.",1],['I is from Amman.',0,'agreement','I تأخذ am دائمًا.']]},
+ {l:'Nice! Are you tired after the trip?',ar:'جميل! هل أنت متعب بعد الرحلة؟',o:[["No, I amn't.",0,'contraction',"لا توجد كلمة amn't. قل: No, I'm not."],['No, I not tired.',0,'drop-be','النفي يحتاج الجسر أيضًا: I am not tired.'],["No, I'm not. I'm fine, thanks.",1]]},
+ {l:'Great. Our office is on the second floor, and the meeting is at ten. Is that OK?',ar:'رائع. مكتبنا في الطابق الثاني، والاجتماع في العاشرة. هل هذا مناسب؟',o:[['Yes, is fine.',0,'drop-it',"تحتاج فاعلًا: Yes, it's fine. أو Yes, that's fine."],["Yes, that's fine.",1],['Yes, that fine.',0,'drop-be',"that's = that is. لا تحذف is."]]},
+ {l:'Perfect. Now tell me a little about yourself, in two or three sentences.',ar:'ممتاز. الآن أخبرني عن نفسك قليلًا، في جملتين أو ثلاث.',free:true}
+];
+const VOC=[['student','طالب','I am a student.'],['teacher','معلّم','She is a teacher.'],['developer','مطوّر','He is a developer.'],['engineer','مهندس','I am an engineer.'],['nurse','ممرّض / ممرّضة','My sister is a nurse.'],['ready','جاهز','The report is ready.'],['busy','مشغول','We are busy today.'],['tired','متعب','I am not tired.'],['late','متأخر','You are late!'],['office','مكتب','They are in the office.'],['meeting','اجتماع','The meeting is at ten.'],['lab','مختبر','Are you in the lab?'],['server','خادم','The server is down.'],['kind','لطيف','Our teacher is kind.']];
+const TEST=[
+ {t:'mc',q:'My brother ___ a doctor.',o:['am','is','are'],a:1,tag:'agreement',k:'اختيار'},
+ {t:'mc',q:'___ you ready for the meeting?',o:['Am','Is','Are'],a:2,tag:'agreement',k:'اختيار'},
+ {t:'mc',q:'Which sentence is correct?',o:['I am agree with you.','I agree with you.','I agreeing with you.'],a:1,tag:'be-plus-verb',k:'اختيار'},
+ {t:'mc',q:'"Are you a student?" — "Yes, ___."',o:["I'm",'I am','I'],a:1,tag:'contraction',k:'اختيار'},
+ {t:'build',ar:'هم ليسوا في البيت.',w:['They^s','are^v','not^adv','at^prep','home'],x:['is^v'],end:'.',tag:'word-order',k:'ترتيب'},
+ {t:'build',ar:'هل الجو بارد؟',w:['Is^v','it^s','cold^adj'],x:['Are^v'],end:'?',tag:'question-form',k:'ترتيب'},
+ {t:'fix',bad:'She teacher.',ok:['she is a teacher'],d:'She^s is^v a teacher.',k:'تصحيح'},
+ {t:'fix',bad:'We is busy today.',ok:['we are busy today'],d:'We^s are^v busy^adj today^adv.',k:'تصحيح'},
+ {t:'tr',ar:'أنا لست متعبًا.',ok:['i am not tired'],d:"I^s +'m^v not^adv tired^adj.",k:'ترجمة'},
+ {t:'tr',ar:'هل الاجتماع الآن؟',ok:['is the meeting now'],d:'Is^v the_meeting^s now^adv?',k:'ترجمة'},
+ {t:'free',scene:true,ar:'صف الصورة في جملتين أو ثلاث بالإنجليزية.',task:'Describe the picture in 2 or 3 English sentences. The picture: a woman sits at her desk in an office with an open laptop, a cup of tea, a clock showing nine o\'clock and a sunny window.',model:"She^s is^v at^prep her desk. She^s is^v busy^adj. It^s +'s^v nine o'clock.",k:'كتابة'}
+];
+const CHECK=[
+ {u:'be',q:'They ___ my friends.',o:['is','are','am'],a:1},
+ {u:'be',q:'___ she at work today?',o:['Is','Are','Does'],a:0},
+ {u:'articles',q:'I have ___ apple.',o:['a','an','—'],a:1},
+ {u:'articles',q:'He lives in ___ small house.',o:['a','an','—'],a:0},
+ {u:'poss',q:'I have a laptop. This is ___ laptop.',o:['me','my','I'],a:1},
+ {u:'there',q:'There ___ two printers in the office.',o:['is','are','be'],a:1},
+ {u:'pres',q:'He ___ in a bank.',o:['work','works','is work'],a:1},
+ {u:'pres',q:'I ___ coffee every morning.',o:['drink','drinks','am drink'],a:0},
+ {u:'do',q:'___ you speak English?',o:['Are','Do','Does'],a:1},
+ {u:'do',q:'She ___ like tea.',o:["don't","doesn't","isn't"],a:1},
+ {u:'prep',q:'The meeting is ___ Monday.',o:['in','on','at'],a:1},
+ {u:'prep',q:'I am ___ home now.',o:['in','on','at'],a:2},
+ {u:'can',q:'I ___ swim.',o:['can','can to','am can'],a:0}
+];
+const STEPS=['الهدف','الفكرة','بالصور','القاعدة','أمثلة','أخطاء شائعة','تمارين','محادثة','تذكّر','اختبار'];
+
+/* ---------- progress state ---------- */
+const KEYP='vep:progress:v1';
+const fresh=()=>({v:1,upd:0,started:today(),check:null,units:{},steps:{},mistakes:{},log:[],vocab:[],tests:[],rev:{}});
+let P=fresh();
+try{const s=localStorage.getItem(KEYP);if(s)P=Object.assign(fresh(),JSON.parse(s))}catch(e){}
+let db=null,dbOk=false,busy=false,again=false,tSave=0,saveMode='wait';
+function save(){P.upd=Date.now();try{localStorage.setItem(KEYP,JSON.stringify(P))}catch(e){}clearTimeout(tSave);tSave=setTimeout(push,700);renderMeta()}
+async function push(){if(!db||!dbOk)return;if(busy){again=true;return}busy=true;
+ try{await db.doc('progress/main').set(JSON.parse(JSON.stringify(P)));setSave('account')}catch(e){dbOk=false;setSave('local')}
+ busy=false;if(again){again=false;push()}}
+function setSave(m){saveMode=m;const el=$('#saveState');if(!el)return;
+ el.textContent=m==='account'?'محفوظ في حسابك تلقائيًا، ويستطيع Claude قراءته ليبني درسك التالي على أخطائك الحقيقية.':m==='local'?'محفوظ في هذا المتصفح فقط. لتنقل تقدّمك إلى جهاز آخر أو إلى Claude، استخدم الملخص في أسفل الصفحة.':'جارٍ الاتصال بالحفظ…'}
+async function initDb(C){
+ const timer=setTimeout(()=>{if(!dbOk)setSave('local')},10000);
+ try{db=await C.use('db');if(!db){clearTimeout(timer);setSave('local');return}
+  const snap=await db.doc('progress/main').get();clearTimeout(timer);
+  if(snap.exists){const d=snap.data();
+   if((d.upd||0)>(P.upd||0)){P=Object.assign(fresh(),JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEYP,JSON.stringify(P))}catch(e){}renderMeta();renderStepper();restoreVocab()}
+   dbOk=true;setSave('account');if((P.upd||0)>(d.upd||0))push()}
+  else if(snap.metadata&&snap.metadata.fromCache){setSave('local')}
+  else{dbOk=true;setSave('account');if(P.upd)push()}
+ }catch(e){clearTimeout(timer);setSave('local')}}
+function record(ok,tag,ans,it){if(ok)return;P.mistakes[tag]=(P.mistakes[tag]||0)+1;
+ P.log.unshift({d:today(),tag,ans:String(ans||'').slice(0,120),q:String(it.q||it.bad||it.ar||it.en||it.l||'').slice(0,80)});P.log=P.log.slice(0,40);save()}
+function unrecord(tag){if(P.mistakes[tag]>0)P.mistakes[tag]--;const i=P.log.findIndex(e=>e.tag===tag);if(i>-1)P.log.splice(i,1);save()}
+
+/* ---------- audio, dictation, Claude ---------- */
+let tts=null,dict=null,sample=null;const hasSS='speechSynthesis' in window;
+function audioUI(){document.body.classList.toggle('noaudio',!(tts||hasSS))}
+function say(text,rate=1){
+ if(tts){tts.speak(text,{language:'en',rate:Math.max(.7,rate)}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;audioUI();say(text,rate)}});return}
+ if(hasSS){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}}
+let dT=null,dText='';
+function setupDict(){document.body.classList.add('mic');
+ dict.onFinal(({text})=>{dText+=(dText?' ':'')+text;if(dT)dT.heard.textContent=dText});
+ dict.onPartial(({text})=>{if(dT)dT.heard.textContent=(dText+' '+text).trim()});
+ dict.onState(({state})=>{$$('.mic').forEach(b=>b.classList.toggle('live',state==='listening'&&dT&&b===dT.btn));if(state==='idle'&&dT&&dText)compareSpeech()})}
+const norm=s=>{s=String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim();
+ const C={"i'm":'i am',"you're":'you are',"he's":'he is',"she's":'she is',"it's":'it is',"we're":'we are',"they're":'they are',"that's":'that is',"isn't":'is not',"aren't":'are not',"what's":'what is',"there's":'there is'};
+ return s.replace(/[a-z]+'[a-z]+/g,m=>C[m]||m).replace(/[.,!?;:"]+/g,' ').replace(/\s+/g,' ').trim()};
+function compareSpeech(){const t=dT;dT=null;const want=norm(t.text).split(' '),got=new Set(norm(dText).split(' '));let n=0;
+ t.heard.innerHTML=want.map(w=>{const h=got.has(w);if(h)n++;return `<span class="${h?'hit':'miss'}">${esc(w)}</span>`}).join(' ');
+ t.res.textContent=n===want.length?'فُهمت كل الكلمات. أحسنت! (هذا لا يقيس جودة النطق)':`فُهمت ${n} من ${want.length} كلمات. استمع مرة أخرى وركّز على الكلمات المشطوبة.`}
+async function askJSON(prompt){if(typeof sample.json==='function')return await sample.json(prompt);const r=await sample(prompt);const m=(r.text||'').match(/\{[\s\S]*\}/);return JSON.parse(m?m[0]:'{}')}
+function teacherPrompt(task,ans,extra){return `You are a warm, precise English teacher for a native Arabic speaker at CEFR A1. The current lesson is the verb "to be" (am / is / are): agreement, negatives with not, yes/no questions, contractions, and a/an before a singular job.
+Task given to the learner: ${task}
+Learner's answer: """${ans}"""
+${extra||''}
+Judge meaning and grammar at A1 level. Accept any natural, correct answer, including contractions. Ignore capital letters and final punctuation.
+Reply with JSON only, no other text:
+{"ok": true or false, "arabic_meaning": "what the learner meant, in natural Arabic", "corrected": "natural English that keeps the learner's meaning and about the same length; the answer itself if ok", "parts": [{"w": "word or short chunk of corrected, in order", "r": "subject|verb|aux|object|adjective|adverb|preposition|other"}], "why_ar": "one or two short Arabic sentences on the most important correction and why Arabic speakers make it; empty if ok", "alt": "one other natural way to say it in English, or empty", "tags": ["drop-be|agreement|be-plus-verb|article|word-order|question-form|drop-it|contraction|spelling|other"]}
+Mark am/is/are as "verb" when it is the main verb and "aux" only when it helps another verb.`}
+const RMAP={subject:'s',verb:'v',aux:'aux',object:'o',adjective:'adj',adverb:'adv',preposition:'prep'};
+function renderAI(out,r){const parts=Array.isArray(r.parts)&&r.parts.length?r.parts:[{w:r.corrected||'',r:'other'}];
+ out.innerHTML=`<div class="aiv ${r.ok?'ok':''}"><p><b>${r.ok?'Claude: إجابتك صحيحة':'Claude: التصحيح'}</b></p>
+ ${r.arabic_meaning?`<p class="lab">ماذا قصدت</p><p>${esc(r.arabic_meaning)}</p>`:''}
+ <p class="lab">بالإنجليزية الطبيعية</p><div class="sent en">${parts.map(p=>`<span class="chip ${RMAP[p.r]||''}">${esc(p.w)}</span>`).join('')}</div>
+ ${r.why_ar?`<p class="lab">السبب</p><p>${esc(r.why_ar)}</p>`:''}${r.alt?`<p class="lab">طريقة أخرى</p><p class="en">${esc(r.alt)}</p>`:''}</div>`}
+function aiErr(out,e){out.hidden=false;const c=e&&e.code;out.innerHTML=`<p class="fb info">${c==='rate_limited'?'طلبات كثيرة الآن. حاول بعد دقيقة.':c==='not_granted'?'لم تُمنح صلاحية Claude لهذه الصفحة.':'تعذّر الوصول إلى Claude الآن.'}</p>`;if(c==='not_granted'){sample=null;document.body.classList.remove('ai')}}
+function diag(ans,ok){const a=norm(ans).split(' '),e=norm(ok[0]).split(' '),B=['am','is','are'];
+ const ea=e.filter(x=>B.includes(x)),aa=a.filter(x=>B.includes(x));
+ if(ea.length&&!aa.length)return 'drop-be';
+ if(ea.length&&aa.length&&aa[0]!==ea[0])return 'agreement';
+ const V=['work','live','agree','go','study','like','want','need','have','know','think','speak'];
+ if(a.some((w,i)=>B.includes(w)&&V.includes(a[i+1])))return 'be-plus-verb';
+ if((e.includes('a')||e.includes('an'))&&!(a.includes('a')||a.includes('an')))return 'article';
+ if(a.slice().sort().join()===e.slice().sort().join())return B.includes(e[0])?'question-form':'word-order';
+ if(B.includes(e[0])&&!B.includes(a[0]))return 'question-form';
+ return 'other'}
+function localFree(ans){const ss=ans.split(/[.!?\n]+/).map(s=>s.trim()).filter(Boolean),B=['am','is','are'];
+ const miss=ss.filter(s=>!norm(s).split(' ').some(w=>B.includes(w)));return {ok:ss.length>=2&&!miss.length,n:ss.length,miss}}
+
+/* ---------- generic exercise engine ---------- */
+const blank=q=>esc(q).replace('___','<span class="blank">___</span>');
+function show(el,cls,html){el.className='fb '+cls;el.innerHTML=html}
+function mountItem(box,it,mode,done){
+ let first=true;const id=box.id;
+ const fin=(ok,tag,ans)=>{if(!first)return;first=false;record(ok,tag,ans,it);done&&done({ok,tag,ans,k:it.k})};
+ const answerHTML=()=>`<span class="en">${g(it.d)}</span>`;
+ if(it.t==='mc'){
+  box.innerHTML=`<p class="q en">${blank(it.q)}</p><div class="opts">${it.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  const fb=$('.fb',box);
+  $$('.opt',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a;b.classList.add(ok?'right':'wrong');fin(ok,it.tag,it.o[i]);
+   if(ok){$$('.opt',box).forEach(x=>x.disabled=true);show(fb,'ok','صحيح. '+esc(it.why||WHY_BE[it.o[it.a]]||''))}
+   else if(mode==='test'){$$('.opt',box).forEach(x=>x.disabled=true);$(`[data-i="${it.a}"]`,box).classList.add('right');show(fb,'bad',`<b>${TAGS[it.tag].n}.</b> ${TAGS[it.tag].c}`)}
+   else{b.disabled=true;show(fb,'bad','ليس هذا. '+TAGS[it.tag].c+' جرّب مرة أخرى.')}});
+ }
+ else if(it.t==='build'){
+  const all=[...it.w.map((w,i)=>({w,k:'w'+i})),...(it.x||[]).map((w,i)=>({w,k:'x'+i}))];let order=shuffle(all);
+  if(order.slice(0,it.w.length).map(o=>o.k).join()===it.w.map((_,i)=>'w'+i).join())order=order.reverse();
+  box.innerHTML=`<p class="hint bigh">${esc(it.ar)}</p><div class="bline" data-z="line"></div><div class="pool" data-z="pool">${order.map(o=>{const t=toks(o.w)[0];return `<button type="button" class="chip pk ${t.r}" data-k="${o.k}" draggable="true">${esc(t.w)}</button>`}).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button><button type="button" class="ghost clr">أعد الكلمات</button></div><div class="fb" aria-live="polite"></div>`;
+  const line=$('.bline',box),pool=$('.pool',box),fb=$('.fb',box);let locked=false;
+  const move=c=>{if(locked)return;(c.parentElement===pool?line:pool).append(c)};
+  $$('.pk',box).forEach(c=>{c.onclick=()=>move(c);c.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.dataset.k);c.classList.add('drag')};c.ondragend=()=>c.classList.remove('drag')});
+  [line,pool].forEach(z=>{z.ondragover=e=>e.preventDefault();z.ondrop=e=>{e.preventDefault();if(locked)return;const c=$(`[data-k="${e.dataTransfer.getData('text/plain')}"]`,box);if(c)z.append(c)}});
+  $('.clr',box).onclick=()=>{if(!locked)$$('.pk',line).forEach(c=>pool.append(c))};
+  $('.chk',box).onclick=()=>{const seq=$$('.pk',line).map(c=>c.dataset.k);if(!seq.length){show(fb,'info','ضع الكلمات في السطر أولًا.');return}
+   const ok=seq.join()===it.w.map((_,i)=>'w'+i).join(),tag=seq.some(k=>k[0]==='x')?'agreement':it.tag,sent=plain(it.w.join(' '))+it.end;
+   fin(ok,tag,$$('.pk',line).map(c=>c.textContent).join(' '));
+   if(ok){locked=true;line.insertAdjacentHTML('beforeend',`<span class="punct">${esc(it.end)}</span>`);show(fb,'ok','صحيح! '+spkBtn(sent));$$('button',box).forEach(b=>{if(!b.classList.contains('spk'))b.disabled=true})}
+   else if(mode==='test'){locked=true;$$('button',box).forEach(b=>b.disabled=true);show(fb,'bad',`<b>${TAGS[tag].n}.</b> ${TAGS[tag].c}<br>الصحيح: <span class="en">${g(it.w.join(' ')+it.end)}</span>`)}
+   else show(fb,'bad',`<b>${TAGS[tag].n}.</b> ${TAGS[tag].c} عدّل الترتيب وجرّب مرة أخرى.`)};
+ }
+ else if(it.t==='fix'||it.t==='tr'){
+  const isTr=it.t==='tr';
+  box.innerHTML=`${isTr?`<p class="hint bigh">${esc(it.ar)}</p>`:`<p class="q"><span class="lab">صحّح الجملة:</span> <span class="en strike" style="font-size:21px">${esc(it.bad)}</span></p>`}
+  <div class="row"><input type="text" class="en" id="${id}-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${isTr?'ترجمتك بالإنجليزية':'الجملة الصحيحة'}" placeholder="${isTr?'Write in English…':'Write the correct sentence…'}" style="flex:1 1 240px"><button type="button" class="chk">تحقق</button></div>
+  <div class="fb" aria-live="polite"></div><div class="row" style="margin-top:8px"><button type="button" class="ghost reveal" hidden>أظهر الإجابة</button><button type="button" class="ghost needai ask" hidden>اسأل Claude عن إجابتي</button></div><div class="ai-out" hidden></div>`;
+  const inp=$('input',box),fb=$('.fb',box),out=$('.ai-out',box),rev=$('.reveal',box),ask=$('.ask',box);let tagged=null,done2=false;
+  const task=isTr?`Translate into English: "${it.ar}"`:`Correct this sentence: "${it.bad}"`,extra=`A model answer is "${plain(it.d)}". Accept other correct, natural answers.`;
+  const good=()=>{done2=true;inp.disabled=true;$('.chk',box).disabled=true;rev.hidden=true;show(fb,'ok','صحيح! '+answerHTML()+' '+spkBtn(plain(it.d)))};
+  const check=async()=>{const ans=inp.value.trim();if(!ans||done2)return;
+   if(it.ok.some(o=>norm(o)===norm(ans))){fin(true,'',ans);good();return}
+   if(isTr&&sample){show(fb,'info','لم تطابق الإجابة النموذجية. Claude يتحقق إن كانت صحيحة بصيغة أخرى…');
+    try{const r=await askJSON(teacherPrompt(task,ans,extra));out.hidden=false;renderAI(out,r);
+     if(r.ok===true){fin(true,'',ans);good();return}
+     const tg=(Array.isArray(r.tags)&&TAGS[r.tags[0]])?r.tags[0]:diag(ans,it.ok);fin(false,tg,ans);tagged=tg}
+    catch(e){aiErr(out,e)}}
+   const tag=tagged||diag(ans,it.ok);fin(false,tag,ans);tagged=tag;
+   show(fb,'bad',`<b>${TAGS[tag].n}.</b> ${TAGS[tag].c}${mode==='test'?'':' حاول مرة أخرى.'}`);
+   if(mode==='test'){done2=true;inp.disabled=true;$('.chk',box).disabled=true;fb.insertAdjacentHTML('beforeend',`<br>الصحيح: ${answerHTML()}`)}
+   else rev.hidden=false;
+   ask.hidden=!!(isTr&&out.innerHTML)};
+  $('.chk',box).onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  rev.onclick=()=>{rev.hidden=true;fb.insertAdjacentHTML('beforeend',`<br>الصحيح: ${answerHTML()}`)};
+  ask.onclick=async()=>{const ans=inp.value.trim();if(!ans||!sample)return;out.hidden=false;out.innerHTML='<p class="fb info">Claude يقرأ إجابتك…</p>';
+   try{const r=await askJSON(teacherPrompt(task,ans,extra));renderAI(out,r);if(r.ok===true&&tagged&&mode!=='test'){unrecord(tagged);good()}}catch(e){aiErr(out,e)}};
+ }
+ else if(it.t==='tren'){
+  box.innerHTML=`<p class="q en" style="text-align:left">${esc(it.en)} ${spkBtn(it.en)}</p>${it.note?`<p class="note">${esc(it.note)}</p>`:''}
+  <textarea id="${id}-in" dir="rtl" aria-label="ترجمتك بالعربية" placeholder="اكتب الترجمة بالعربية…" style="min-height:60px"></textarea>
+  <div class="row" style="margin-top:8px"><button type="button" class="chk">قيّم ترجمتي</button></div><div class="fb" aria-live="polite"></div>`;
+  const ta=$('textarea',box),fb=$('.fb',box);
+  $('.chk',box).onclick=async()=>{const ans=ta.value.trim();if(!ans)return;
+   if(sample){show(fb,'info','Claude يقرأ ترجمتك…');
+    try{const r=await askJSON(`An Arabic-speaking A1 learner translated the English sentence "${it.en}" into Arabic as: """${ans}""". Judge only whether the meaning matches (Arabic dialect or Modern Standard Arabic are both fine). Reply with JSON only: {"ok": true or false, "model_ar": "a natural Arabic translation", "why_ar": "one short Arabic sentence: what was missed or wrong, empty if ok"}`);
+     fin(r.ok===true,'other',ans);show(fb,r.ok===true?'ok':'bad',`${r.ok===true?'المعنى صحيح.':'المعنى يحتاج تعديلًا.'} ${esc(r.why_ar||'')}<br>ترجمة مقترحة: ${esc(r.model_ar||it.model)}`)}
+    catch(e){show(fb,'info','تعذّر الوصول إلى Claude. قارن بنفسك: '+esc(it.model));selfMark()}}
+   else{show(fb,'info','ترجمة مقترحة: '+esc(it.model)+'<br>هل ترجمتك بنفس المعنى؟');selfMark()}};
+  function selfMark(){fb.insertAdjacentHTML('beforeend',` <span class="row" style="margin-top:6px"><button type="button" class="ghost sm y">نعم</button><button type="button" class="ghost sm n">لا</button></span>`);
+   $('.y',fb).onclick=()=>{fin(true,'',ta.value);show(fb,'ok','ممتاز.')};$('.n',fb).onclick=()=>{fin(false,'other',ta.value);show(fb,'bad','لا بأس. ركّز على مكان الجسر في الجملة الإنجليزية.')}}
+ }
+ else if(it.t==='free'){
+  box.innerHTML=`${it.scene?`<div class="scene">${SCENE}</div>`:''}<p class="hint bigh">${esc(it.ar)}</p>
+  <textarea class="en" id="${id}-in" dir="ltr" aria-label="كتابتك بالإنجليزية" placeholder="Write 2 or 3 sentences…"></textarea>
+  <div class="row" style="margin-top:8px"><button type="button" class="chk">قيّم كتابتي</button></div><div class="fb" aria-live="polite"></div><div class="ai-out" hidden></div>`;
+  const ta=$('textarea',box),fb=$('.fb',box),out=$('.ai-out',box);
+  $('.chk',box).onclick=async()=>{const ans=ta.value.trim();if(!ans||!first)return;$('.chk',box).disabled=true;
+   const model=`<br>مثال لإجابة جيدة: <span class="en">${g(it.model)}</span>`;
+   if(sample){show(fb,'info','Claude يقرأ كتابتك…');
+    try{const r=await askJSON(teacherPrompt(it.task,ans,'The learner must write 2 or 3 sentences. ok is true only if there are at least 2 sentences, every sentence is clear, and am/is/are is used correctly wherever needed. Small spelling slips are fine.'));
+     out.hidden=false;renderAI(out,r);const tg=(Array.isArray(r.tags)&&TAGS[r.tags[0]])?r.tags[0]:'other';fin(r.ok===true,tg,ans);
+     show(fb,r.ok===true?'ok':'bad',(r.ok===true?'نجحت في مهمة الكتابة.':'تحتاج الكتابة تعديلًا، انظر التصحيح بالأسفل.')+model);return}
+    catch(e){aiErr(out,e)}}
+   const L=localFree(ans);fin(L.ok,L.ok?'':'drop-be',ans);
+   show(fb,L.ok?'ok':'bad',`تحقق محلي مبسّط (لا يرى المعنى): كتبت ${L.n} ${L.n===1?'جملة':'جمل'}. ${L.miss.length?'هذه الجمل بلا am / is / are: <span class="en">'+L.miss.map(esc).join(' / ')+'</span>':'كل جملة فيها جسر.'}${L.n<2?' اكتب جملتين على الأقل.':''}`+model)};
+ }
+}
+
+/* ---------- roadmap ---------- */
+function unitStatus(u){
+ if(u.id==='be'){const s=(P.units.be||{}).status;return s||'now'}
+ const c=P.check&&P.check.per[u.id];if(!c)return 'planned';return c[0]===c[1]?'known':'focus'}
+const ST={now:['ابدأ الآن','go'],learning:['قيد التعلّم',''],weak:['يحتاج تقوية','badb'],mastered:['أتقنته','okb'],known:['نجحت في الفحص','okb'],focus:['ركّز عليه','badb'],planned:['لاحقًا','']};
+function recommend(){
+ if(!P.check)return 'نقطة البداية هي الوحدة 1. إذا كنت تعرف بعض هذه الوحدات، خذ فحص A1 السريع (3 دقائق) وسنعلّم ما يمكنك تخطّيه.';
+ const weak=UNITS.filter(u=>unitStatus(u)==='focus').map(u=>u.ar.split(':')[0]);
+ const be=P.check.per.be,bePass=be&&be[0]===be[1],beM=(P.units.be||{}).status==='mastered';
+ return `نتيجتك في الفحص: ${P.check.score} من ${CHECK.length}. `+(beM?'أتقنت الدرس 1 في الاختبار والكتابة. ':bePass?'أجبت عن أسئلة am / is / are كلها بشكل صحيح، لذلك يمكنك القفز إلى اختبار الدرس 1 لإثبات الإتقان بدل الدرس كاملًا. ':'ابدأ بالدرس 1، فهو أساس ما بعده. ')+(weak.length?'بعدها نركّز على: '+weak.join('، ')+'.':'')}
+function renderMeta(){
+ $('#units').innerHTML=UNITS.map((u,i)=>{const st=unitStatus(u),[lab,cls]=ST[st];
+  const act=u.id==='be'?(st==='mastered'?'<a class="btn ghost" href="#progress">راجع</a>':(P.check&&P.check.per.be&&P.check.per.be[0]===P.check.per.be[1]&&st!=='mastered'?'<a class="btn ghost" href="#lesson-be" data-step="9">اختبرني مباشرة</a> ':'')+'<a class="btn" href="#lesson-be">افتح الدرس</a>'):'<span class="note">يُبنى بعد إتقان ما قبله</span>';
+  return `<li class="unit ${u.id==='be'?'cur':''} ${st}"><span class="num">${i+1}</span><div><h3>${esc(u.ar)} <span class="badge ${cls}">${lab}</span></h3><p class="ex en">${g(u.ex)}</p></div><div class="act row">${act}</div></li>`}).join('');
+ $('#recText').textContent=recommend();
+ const r=P.rev.be;$('#dueDot').hidden=!(r&&r.next&&r.next<=today()&&r.step<5);
+ if(!$('#v-progress').hidden)renderProgress();
+}
+
+/* ---------- lesson ---------- */
+let step=0;
+function renderStepper(){const seen=P.steps.be||[];
+ $('#stepper').innerHTML=STEPS.map((n,i)=>`<button type="button" role="tab" aria-selected="${i===step}" class="${seen[i]?'seen':''}" data-go="${i}">${n}</button>`).join('');
+ $('#lbar').style.width=(seen.filter(Boolean).length*10)+'%'}
+function go(i,scroll=true){step=Math.max(0,Math.min(9,i));$$('.step').forEach(s=>s.hidden=+s.dataset.s!==step);
+ P.steps.be=P.steps.be||[];if(!P.steps.be[step]){P.steps.be[step]=1;if(!P.units.be)P.units.be={status:'learning'};else if(P.units.be.status==='now')P.units.be.status='learning';save()}
+ renderStepper();$('#prev').disabled=step===0;$('#next').textContent=step===9?'إلى سجلّ التقدّم':'التالي: '+STEPS[step+1];
+ const cur=$(`#stepper [data-go="${step}"]`);if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
+ if(scroll)$('#lhead').scrollIntoView({block:'start'})}
+$('#stepper').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)};
+$('#prev').onclick=()=>go(step-1);
+$('#next').onclick=()=>{if(step===9)location.hash='progress';else go(step+1)};
+
+function buildLesson(){
+ $$('[data-g]').forEach(el=>el.innerHTML=g(el.dataset.g));
+ $('#introPic').innerHTML=`<svg viewBox="0 0 200 210" role="img" aria-label="عمر يلوّح بيده">${person(100,200,1.75,{pose:'wave',shirt:'#2563eb'})}</svg><div class="bubble"><div class="sent">${chips("Hi! I^s +'m^v Omar.")}</div><div class="sent">${chips("I^s +'m^v a developer.")}</div>${spkBtn("Hi! I'm Omar. I'm a developer.")}</div>`;
+ $('#bridgeSvg').innerHTML=`<svg viewBox="0 0 150 60" aria-hidden="true"><path d="M8 44 Q75 -4 142 44" stroke="var(--v)" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M8 44 H142" stroke="var(--v)" stroke-width="4"/><path d="M38 44 V26 M75 44 V18 M112 44 V26" stroke="var(--v)" stroke-width="3"/></svg><span class="chip v">am / is / are</span>`;
+ // bridge demo
+ let bi=0;const brShow=()=>{const b=BR[bi];$('#brAr').textContent=b.ar;$('#brEn').innerHTML=chips(b.pre)+'<span class="slot" id="brSlot"></span>'+chips(b.post);$('#brNote').textContent='';$('#brSay').dataset.say=plain(b.pre+' '+b.be+' '+b.post);$('#brPlay').disabled=false};
+ brShow();
+ $('#brPlay').onclick=()=>{const s=$('#brSlot');if(!s)return;s.outerHTML=`<span class="chip v ${reduce?'':'drop'}">${BR[bi].be}</span>`;$('#brNote').textContent=BR[bi].note;$('#brPlay').disabled=true};
+ $('#brNext').onclick=()=>{bi=(bi+1)%BR.length;brShow()};
+ // doors + sorting game
+ const DL={am:['أنا فقط','I'],is:['واحد غيري: هو، هي، أو شيء','he · she · it'],are:['أنت، ونحن، وهم، وأي جمع','you · we · they']};
+ $('#doors').innerHTML=['am','is','are'].map(b=>`<div><button type="button" class="dbtn" data-be="${b}" aria-label="باب ${b}">${DOOR[b]}<span><span class="chip v">${b}</span><br><span class="dl">${DL[b][0]}</span><br><span class="dex en">${DL[b][1]}</span></span></button><div class="placed" id="pl-${b}"></div></div>`).join('');
+ let sel=null;const miss=new Set();
+ $('#sortPool').innerHTML=shuffle(SORT.map((s,i)=>i)).map(i=>`<button type="button" class="chip s pick" data-i="${i}">${esc(SORT[i][0])}</button>`).join('');
+ $('#sortPool').onclick=e=>{const c=e.target.closest('.pick');if(!c)return;$$('.pick.sel').forEach(x=>x.classList.remove('sel'));sel=c;c.classList.add('sel');show($('#sortMsg'),'info',`اخترت <span class="en">${esc(SORT[c.dataset.i][0])}</span>. الآن اضغط الباب المناسب.`)};
+ $('#doors').onclick=e=>{const d=e.target.closest('.dbtn');if(!d)return;const msg=$('#sortMsg');
+  if(!sel){show(msg,'info','اختر كلمة من الأسفل أولًا، ثم اضغط الباب.');return}
+  const [w,be]=SORT[sel.dataset.i];
+  if(be===d.dataset.be){sel.classList.remove('sel','pick');sel.disabled=true;$('#pl-'+be).append(sel);sel=null;
+   const left=$$('#sortPool .pick').length;show(msg,'ok',left?`صحيح: <span class="en">${esc(w)} ${be}</span>. بقي ${left}.`:'ممتاز! فرزت كل الكلمات. الآن تعرف لماذا يتغيّر الجسر.');say(w+' '+be)}
+  else{if(!miss.has(w)){miss.add(w);record(false,'agreement',w+' '+d.dataset.be,{q:'sort'})}show(msg,'bad',`ليس هذا الباب. ${esc(SORT_HINT(w))}`)}};
+ // patterns
+ $('#pats').innerHTML=PATS.map(p=>`<div class="pat"><span class="pl">${p.n}</span><div class="sent">${p.f.map((f,i)=>(i?'<span class="plus">+</span>':'')+`<span class="chip ${f[1]}">${esc(f[0])}</span>`).join('')}</div><p class="ex en">${g(p.ex)} ${spkBtn(plain(p.ex))}</p><p class="note" style="margin:0">${p.ar}</p></div>`).join('');
+ // transform
+ const TF={pos:{o:['he','is','a','teacher','p'],t:{he:'He',is:'is',p:'.'},n:'جملة خبرية: He is a teacher. = هو معلّم.',s:'He is a teacher.'},
+  neg:{o:['he','is','not','a','teacher','p'],t:{he:'He',is:'is',p:'.'},n:'not تأتي بعد الجسر مباشرة: He is not a teacher. وفي الكلام: He isn\'t a teacher.',s:'He is not a teacher.'},
+  q:{o:['is','he','a','teacher','p'],t:{he:'he',is:'Is',p:'?'},n:'الجسر قفز إلى أول الجملة فصارت سؤالًا: Is he a teacher? = هل هو معلّم؟',s:'Is he a teacher?'}};
+ $('#tf').innerHTML=`<span class="chip s" data-k="he">He</span><span class="chip v" data-k="is">is</span><span class="chip adv" data-k="not" hidden>not</span><span class="chip" data-k="a">a</span><span class="chip" data-k="teacher">teacher</span><span class="punct" data-k="p">.</span>`;
+ const tf=m=>{const box=$('#tf'),M=TF[m],first={};$$('[data-k]',box).forEach(e=>{if(!e.hidden)first[e.dataset.k]=e.getBoundingClientRect()});
+  $$('[data-k]',box).forEach(e=>{const k=e.dataset.k,i=M.o.indexOf(k);e.hidden=i<0;e.style.order=i;if(M.t[k])e.textContent=M.t[k]});
+  if(!reduce)$$('[data-k]',box).forEach(e=>{if(e.hidden)return;const f=first[e.dataset.k],l=e.getBoundingClientRect();
+   if(!f){e.animate([{transform:'scale(.2)',opacity:0},{transform:'none',opacity:1}],{duration:400,easing:'ease-out'});return}
+   const dx=f.left-l.left,dy=f.top-l.top;if(dx||dy)e.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:550,easing:'cubic-bezier(.3,1.25,.5,1)'})});
+  $('#tfNote').textContent=M.n;$('#tfSay').dataset.say=M.s;
+  $$('[data-tf]').forEach(b=>b.classList.toggle('ghost',b.dataset.tf!==m))};
+ $$('[data-tf]').forEach(b=>b.onclick=()=>tf(b.dataset.tf));$('#tfNote').textContent=TF.pos.n;
+ $('#ctr').innerHTML=CONTR.map(c=>`<div><span>${esc(c[0])} → <b>${esc(c[1])}</b></span>${spkBtn(c[1])}</div>`).join('');
+ // examples
+ $('#ctx').innerHTML=CTX.map(c=>`<div class="card"><h3>${c.h}</h3>${c.l.map(l=>`<div class="line">${spkBtn(plain(l[0]))}<div><span class="en">${g(l[0])}</span><span class="tr">${esc(l[1])}</span></div></div>`).join('')}</div>`).join('');
+ $('#lr').innerHTML=LR.map((x,i)=>`<div class="lri"><div class="syl">${x.syl.map(s=>s[1]<0?'<span class="gapw"></span>':`<span class="k${s[1]}"><i></i>${esc(s[0])}</span>`).join('')}${x.rise?'<svg width="34" height="30" viewBox="0 0 34 30" aria-hidden="true"><path d="M3 26 Q20 24 29 6" stroke="var(--v)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M22 6 L30 4 L30 13" stroke="var(--v)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>':''}</div>
+  <p class="note">${esc(x.tip)}</p><div class="row">${spkBtn(x.t,' استمع')}<button type="button" class="ghost spk" data-say="${esc(x.t)}" data-rate=".75">${ICON.spk} ببطء</button><button type="button" class="ghost mic mics" data-lr="${i}">${ICON.mic} قلها</button></div>
+  <p class="heard" id="heard-${i}"></p><p class="note" id="lres-${i}" aria-live="polite"></p></div>`).join('');
+ $('#lr').addEventListener('click',e=>{const b=e.target.closest('[data-lr]');if(!b||!dict)return;
+  if(b.classList.contains('live')){dict.stop().catch(()=>{});return}
+  const i=+b.dataset.lr;dT={btn:b,text:LR[i].t,heard:$('#heard-'+i),res:$('#lres-'+i)};dText='';dT.heard.textContent='';dT.res.textContent='أنا أستمع… قل الجملة ثم اضغط الزر مرة أخرى.';
+  dict.start().catch(err=>{dT=null;if(err&&err.code==='not_granted')document.body.classList.remove('mic');$('#lres-'+i).textContent='لم يبدأ الاستماع. يمكنك المحاولة لاحقًا أو التدرّب بصوت عالٍ دون تسجيل.'})});
+ // mistakes
+ $('#errs').innerHTML=ERRS.map((x,i)=>`<div class="err"><span class="xl n">خطأ</span><p class="xbad">${esc(x.bad)}</p><button type="button" class="ghost" data-err="${i}">أين الخطأ؟ اكشف التصحيح</button><div hidden id="err-${i}"><span class="xl y">صحيح</span><p class="xgood">${g(x.good)} ${spkBtn(plain(x.good))}</p><p style="margin:0">${esc(x.why)}</p></div></div>`).join('');
+ $('#errs').onclick=e=>{const b=e.target.closest('[data-err]');if(!b)return;b.hidden=true;$('#err-'+b.dataset.err).hidden=false};
+ // exercises
+ const list=(sel,items,mode)=>{const el=$(sel);el.innerHTML=items.map((_,i)=>`<div class="item" id="${el.id}-${i}"></div>`).join('');items.forEach((it,i)=>mountItem($('#'+el.id+'-'+i),it,mode))};
+ list('#exMC',MC,'practice');list('#exBuild',BUILD,'practice');list('#exFix',FIX,'practice');list('#exTr',TR,'practice');list('#exTrAr',TREN,'practice');
+ // conversation
+ convoStart();
+ // memory
+ const MN=[['am',DOOR.am,'am لا تعيش إلا مع I. صديقان لا يفترقان: I am = I\'m.'],['is',DOOR.is,'is للواحد غيرك: هو، هي، أو شيء مثل الخادم أو الطقس.'],['are',DOOR.are,'are للجماعة، وyou معهم دائمًا، حتى لو كان شخصًا واحدًا.']];
+ $('#mn').innerHTML=MN.map(m=>`<div class="card">${m[1]}<span class="chip v">${m[0]}</span><p style="margin:0">${esc(m[2])}</p></div>`).join('');
+ $('#cards').innerHTML=VOC.map((v,i)=>`<div class="fc" id="fc-${i}"><div class="fci" role="button" tabindex="0" aria-label="بطاقة ${esc(v[0])}، اضغط لقلبها" data-fc="${i}"><div class="face front"><span class="w en">${esc(v[0])}</span><span class="x en">${esc(v[2])}</span></div><div class="face back"><span class="w">${esc(v[1])}</span><span class="x en">${esc(v[2])}</span></div></div><div class="fcb">${spkBtn(v[2])}<button type="button" class="ghost" data-know="${i}">أعرفها</button></div></div>`).join('');
+ $('#cards').onclick=e=>{const f=e.target.closest('[data-fc]');if(f){f.parentElement.classList.toggle('on');return}
+  const k=e.target.closest('[data-know]');if(k){const w=VOC[k.dataset.know][0],has=P.vocab.includes(w);P.vocab=has?P.vocab.filter(x=>x!==w):P.vocab.concat(w);save();restoreVocab()}};
+ $('#cards').onkeydown=e=>{const f=e.target.closest('[data-fc]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.parentElement.classList.toggle('on')}};
+ restoreVocab();
+ // test
+ $('#testGo').onclick=()=>runQuiz(TEST,$('#testBox'),'lesson');
+}
+function restoreVocab(){VOC.forEach((v,i)=>{const k=P.vocab.includes(v[0]),c=$('#fc-'+i);if(!c)return;c.classList.toggle('known',k);const b=$(`[data-know="${i}"]`);if(b)b.textContent=k?'محفوظة ✓':'أعرفها'})}
+
+let ci=0,cMiss=new Set();
+function addMsg(who,en,ar){const d=document.createElement('div');d.className='msg '+who;
+ d.innerHTML=who==='l'?`${avatar(LINA)}<div class="bub"><p class="en">${esc(en)}</p>${ar?`<p class="tr">${esc(ar)}</p>`:''}${spkBtn(en)}</div>`:`<div class="bub"><p class="en">${esc(en)}</p></div>`;$('#chat').append(d)}
+function convoStart(){ci=0;cMiss=new Set();$('#chat').innerHTML='';$('#cfb').className='fb';$('#cfb').innerHTML='';convoTurn()}
+function convoTurn(){const c=CONVO[ci];addMsg('l',c.l,c.ar);const rp=$('#reply');
+ if(c.free){rp.innerHTML=`<textarea class="en" id="cfree" dir="ltr" aria-label="ردّك على لينا" placeholder="I'm … I'm a … I'm from …"></textarea><div class="row"><button type="button" id="csend">أرسل إلى لينا</button></div><div class="ai-out" id="cai" hidden></div>`;
+  $('#csend').onclick=async()=>{const ans=$('#cfree').value.trim();if(!ans)return;addMsg('me',ans);$('#csend').disabled=true;const fb=$('#cfb'),out=$('#cai');let ok=null;
+   if(sample){show(fb,'info','Claude يقرأ ردّك…');try{const r=await askJSON(teacherPrompt('In a first-day-at-work chat, introduce yourself to your team lead in 2 or 3 sentences (name, job, where you are from, how you feel).',ans,'ok is true only if there are at least 2 sentences and am/is/are is used correctly wherever needed.'));out.hidden=false;renderAI(out,r);ok=r.ok===true;record(ok,(Array.isArray(r.tags)&&TAGS[r.tags[0]])?r.tags[0]:'other',ans,{l:'convo'})}catch(e){aiErr(out,e)}}
+   if(ok===null){const L=localFree(ans);ok=L.ok;record(ok,'drop-be',ans,{l:'convo'});out.hidden=false;out.innerHTML=`<p class="fb info">تحقق محلي مبسّط: ${L.miss.length?'هذه الجمل بلا am / is / are: <span class="en">'+L.miss.map(esc).join(' / ')+'</span>':'كل جملة فيها جسر.'}${L.n<2?' اكتب جملتين على الأقل.':''}</p>`}
+   P.units.be=P.units.be||{status:'learning'};if(ok){P.units.be.convo=true;save()}
+   addMsg('l',ok?'Nice to meet you! Welcome to the team.':'Nice to meet you! Welcome to the team.',ok?'سعدت بلقائك! أهلًا بك في الفريق.':'سعدت بلقائك! أهلًا بك في الفريق.');
+   show(fb,ok?'ok':'bad',(ok?'أحسنت، تحدثت عن نفسك بجمل صحيحة.':'انظر التصحيح أعلاه، ثم أعد المحادثة وجرّب مرة أخرى.')+' <button type="button" class="ghost sm" id="cagain">أعد المحادثة</button>');$('#cagain').onclick=convoStart};
+  return}
+ rp.innerHTML=c.o.map((o,i)=>`<button type="button" class="opt" data-co="${i}">${esc(o[0])}</button>`).join('');
+ rp.onclick=e=>{const b=e.target.closest('[data-co]');if(!b||b.disabled)return;const o=c.o[+b.dataset.co];
+  if(o[1]){$('#cfb').className='fb';$('#cfb').innerHTML='';rp.onclick=null;addMsg('me',o[0]);ci++;convoTurn()}
+  else{b.disabled=true;b.classList.add('wrong');if(!cMiss.has(ci)){cMiss.add(ci);record(false,o[2],o[0],{l:c.l})}show($('#cfb'),'bad',`<b>${TAGS[o[2]].n}.</b> ${esc(o[3])}`)}}}
+
+/* ---------- quizzes: lesson test and spaced review ---------- */
+function runQuiz(items,wrap,kind){
+ let idx=0;const res=[];const box=wrap.querySelector('[id$="item"]')||wrap;
+ if(kind==='lesson'){$('#testIntro').hidden=true;$('#testRes').hidden=true;wrap.hidden=false}
+ const nextBtn=kind==='lesson'?$('#tnext'):$('#rnext'),bar=kind==='lesson'?$('#tbar'):$('#rbar'),cnt=kind==='lesson'?$('#tcount'):$('#rcount');
+ const showQ=()=>{bar.style.width=(idx/items.length*100)+'%';cnt.textContent=`السؤال ${idx+1} من ${items.length}`;nextBtn.hidden=true;
+  box.id=box.id||'qitem';mountItem(box,items[idx],'test',r=>{res[idx]=r;nextBtn.hidden=false;nextBtn.textContent=idx===items.length-1?'أظهر النتيجة':'السؤال التالي';nextBtn.focus({preventScroll:true})});const f=box.querySelector('input,textarea');if(f)f.focus({preventScroll:true})};
+ nextBtn.onclick=()=>{if(idx<items.length-1){idx++;showQ()}else finish()};
+ const finish=()=>{bar.style.width='100%';if(kind==='lesson')lessonResult(items,res);else reviewResult(items,res)};
+ showQ()}
+function analysis(items,res){
+ const tags={},kinds={};items.forEach((it,i)=>{const r=res[i]||{ok:false,tag:'other'};const k=it.k||({mc:'اختيار',build:'ترتيب',fix:'تصحيح',tr:'ترجمة'}[it.t]);kinds[k]=kinds[k]||[0,0];kinds[k][1]++;if(r.ok)kinds[k][0]++;else tags[r.tag||'other']=(tags[r.tag||'other']||0)+1});
+ const tagHTML=Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="card"><b>${TAGS[t].n}</b> × ${n}<p style="margin:.3em 0 0">${TAGS[t].c}</p></div>`).join(''):'<p>لا أخطاء. ممتاز.</p>';
+ const kindHTML=Object.entries(kinds).map(([k,[c,t]])=>`<div class="brow"><span>${k}</span><div class="btrack"><i style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`).join('');
+ return {tagHTML,kindHTML}}
+const IV={strong:[3,7,14,30,60],normal:[1,3,7,14,30],weak:[1,2,4,7,14]};
+function lessonResult(items,res){
+ const auto=items.map((it,i)=>[it,res[i]]).filter(([it])=>it.t!=='free'),score=auto.filter(([,r])=>r&&r.ok).length,total=auto.length;
+ const fr=res[items.findIndex(it=>it.t==='free')],prod=!!(fr&&fr.ok);
+ const pct=score/total,mastered=score>=8&&prod,status=mastered?'mastered':pct<.6?'weak':'learning';
+ const ivk=pct>=.9?'strong':pct>=.6?'normal':'weak',iv=IV[ivk];
+ P.units.be=Object.assign(P.units.be||{},{status,best:Math.max(score,(P.units.be&&P.units.be.best)||0),prod:prod||!!(P.units.be&&P.units.be.prod)});
+ P.tests.unshift({d:today(),u:'be',s:score,t:total,prod});P.tests=P.tests.slice(0,20);
+ P.rev.be={step:0,iv,next:addDays(today(),iv[0])};save();
+ const {tagHTML,kindHTML}=analysis(items,res);
+ $('#testBox').hidden=true;const R=$('#testRes');R.hidden=false;
+ R.innerHTML=`<div class="res"><div class="score en">${score}/${total}</div>
+ <p class="lead">${mastered?'أتقنت الدرس 1: أجبت بدقة وكتبت جملًا صحيحة وحدك.':prod?'اقتربت من الإتقان. تحتاج 8 من 10 على الأقل.':score>=8?'إجاباتك ممتازة، لكن مهمة الكتابة لم تنجح بعد. الإتقان يعني أن تكتب وحدك بشكل صحيح.':'تحتاج تقوية قبل الانتقال. راجع الأجزاء التي أخطأت فيها ثم أعد الاختبار.'}</p>
+ <h3>حسب نوع المهارة</h3><div class="bars">${kindHTML}</div>
+ <h3>أخطاؤك وأسبابها</h3><div class="errs">${tagHTML}</div>
+ <h3>مراجعتك القادمة</h3><p>${fmt(P.rev.be.next)}. المواعيد كلها: بعد ${iv.join(' و')} يومًا من اليوم. ${ivk==='strong'?'نتيجتك قوية، لذلك المسافات أطول.':ivk==='weak'?'المسافات أقصر لأن المفهوم ما زال يحتاج تثبيتًا.':''}</p>
+ <div class="row"><button type="button" id="retest" class="ghost">أعد الاختبار</button><a class="btn" href="#progress">افتح سجلّ التقدّم</a></div>
+ ${mastered?'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 2، التعريف بنفسك. اطلب من Claude في المحادثة أن يبنيها، وسيقرأ سجلّك ليركّز على أخطائك.</p>':''}</div>`;
+ $('#retest').onclick=()=>runQuiz(TEST,$('#testBox'),'lesson')}
+function startReview(){
+ const B=$('#revBox'),r=P.rev.be;
+ if(!r){B.innerHTML='<p class="fb info">لا توجد مراجعة بعد. أكمل اختبار الدرس 1 أولًا، وسنحدد لك مواعيد المراجعة.</p><a class="btn" href="#lesson-be" data-step="9">اذهب إلى اختبار الدرس 1</a>';return}
+ const pick=(a,n)=>shuffle(a).slice(0,n),T=TEST.filter(t=>t.t!=='free');
+ const mc=pick(MC.concat(T.filter(t=>t.t==='mc')),2),bd=pick(BUILD.concat(T.filter(t=>t.t==='build')),1),fx=pick(FIX.concat(T.filter(t=>t.t==='fix')),1),tr=pick(TR.concat(T.filter(t=>t.t==='tr')),2);
+ const items=[mc[0],bd[0],tr[0],fx[0],mc[1],tr[1]];
+ B.innerHTML=`<div class="pbar"><i id="rbar"></i></div><p class="note" id="rcount" style="margin-top:8px"></p><div class="item" id="ritem"></div><div class="row" style="margin-top:12px"><button type="button" id="rnext" hidden>السؤال التالي</button></div>`;
+ runQuiz(items,B,'review')}
+function reviewResult(items,res){
+ const score=res.filter(r=>r&&r.ok).length,r=P.rev.be;
+ if(score/items.length>=.8){r.step++;r.next=r.step<r.iv.length?addDays(today(),r.iv[r.step]-r.iv[r.step-1]):null}else{r.step=Math.max(0,r.step-1);r.next=addDays(today(),1)}
+ P.tests.unshift({d:today(),u:'be-review',s:score,t:items.length});P.tests=P.tests.slice(0,20);save();
+ const {tagHTML}=analysis(items,res);
+ $('#revBox').innerHTML=`<div class="res"><div class="score en">${score}/${items.length}</div><p class="lead">${score/items.length>=.8?'مراجعة ناجحة، فابتعد موعد المراجعة القادمة.':'اقترب موعد المراجعة القادمة إلى الغد لتثبيت المفهوم.'}</p><p>${r.next?'المراجعة القادمة: '+fmt(r.next):'أكملت كل مراجعات هذا الدرس.'}</p><h3>أخطاؤك</h3><div class="errs">${tagHTML}</div><a class="btn" href="#progress">العودة إلى سجلّ التقدّم</a></div>`}
+
+/* ---------- A1 check ---------- */
+let chkI=0,chkA=[];
+function startCheck(){chkI=0;chkA=[];checkQ()}
+function checkQ(){const B=$('#chk');
+ if(chkI>=CHECK.length)return checkDone();
+ const c=CHECK[chkI];
+ B.innerHTML=`<div class="pbar"><i style="width:${chkI/CHECK.length*100}%"></i></div><p class="note" style="margin-top:8px">السؤال ${chkI+1} من ${CHECK.length}</p><p class="chk-q">${blank(c.q)}</p><div class="opts">${c.o.map((o,i)=>`<button type="button" class="opt" data-c="${i}">${esc(o)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="ghost" data-c="-1">لا أعرف</button></div>`;
+ B.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;chkA[chkI]=+b.dataset.c;chkI++;checkQ()}}
+function checkDone(){const per={};let score=0;
+ CHECK.forEach((c,i)=>{per[c.u]=per[c.u]||[0,0];per[c.u][1]++;if(chkA[i]===c.a){per[c.u][0]++;score++}});
+ P.check={d:today(),score,per};save();
+ const wrong=CHECK.map((c,i)=>[c,chkA[i]]).filter(([c,a])=>a!==c.a);
+ const B=$('#chk');B.onclick=null;
+ B.innerHTML=`<div class="res"><div class="score en">${score}/${CHECK.length}</div><p class="lead">${esc(recommend())}</p>
+ <h3>حسب الوحدة</h3><div class="bars">${UNITS.filter(u=>per[u.id]).map(u=>{const [c,t]=per[u.id];return `<div class="brow"><span>${esc(u.ar.split(':')[0])}</span><div class="btrack"><i class="${c<t?'w':''}" style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`}).join('')}</div>
+ ${wrong.length?`<h3>الأسئلة التي تحتاجها</h3><div class="items">${wrong.map(([c,a])=>`<div class="item"><p class="en" style="font-size:20px;margin:0;text-align:left">${esc(c.q.replace('___','['+c.o[c.a]+']'))}</p><p class="note" style="margin:0">${a<0?'اخترت «لا أعرف»':'إجابتك: <span class="en">'+esc(c.o[a])+'</span>'}</p></div>`).join('')}</div>`:''}
+ <p class="note" style="margin-top:14px">هذا الفحص يقيس التعرّف فقط. الإتقان يُثبت عندما تكتب وتتكلم وحدك، لذلك لن نعلّم أي وحدة «متقنة» من هذا الفحص.</p>
+ <div class="row"><a class="btn big" href="#lesson-be"${per.be&&per.be[0]===per.be[1]?' data-step="9"':''}>${per.be&&per.be[0]===per.be[1]?'اختبرني في الدرس 1 مباشرة':'ابدأ الدرس 1'}</a><a class="btn ghost" href="#roadmap">عرض الخطة</a><button type="button" class="ghost" id="chkAgain">أعد الفحص</button></div></div>`;
+ $('#chkAgain').onclick=startCheck}
+
+/* ---------- progress view ---------- */
+function summary(){const be=P.units.be||{},m=Object.entries(P.mistakes).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+ return [`Visual English path: progress summary (${today()})`,`Native language: Arabic. Current level: A1 (estimated). Started: ${P.started}.`,
+ P.check?`Quick A1 check (${P.check.d}): ${P.check.score}/${CHECK.length}. Gaps: ${UNITS.filter(u=>unitStatus(u)==='focus').map(u=>u.id).join(', ')||'none'}.`:'Quick A1 check: not taken.',
+ `Lesson 1, am/is/are: steps seen ${(P.steps.be||[]).filter(Boolean).length}/10; status ${be.status||'not started'}; best test ${be.best!=null?be.best+'/10':'none'}; free writing ${be.prod?'passed':'not yet passed'}; role-play free reply ${be.convo?'passed':'not yet'}.`,
+ `Recurring mistakes: ${m.length?m.map(([t,n])=>t+' x'+n).join(', '):'none yet'}.`,
+ `Words learned: ${P.vocab.join(', ')||'none yet'}.`,
+ `Next review: ${P.rev.be&&P.rev.be.next?P.rev.be.next+' (interval step '+(P.rev.be.step+1)+' of 5)':'not scheduled'}.`,
+ P.log.length?'Recent errors:\n'+P.log.slice(0,8).map(e=>`- [${e.tag}] "${e.ans}"`).join('\n'):'Recent errors: none.'].join('\n')}
+function renderProgress(){
+ setSave(saveMode);
+ const be=P.units.be||{},seen=(P.steps.be||[]).filter(Boolean).length,mastered=UNITS.filter(u=>unitStatus(u)==='mastered').length;
+ $('#kpis').innerHTML=[[`<span class="en">A1</span>`,'المستوى التقديري الآن'],[`${mastered}/10`,'وحدات A1 أتقنتها'],[`${seen}/10`,'أجزاء الدرس 1 التي فتحتها'],[be.best!=null?be.best+'/10':'—','أفضل نتيجة في اختبار الدرس 1'],[String(P.vocab.length),'كلمات تعرفها']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ $('#ladder').innerHTML=LEVELS.map((L,i)=>`<div class="rung en ${i===0?'cur':''}">${i===0?`<i style="width:${Math.max(4,mastered*10)}%"></i>`:''}${L.c}</div>`).join('');
+ $('#ladderNote').textContent=`أنت في A1. الانتقال إلى A2 يكون عندما تتقن وحدات A1 العشر وتنجح في مهمة تواصل حقيقية، لا بعدد الدروس.`;
+ const mast=UNITS.filter(u=>unitStatus(u)==='mastered').map(u=>u.ar),known=UNITS.filter(u=>unitStatus(u)==='known').map(u=>u.ar+' (نجحت في الفحص، ويحتاج إثباتًا بالاستخدام)');
+ $('#pMast').innerHTML=mast.concat(known).map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="empty">لا شيء بعد. أنهِ اختبار الدرس 1 بنجاح.</li>';
+ const weakU=UNITS.filter(u=>['weak','focus'].includes(unitStatus(u))).map(u=>u.ar),weakT=Object.entries(P.mistakes).filter(e=>e[1]>=2).map(e=>TAGS[e[0]].n);
+ $('#pWeak').innerHTML=weakU.concat(weakT).map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="empty">لا شيء مسجّل بعد.</li>';
+ const m=Object.entries(P.mistakes).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),mx=m.length?m[0][1]:1;
+ $('#pMist').innerHTML=m.length?m.map(([t,n])=>`<div class="brow"><span title="${esc(TAGS[t].c)}">${TAGS[t].n}</span><div class="btrack"><i class="w" style="width:${n/mx*100}%"></i></div><span>×${n}</span></div>`).join('')+`<p class="note" style="margin:6px 0 0">السبب الأكثر تكرارًا: ${TAGS[m[0][0]].c}</p>`:'<p class="empty">لم تُسجّل أخطاء بعد.</p>';
+ const r=P.rev.be;
+ if(r&&r.next){const due=r.next<=today();let d=r.next,list=[d];for(let k=r.step+1;k<r.iv.length;k++){d=addDays(d,r.iv[k]-r.iv[k-1]);list.push(d)}
+  $('#pRev').innerHTML=`<ol>${list.map((x,i)=>`<li>${fmt(x)}${i===0&&due?' <span class="badge badb">مستحقة الآن</span>':''}</li>`).join('')}</ol><a class="btn ${due?'':'ghost'}" href="#review">${due?'ابدأ مراجعة اليوم':'راجع الآن على أي حال'}</a>`}
+ else $('#pRev').innerHTML=r&&!r.next?'<p>أكملت كل مراجعات الدرس 1.</p>':'<p class="empty">تبدأ المواعيد بعد اختبار الدرس 1: بعد 1 و3 و7 و14 و30 يومًا، وتتغيّر حسب نتيجتك.</p>';
+ $('#pVocab').innerHTML=P.vocab.length?P.vocab.map(w=>`<span class="chip">${esc(w)}</span>`).join(''):'<p class="empty" style="direction:rtl">اضغط «أعرفها» على بطاقات الكلمات في الدرس.</p>';
+ $('#pTests').innerHTML=P.tests.length?`<div class="bars">${P.tests.slice(0,8).map(t=>`<div class="brow"><span>${t.u==='be'?'اختبار الدرس 1':'مراجعة'} · ${fmt(t.d)}</span><div class="btrack"><i style="width:${t.s/t.t*100}%"></i></div><span>${t.s}/${t.t}</span></div>`).join('')}</div>`:'<p class="empty">لا توجد نتائج بعد.</p>';
+ $('#pSum').textContent=summary()}
+$('#copySum').onclick=()=>{const t=summary();try{navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent='نُسخ الملخص.',()=>manual())}catch(e){manual()}
+ function manual(){const s=getSelection(),rg=document.createRange();rg.selectNodeContents($('#pSum'));s.removeAllRanges();s.addRange(rg);$('#copyMsg').textContent='تعذّر النسخ التلقائي. النص محدد الآن، انسخه يدويًا.'}};
+$('#resetP').onclick=()=>{$('#resetAsk').hidden=false};$('#resetNo').onclick=()=>{$('#resetAsk').hidden=true};
+$('#resetYes').onclick=()=>{P=fresh();save();$('#resetAsk').hidden=true;restoreVocab();renderStepper();renderProgress()};
+
+/* ---------- global wiring ---------- */
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&s.dataset.say){say(s.dataset.say,+(s.dataset.rate||1))}
+ const a=e.target.closest('a[data-step]');if(a){pendingStep=+a.dataset.step}});
+let pendingStep=null;
+const VIEWS=['roadmap','a1-check','lesson-be','progress','review'];let checkStarted=false;
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='roadmap';
+ VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));
+ if(h==='a1-check'&&!checkStarted){checkStarted=true;startCheck()}
+ if(h==='progress')renderProgress();
+ if(h==='review')startReview();
+ if(h==='lesson-be'){if(pendingStep!=null){go(pendingStep,false);pendingStep=null}else go(step,false)}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+function start(d){
+ $('#stairs').innerHTML=stairsSVG();
+ $('#levels').innerHTML=LEVELS.map((L,i)=>`<div class="lv ${i===0?'cur':''}"><div class="row" style="justify-content:space-between"><span class="code en">${L.c}</span>${i===0?'<span class="badge go">أنت هنا</span>':''}</div><div class="nm">${L.ar} · <span class="en">${L.en}</span></div><p style="margin-bottom:.5em">${L.can}</p><p class="fx">${L.fx}</p><div class="mixbar"><i style="width:${L.mix}%"></i></div><div class="mixlab"><span>عربي ${L.mix}%</span><span class="en">English ${100-L.mix}%</span></div></div>`).join('');
+ $('#key').innerHTML=KEY.map(k=>`<div><span class="chip ${k[0]}">${k[2]}</span><span>${k[1]}</span></div>`).join('');
+ $('#keyEx').innerHTML=chips('My_team^s is^v not^adv ready^adj for^prep the demo.')+'<span class="plus" style="margin:0 6px">·</span>'+chips('She^s is^aux writing^v the_report^o.');
+ $('#keyEx').insertAdjacentHTML('afterend','<p class="note">في الدرس 1 تكون am / is / are فعلًا رئيسيًا (أحمر). عندما تساعد فعلًا آخر، مثل is writing، تصبح فعلًا مساعدًا (أصفر). ستراه في A2.</p>');
+ $$('.spk').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ICON.spk)});
+ audioUI();buildLesson();renderMeta();
+ if(d&&typeof d.step==='number')step=d.step;
+ route();
+ if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({step}));
+ const C=window.claude;
+ if(!C||!C.use){setSave('local');return}
+ C.use('tts').then(t=>{if(t){tts=t;audioUI()}}).catch(()=>{});
+ C.use('dictation').then(x=>{if(x){dict=x;setupDict()}}).catch(()=>{});
+ C.use('sample').then(s=>{if(s){sample=s;document.body.classList.add('ai')}}).catch(()=>{});
+ initDb(C);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
