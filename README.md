@@ -12,6 +12,7 @@ An interactive, illustrated English course for Arabic speakers, starting at CEFR
 - A quick A1 check that shows which units you can skip
 - Lesson 1: am / is / are, with animations, colour-coded sentences, exercises, a role-play and a scored test
 - Lesson 2: introducing yourself, with a question builder, a personal ID card, question words, a/an by sound, capital letters, a tech-meetup role-play and a scored test
+- Lesson 3: a / an / the, with a comic strip, a "which laptop?" spotlight, a decision tree, a work-email cloze, an IT-support role-play and a scored test
 - A progress record with recurring mistakes and spaced review dates (1, 3, 7, 14 and 30 days)
 
 ## Run it

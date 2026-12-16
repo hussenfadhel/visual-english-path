@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual English path</title>
-<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are and on introducing yourself, with colour-coded sentences, animations, a question builder, a personal ID card, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
+<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, and the articles a, an and the, with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,13 +64,15 @@ textarea{min-height:110px;resize:vertical}
 input.en,textarea.en{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}
 /* grammar colours */
 .chip{display:inline-flex;align-items:center;padding:3px 12px 1px;border-radius:10px;font:600 20px/1.5 "Baloo Bhaijaan 2",sans-serif;background:var(--sf);color:var(--ink);border:2px solid var(--ln);direction:ltr;white-space:nowrap}
-.board .chip:not(.s):not(.v):not(.o):not(.adj):not(.adv):not(.prep):not(.aux):not(.q){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:var(--chalk)}
+.board .chip:not(.s):not(.v):not(.o):not(.adj):not(.adv):not(.prep):not(.aux):not(.q):not(.fx){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:var(--chalk)}
 .chip.s{background:var(--s);border-color:var(--s);color:#fff}.chip.v{background:var(--v);border-color:var(--v);color:#fff}.chip.o{background:var(--o);border-color:var(--o);color:#fff}.chip.adj{background:var(--adj);border-color:var(--adj);color:#fff}.chip.adv{background:var(--adv);border-color:var(--adv);color:#fff}.chip.prep{background:var(--prep);border-color:var(--prep);color:#fff}.chip.aux{background:var(--aux);border-color:var(--aux);color:#1c1700}
 .chip.q{background:transparent;border:2.5px dashed currentColor;color:var(--ink);font-weight:800}
 .board .chip.q,.bubble .chip.q{color:inherit}
 .g{font-weight:700;text-decoration:underline 3px;text-underline-offset:5px}
 .g.s{color:var(--s-t)}.g.v{color:var(--v-t)}.g.o{color:var(--o-t)}.g.adj{color:var(--adj-t)}.g.adv{color:var(--adv-t)}.g.prep{color:var(--prep-t)}.g.aux{color:var(--aux-t)}
 .g.q{font-weight:800;text-decoration:underline dashed 2px}
+.chip.fx{border:3px solid var(--ink);font-weight:800}
+.g.fx{font-weight:800;text-decoration:underline double 2px;text-underline-offset:4px}
 .sent{display:flex;flex-wrap:wrap;gap:8px;align-items:center;direction:ltr;min-height:52px}
 .punct{font:700 24px/1 "Baloo Bhaijaan 2",sans-serif}
 .plus{font-weight:700;color:var(--mute)}
@@ -285,6 +287,29 @@ pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:1
 .wh .en{font-size:17px}
 .ctr#in-art b{color:inherit;text-decoration:underline 2px}
 .train{margin:0 0 14px;background:var(--sf);border-radius:20px;padding:14px}
+/* lesson 3 */
+.comic{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.panel{margin:0;border:2px solid var(--ln);border-radius:18px;overflow:hidden;background:var(--bg);transition:opacity .3s}
+.panel.dim{opacity:.3}.panel.cur{border-color:var(--ink)}
+.panel figcaption{padding:10px 12px;display:grid;gap:4px}
+.panel .sent{min-height:0;gap:5px}.panel .chip{font-size:16px;padding:2px 8px 0}
+.panel .tr{color:var(--mute);font-size:15px;margin:0}.panel .why2{margin:0;font-weight:600;font-size:15px}
+.spot svg{width:100%;max-width:600px;border-radius:14px}
+.ring{opacity:0;transition:opacity .2s}.ring.on{opacity:1}.ring.dash{stroke-dasharray:7 6}.ring.thin{stroke-width:1.5}
+.tree{border:2px solid var(--ln);border-radius:20px;padding:16px;display:grid;gap:10px}
+.tcases{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}.tcases button{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:16px}
+.tq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:10px 12px;opacity:.4}
+.tq.act{opacity:1;border-color:var(--ink)}.tq.done{opacity:1}.tq.wrongq{border-color:var(--badI);background:var(--bad)}
+.yn{display:flex;gap:6px}
+.cloze{font-size:19px;line-height:2.5;text-align:left}
+.cz{width:auto;min-height:40px;padding:2px 6px;font-size:17px;display:inline-block;margin:0 3px;border-radius:10px;font-family:"Baloo Bhaijaan 2",sans-serif}
+.cz.right{border-color:var(--okI);background:var(--ok)}.cz.wrong{border-color:var(--badI);background:var(--bad)}
+.almap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
+.al{font:800 60px/1 "IBM Plex Sans Arabic",sans-serif;width:110px;height:110px;display:grid;place-items:center;border-radius:24px;background:var(--board);color:var(--chalk)}
+.alrows{display:grid;gap:8px}
+.alr{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
+.alr .en{font-size:18px}.arr{font-weight:800;color:var(--mute)}
+@media(max-width:600px){.almap{grid-template-columns:minmax(0,1fr)}.al{width:80px;height:80px;font-size:44px}.alr{grid-template-columns:auto minmax(0,1fr)}.alr .arr{display:none}.tq{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hgrid,.two,.idgrid{grid-template-columns:minmax(0,1fr)}.stairs{order:-1}}
 @media(max-width:600px){.doors,.mn{grid-template-columns:minmax(0,1fr)}.dbtn{flex-direction:row;justify-content:flex-start;text-align:right}.dbtn svg{width:110px;flex:none}.unit{grid-template-columns:40px minmax(0,1fr)}.unit .act{grid-column:2}.brow{grid-template-columns:minmax(0,1fr) 3em}.brow .btrack{grid-column:1/-1;grid-row:2}.ladder .rung{font-size:15px}.pic{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -298,6 +323,7 @@ pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:1
    <a href="#a1-check" data-v="a1-check">فحص A1</a>
    <a href="#lesson-be" data-v="lesson-be">الدرس 1</a>
    <a href="#lesson-intro" data-v="lesson-intro">الدرس 2</a>
+   <a href="#lesson-articles" data-v="lesson-articles">الدرس 3</a>
    <a href="#progress" data-v="progress">تقدّمي <span class="due" id="dueDot" hidden title="مراجعة مستحقة"></span></a>
   </nav>
  </div>
@@ -649,6 +675,138 @@ pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:1
  </div>
 </section>
 
+<!-- ============ LESSON 3 ============ -->
+<section id="v-lesson-articles" class="view lesson" data-l="articles" hidden>
+ <div class="band board lhead">
+  <div class="in">
+   <p class="kick">المستوى A1 · الدرس 3</p>
+   <h1><span class="en">a / an / the</span>، أم لا شيء؟</h1>
+   <div class="stepper" role="tablist" aria-label="أجزاء الدرس"></div>
+   <div class="pbar"><i class="lbar"></i></div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="in">
+
+  <div class="step" data-s="0">
+   <div class="two">
+    <div>
+     <h2>بعد هذا الدرس ستستطيع:</h2>
+     <ul class="can">
+      <li>أن تذكر الشيء أول مرة بـ <b class="en">a / an</b>، ثم تعود إليه بـ <b class="en">the</b>: <span class="en" data-g="I^s have^v a^fx laptop^o. The^fx laptop^s is^v new^adj."></span></li>
+      <li>أن تعرف متى تختفي «ال» العربية في الإنجليزية: <span class="en" data-g="Life^s is^v short^adj."></span> · <span class="en" data-g="I^s +'m^v from^prep Iraq."></span></li>
+      <li>أن تستخدم <b class="en">the</b> مع الأشياء الوحيدة والمعروفة: <span class="en" data-g="The^fx internet^s is^v slow^adj."></span></li>
+      <li>ألّا تضع <b class="en">a</b> مع الجمع، ولا مع كلمات مثل <span class="en">information</span> و<span class="en">software</span>.</li>
+     </ul>
+     <p class="note">المدة: حوالي 30 دقيقة. في هذا الدرس نضع إطارًا عريضًا حول <span class="en">a / an / the</span> لتلاحظها، والرمز <span class="chip fx">∅</span> يعني: لا أداة هنا.</p>
+    </div>
+    <figure class="pic" id="ar-pic"></figure>
+   </div>
+   <h3>إحماء: من الدرسين 1 و2</h3>
+   <p class="note">أربعة أسئلة سريعة. خلط الدروس القديمة بالجديدة يقوّي الذاكرة.</p>
+   <div class="items" id="ar-warm"></div>
+   <p class="fb" id="ar-warmMsg" aria-live="polite"></p>
+  </div>
+
+  <div class="step" data-s="1" hidden>
+   <h2>في العربية خياران، وفي الإنجليزية ثلاثة</h2>
+   <p>في العربية يكون الاسم نكرة (حاسوبٌ) أو معرفة بـ«ال» (الحاسوب). في الإنجليزية ثلاثة خيارات، و«ال» العربية لا تصبح <span class="en">the</span> دائمًا.</p>
+   <div class="compare">
+    <div class="card"><p class="lab">واحد، أيّ واحد</p><p class="bigline en">a / an</p><p class="en" style="font-size:19px">a laptop · an email</p><p style="margin:0">مثل التنوين: «حاسوبٌ»، «بريدٌ».</p></div>
+    <div class="card"><p class="lab">الذي نعرفه كلانا</p><p class="bigline en">the</p><p class="en" style="font-size:19px">the laptop · the sun</p><p style="margin:0">مثل «ال» حين تشير إلى شيء محدد: «الحاسوب الذي ذكرته».</p></div>
+    <div class="card"><p class="lab">عام، أو اسم علم</p><p class="bigline en">∅</p><p class="en" style="font-size:19px">Laptops · Coffee · Iraq</p><p style="margin:0">هنا تختفي «ال»: «الحواسيب غالية» = <span class="en">Laptops are expensive.</span></p></div>
+   </div>
+   <p class="why"><b>لماذا؟</b> الأداة الإنجليزية تجيب عن سؤال يدور في ذهن السامع: «هل أعرف أيّ واحد تقصد؟». إن لم يعرف قلت <span class="en">a</span>، وإن عرف قلت <span class="en">the</span>، وإن كنت تتكلم عن النوع كله لا تقول شيئًا.</p>
+  </div>
+
+  <div class="step" data-s="2" hidden>
+   <h2>قصة حاسوب جديد</h2>
+   <p>اضغط «الصورة التالية» وتابع كيف تتغير الأداة كلما عرف السامع أكثر.</p>
+   <div class="comic" id="ar-comic"></div>
+   <div class="row" style="margin-top:12px"><button type="button" id="comicNext">الصورة التالية</button><button type="button" class="ghost" id="comicReset">من البداية</button></div>
+   <h2>أيّ حاسوب؟</h2>
+   <p>خمسة حواسيب، وعلى أحدها نجمة نعرفها كلانا. اضغط كل زر وشاهد ما يقصده المتكلم.</p>
+   <div class="board demo">
+    <div class="spot" id="ar-spot"></div>
+    <div class="row" style="margin-top:12px"><button type="button" data-sp="a">a laptop</button><button type="button" class="ghost" data-sp="the">the laptop</button><button type="button" class="ghost" data-sp="zero">laptops</button><button type="button" class="ghost spk" id="spSay" data-say="Can I use a laptop?">استمع</button></div>
+    <p class="bnote" id="spNote" aria-live="polite">اضغط أحد الأزرار.</p>
+   </div>
+  </div>
+
+  <div class="step" data-s="3" hidden>
+   <h2>ثلاثة أسئلة تختار لك الأداة</h2>
+   <p>اختر جملة، ثم أجب عن الأسئلة بالترتيب، وستقودك الشجرة إلى الأداة الصحيحة.</p>
+   <div class="tree" id="ar-tree"></div>
+   <h2>القوالب</h2>
+   <div class="pats" id="ar-pats"></div>
+   <h3>استثناءات البلدان</h3>
+   <div class="card"><p class="en" style="font-size:20px;margin:0">Iraq · Jordan · Egypt · Kuwait · Yemen</p><p style="margin:.3em 0 .6em">أغلب البلدان بلا <span class="en">the</span>، حتى لو كان اسمها العربي بـ«ال».</p><p class="en" style="font-size:20px;margin:0">the UAE · the USA · the UK</p><p style="margin:.3em 0 0">هذه مع <span class="en">the</span> لأن اسمها يحتوي كلمة مثل <span class="en">Emirates</span> أو <span class="en">States</span> أو <span class="en">Kingdom</span>.</p></div>
+   <h3>كلمات لا تُعد: بلا <span class="en">a</span> وبلا جمع</h3>
+   <div class="ctr" id="ar-unc"></div>
+   <p class="note" style="margin-top:8px">إذا أردت «واحدًا» منها، استخدم كلمة تُعد: <span class="en">a piece of information · a software tool · an app</span>.</p>
+  </div>
+
+  <div class="step" data-s="4" hidden>
+   <h2>أمثلة من حياتك</h2>
+   <p>قارن بين الجمل العامة والمحددة. اضغط زر الصوت لتسمعها.</p>
+   <div class="ctx" id="ar-ctx"></div>
+   <h2>اسمع، ثم قلها بصوتك</h2>
+   <p class="note"><span class="mics">عند الضغط على «قلها» يحوّل المتصفح كلامك إلى نص، ونقارن الكلمات فقط. هذا لا يقيس جودة النطق أو اللكنة.</span><span class="nomic">التعرّف على الكلام غير متاح هنا. اسمع الجملة، ثم اقرأها بصوت عالٍ 3 مرات، وسجّل نفسك بهاتفك وقارن بالتسجيل.</span></p>
+   <p class="note">صوت <span class="en">th</span> في <span class="en">the</span> هو «ذ» العربية نفسها. قبل الصوت المتحرك تُنطق «ذي»، وقبل الساكن «ذَ».</p>
+   <div class="lr" id="ar-lr"></div>
+  </div>
+
+  <div class="step" data-s="5" hidden>
+   <h2>أخطاء يقع فيها العرب مع الأدوات</h2>
+   <p>اقرأ الجملة الخاطئة وحاول أن تجد الخطأ بنفسك أولًا، ثم اكشف التصحيح.</p>
+   <div class="errs" id="ar-errs"></div>
+  </div>
+
+  <div class="step" data-s="6" hidden>
+   <h2>تمارين</h2>
+   <p>لن ترى الإجابة قبل أن تحاول. الرمز — في الخيارات يعني: لا أداة.</p>
+   <h3>اختر الأداة</h3>
+   <div class="items" id="ar-mc"></div>
+   <h3>أكمل رسالة العمل</h3>
+   <p class="note">رسالة من قائدة فريق. اختر لكل فراغ: a أو an أو the أو —.</p>
+   <div class="items" id="ar-cloze"></div>
+   <h3>رتّب الجملة</h3>
+   <p class="note">في كل جملة كلمة زائدة.</p>
+   <div class="items" id="ar-build"></div>
+   <h3>صحّح الخطأ</h3>
+   <div class="items" id="ar-fix"></div>
+   <h3>ترجم إلى الإنجليزية</h3>
+   <p class="note">عند كل «ال» اسأل نفسك: هل أقصد شيئًا محددًا أم الكلام العام؟</p>
+   <div class="items" id="ar-tr"></div>
+   <h3>ترجم إلى العربية</h3>
+   <div class="items" id="ar-trar"></div>
+  </div>
+
+  <div class="step" data-s="7" hidden>
+   <h2>الدعم الفني</h2>
+   <p>حاسوبك الجديد فيه مشكلة، وتراسل سامي من قسم تقنية المعلومات. اختر الرد الصحيح، ثم اكتب له رسالة قصيرة.</p>
+   <div id="ar-convo"></div>
+  </div>
+
+  <div class="step" data-s="8" hidden>
+   <h2>أين تذهب «ال»؟</h2>
+   <div class="almap" id="ar-almap"></div>
+   <p class="why" style="margin-top:14px"><b>جملة واحدة تحفظها:</b> «ال» المحددة تصبح <span class="en">the</span>، و«ال» العامة و«ال» أسماء البلدان تختفي.</p>
+   <h2>بطاقات الكلمات</h2>
+   <p>اضغط البطاقة لتقلبها. عندما تتذكر المعنى دون قلبها، اضغط «أعرفها».</p>
+   <div class="cards" id="ar-cards"></div>
+  </div>
+
+  <div class="step" data-s="9" hidden>
+   <h2>اختبار الاسترجاع</h2>
+   <div class="testArea"></div>
+  </div>
+
+  <div class="nav"><button type="button" class="ghost prev">السابق</button><button type="button" class="next">التالي</button></div>
+  </div>
+ </div>
+</section>
+
 <!-- ============ PROGRESS ============ -->
 <section id="v-progress" class="view" hidden>
  <div class="band">
@@ -712,7 +870,7 @@ const ICON={
 /* ---------- colour-coded sentence markup: word^role, + joins to previous, _ = space ---------- */
 function toks(str){
  return str.split(' ').filter(Boolean).map(t=>{let j=false;if(t[0]==='+'){j=true;t=t.slice(1)}
-  const m=t.match(/^(.+?)\^(s|v|o|adj|adv|prep|aux|q)([.,?!]*)$/);
+  const m=t.match(/^(.+?)\^(s|v|o|adj|adv|prep|aux|q|fx)([.,?!]*)$/);
   return m?{w:m[1].replace(/_/g,' '),r:m[2],p:m[3],j}:{w:t.replace(/_/g,' '),r:'',p:'',j}});
 }
 const g=str=>toks(str).map((t,i)=>(i&&!t.j?' ':'')+(t.r?`<span class="g ${t.r}">${esc(t.w)}</span>`:esc(t.w))+esc(t.p)).join('');
@@ -764,6 +922,14 @@ const SCENE2=(()=>{const T=[[10,10,'#2e4a62',person(92,150,1.1,LINA),'Lina'],[18
  return `<svg viewBox="0 0 360 214" role="img" aria-label="شاشة اجتماع عبر الإنترنت فيها ثلاثة زملاء: لينا وآدم وسامي، ومربع رابع فارغ مكتوب عليه You"><rect width="360" height="214" rx="12" fill="#151c26"/><defs>${T.map((t,i)=>`<clipPath id="vc${i}"><rect x="${t[0]}" y="${t[1]}" width="165" height="92" rx="8"/></clipPath>`).join('')}</defs>
  ${T.map((t,i)=>`<g clip-path="url(#vc${i})"><rect x="${t[0]}" y="${t[1]}" width="165" height="92" fill="${t[2]}"/>${t[3]}</g>${t[4]==='You'?`<rect x="${t[0]+3}" y="${t[1]+3}" width="159" height="86" rx="7" fill="none" stroke="#f4f1e8" stroke-width="2" stroke-dasharray="6 5"/><text x="${t[0]+82}" y="${t[1]+54}" text-anchor="middle" font-size="22" font-weight="800" fill="#f4f1e8" font-family="Baloo Bhaijaan 2, sans-serif">You</text>`:`<rect x="${t[0]+6}" y="${t[1]+70}" width="${t[4].length*9+14}" height="17" rx="4" fill="#000" opacity=".55"/><text x="${t[0]+13}" y="${t[1]+83}" font-size="12" fill="#fff" font-family="Baloo Bhaijaan 2, sans-serif">${t[4]}</text>`}`).join('')}</svg>`})();
 
+function star(x,y){return `M${x} ${y-7} L${x+2} ${y-2} L${x+7} ${y-2} L${x+3} ${y+1.5} L${x+4.5} ${y+7} L${x} ${y+4} L${x-4.5} ${y+7} L${x-3} ${y+1.5} L${x-7} ${y-2} L${x-2} ${y-2}Z`}
+function spotSVG(){const xs=[40,110,180,250,320];return `<svg viewBox="0 0 360 130" role="img" aria-label="خمسة حواسيب على طاولة، وعلى الرابع نجمة صفراء"><rect width="360" height="130" fill="#e7edf5"/><rect y="104" width="360" height="26" fill="#c6d0dd"/>${xs.map((x,i)=>`<rect class="ring" x="${x-31}" y="38" width="62" height="70" rx="10" fill="none" stroke="#15171c" stroke-width="3"/>${laptop(x,100,1.5)}${i===3?`<path d="${star(x,70)}" fill="#ffd34d" stroke="#15171c" stroke-width="1"/>`:''}`).join('')}</svg>`}
+const SCENE3=`<svg viewBox="0 0 360 200" role="img" aria-label="مكتب عليه حاسوب محمول، وهاتف أسود، وكوب، ونبتة صغيرة"><rect width="360" height="200" fill="#e7edf5"/><rect y="150" width="360" height="50" fill="#c6d0dd"/>
+<rect x="20" y="140" width="320" height="14" rx="3" fill="#8a5a3b"/><rect x="20" y="140" width="320" height="4" fill="#a8744f"/>
+${laptop(120,140,2.6)}<path d="${star(120,90)}" fill="#ffd34d" stroke="#15171c"/>
+<rect x="196" y="92" width="28" height="48" rx="5" fill="#15171c"/><rect x="199" y="97" width="22" height="36" rx="2" fill="#3b4252"/>
+<path d="M248 112 h24 l-3 28 h-18z" fill="#fff"/><path d="M272 118 q9 4 0 12" stroke="#fff" stroke-width="3" fill="none"/>
+<path d="M298 118 h26 l-4 22 h-18z" fill="#b45309"/><path d="M311 118 q-14 -20 -4 -34 q6 14 4 34Z M311 118 q14 -18 6 -32 q-8 12 -6 32Z" fill="#15803d"/></svg>`;
 function stairsSVG(){
  const W=640,B=312;let s='';
  LEVELS.forEach((L,i)=>{const w=95,x=W-30-(i+1)*w,h=58+i*36,y=B-h,cur=i===0;
@@ -831,6 +997,13 @@ const TAGS={
  'nationality':{n:'البلد مكان الجنسية',c:'البلد يحتاج from: I am from Egypt. أو استخدم الجنسية: I am Egyptian. ولا نقول I am Egypt.'},
  'age':{n:'التعبير عن العمر',c:'العمر في الإنجليزية بـ be وليس have: I am 25، أو I am 25 years old.'},
  'work-as':{n:'work مع الوظيفة',c:'بعد work نحتاج as قبل الوظيفة: I work as an engineer. أو ببساطة: I am an engineer.'},
+ 'second-mention':{n:'a أول مرة، ثم the',c:'نذكر الشيء أول مرة بـ a لأن السامع لا يعرفه، ثم نعود إليه بـ the لأنه صار معروفًا: I have a laptop. The laptop is new.'},
+ 'the-unique':{n:'نسيان the مع الشيء المعروف للجميع',c:'ما يوجد منه واحد فقط، أو يعرفه الجميع من المكان، يأخذ the: the sun, the internet, the office.'},
+ 'general-the':{n:'the مع الكلام العام',c:'في العربية نقول «الحياة» و«القهوة» بـ«ال» للعموم. في الإنجليزية الكلام العام بلا the: Life is short. Coffee is good.'},
+ 'country-the':{n:'the مع أسماء البلدان',c:'العراق والأردن والكويت فيها «ال» بالعربية، لكن أغلب البلدان في الإنجليزية بلا the. الاستثناء: the UAE, the USA, the UK.'},
+ 'plural-a':{n:'a / an مع الجمع',c:'a و an تعنيان «واحد»، فلا تأتيان مع الجمع: students، وليس a students.'},
+ 'uncountable':{n:'a / an مع ما لا يُعد',c:'كلمات مثل information و software و advice لا تُعد في الإنجليزية، فلا نضع قبلها a ولا نجمعها.'},
+ 'fixed-phrase':{n:'عبارة ثابتة بلا the',c:'بعض العبارات ثابتة بلا the: at home، at work. لكن نقول: at the office.'},
  'spelling':{n:'الإملاء',c:'راجع كتابة الكلمة حرفًا حرفًا.'},
  'other':{n:'أخطاء أخرى',c:'قارن جملتك بالجملة الصحيحة كلمة بكلمة.'}
 };
@@ -1027,6 +1200,112 @@ const TEST_IN=[
  {t:'free',scene:SCENE2,ar:'اكتب تعريفًا قصيرًا بنفسك لأول اجتماع عبر الإنترنت: اسمك، وبلدك، وعملك، ثم سؤالًا واحدًا للفريق.',task:'Write a short self-introduction for your first online team meeting: your name, your country, your job, and one question to the team (3 to 5 sentences).',extra:'ok is true only if there are at least 3 sentences, the name, country and job are given with correct am/is/are and a/an, and there is one correctly formed question.',local:localIntro,model:"Hi everyone! My_name^s is^v Omar. I^s +'m^v from^prep Jordan. I^s +'m^v a network engineer. Where^q are^v you^s all from^prep?",k:'كتابة'}
 ];
 
+/* ============ LESSON 3 DATA ============ */
+const SAMI={shirt:'#9333ea',skin:'#c98d68'};
+const A4=['a','an','the','—'],A4c=['A','An','The','—'];
+const COMIC=[
+ {svg:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#e7edf5"/><rect y="118" width="200" height="22" fill="#c6d0dd"/>${person(60,132,1.05,Object.assign({pose:'wave'},YOU))}${laptop(140,126,1.7)}<path d="M168 52 l4 8 l8 4 l-8 4 l-4 8 l-4 -8 l-8 -4 l8 -4z" fill="#ffd34d"/></svg>`,c:'I^s have^v a^fx new^adj laptop^o.',ar:'عندي حاسوب جديد.',r:'أول مرة نذكره، والسامع لا يعرف أيّ حاسوب ← a.',say:'I have a new laptop.'},
+ {svg:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#e7edf5"/>${laptop(112,124,2.6)}<path d="M14 64h30M6 80h38M14 96h30" stroke="#596070" stroke-width="4" stroke-linecap="round"/></svg>`,c:'The^fx laptop^s is^v very^adv fast^adj.',ar:'الحاسوب سريع جدًا.',r:'الآن يعرف السامع أيّ حاسوب: الذي ذكرناه ← the.',say:'The laptop is very fast.'},
+ {svg:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#e7edf5"/>${laptop(100,124,2.6)}<rect x="62" y="44" width="76" height="60" rx="6" fill="none" stroke="#15171c" stroke-width="3" stroke-dasharray="7 5"/></svg>`,c:'The^fx screen^s is^v big^adj.',ar:'الشاشة كبيرة.',r:'شاشة هذا الحاسوب نفسه، فهي معروفة ← the.',say:'The screen is big.'},
+ {svg:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#e7edf5"/><rect y="112" width="200" height="28" fill="#c6d0dd"/>${[45,100,155].map(x=>laptop(x,112,1.4)+`<rect x="${x+4}" y="42" width="30" height="17" rx="3" fill="#fff" stroke="#15171c"/><text x="${x+19}" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#15171c" font-family="Baloo Bhaijaan 2, sans-serif">$$$</text>`).join('')}</svg>`,c:'∅^fx Laptops^s are^v expensive^adj!',ar:'الحواسيب غالية! (في العربية «ال»)',r:'نتكلم عن الحواسيب كلها كنوع ← لا أداة.',say:'Laptops are expensive!'}
+];
+const SPOT={a:['a laptop: أي حاسوب، لا يهم أيّها. «هل أستطيع استخدام حاسوب؟»','Can I use a laptop?'],the:['the laptop: الحاسوب الذي نعرفه كلانا، الذي عليه النجمة.','Can I use the laptop?'],zero:['laptops: الحواسيب كلها كنوع، بلا أداة. «الحواسيب مفيدة.»','Laptops are useful.']};
+const TQ=['هل هو اسم علم؟ شخص، أو أغلب البلدان، أو لغة، أو يوم.','هل يعرف السامع أيّه بالضبط؟ ذُكر من قبل، أو هو الوحيد، أو واضح من المكان.','هل هو مفرد يُعدّ، ونقصد واحدًا؟'];
+const TREE=[
+ {s:"I'm from ___ Iraq.",a:'∅',p:['y'],r:'Iraq اسم بلد، فلا نضع the رغم «ال» في «العراق».'},
+ {s:'___ sun is hot.',a:'the',p:['n','y'],r:'الشمس واحدة يعرفها الجميع.'},
+ {s:'She is ___ engineer.',a:'an',p:['n','n','y'],r:'وظيفة لشخص واحد، وengineer تبدأ بصوت متحرك ← an.'},
+ {s:'___ coffee is good for you.',a:'∅',p:['n','n','n'],r:'القهوة عمومًا، وcoffee لا تُعد.'},
+ {s:'I have a laptop. ___ laptop is fast.',a:'the',p:['n','y'],r:'ذكرناه في الجملة الأولى، فصار معروفًا.'},
+ {s:'We are ___ students.',a:'∅',p:['n','n','n'],r:'جمع، وa تعني «واحد».'}
+];
+const PATS3=[
+ {n:'a / an',f:[['a / an','fx'],['اسم مفرد يُعدّ','']],ex:'She^s is^v an engineer.',ar:'واحد غير محدد، أو أول مرة نذكره، أو الوظيفة. ونختار a أو an بالصوت.'},
+ {n:'the',f:[['the','fx'],['اسم يعرفه السامع','']],ex:'The_server^s is^v down^adj.',ar:'ذُكر من قبل، أو هو الوحيد، أو واضح من المكان: the sun, the office.'},
+ {n:'بلا أداة',f:[['∅','fx'],['جمع، أو ما لا يُعد، أو اسم علم','']],ex:'Computers^s are^v expensive^adj.',ar:'الكلام العام، وأسماء الأشخاص والبلدان واللغات، وعبارات مثل at home و at work.'}
+];
+const UNCX=[['information','معلومات'],['software','برمجيات'],['advice','نصيحة'],['feedback','ملاحظات'],['news','أخبار'],['equipment','معدّات']];
+const CTX3=[
+ {h:'في العمل التقني',l:[['We^s have^v a new server^o.','لدينا خادم جديد.'],['The_server^s is^v in^prep the data center.','الخادم في مركز البيانات.'],['I^s need^v an API key^o. — The_key^s is^v in^prep the email.','أحتاج مفتاح API. المفتاح في البريد.']]},
+ {h:'عام أم محدد؟',l:[['Coffee^s is^v good^adj for^prep you.','القهوة مفيدة لك. (القهوة عمومًا)'],['The_coffee^s here^adv is^v great^adj.','القهوة هنا رائعة. (هذه القهوة تحديدًا)'],['Computers^s are^v expensive^adj.','الحواسيب غالية. (عمومًا)'],['The_computers^s in^prep our office are^v new^adj.','الحواسيب في مكتبنا جديدة. (تحديدًا)']]},
+ {h:'في الجامعة',l:[['I^s have^v a question^o.','لديّ سؤال.'],['The_question^s is^v about^prep the exam.','السؤال عن الامتحان.'],['English^s is^v important^adj.','الإنجليزية مهمة. (اسم اللغة بلا the)']]}
+];
+const LR3=[
+ {t:'The internet is slow today.',syl:[['The',0],['in',2],['ter',0],['net',0],['',-1],['is',0],['slow',2],['',-1],['to',0],['day',2]],tip:'the تبدأ بصوت «ذ» العربي /ð/: ضع طرف لسانك بين أسنانك كما في «ذهب»، ولا تقل «دَ» أو «زَ».'},
+ {t:'The email is from the manager.',syl:[['The',0],['e',2],['mail',0],['',-1],['is',0],['from',0],['the',0],['ma',2],['na',0],['ger',0]],tip:'قبل الصوت المتحرك تُنطق the «ذي» /ði/: the email «ذي إيميل». وقبل الساكن «ذَ» /ðə/: the manager.'},
+ {t:'I need an hour.',syl:[['I',0],['need',2],['an',0],['hour',2]],tip:'حرف h في hour صامت، فالكلمة تبدأ بصوت متحرك ← an. وتُنطقان متصلتين تقريبًا: «أناوَر».'},
+ {t:'Life is short.',syl:[['Life',2],['is',0],['short',2]],tip:'كلام عام، فلا the. وis تنتهي بصوت «ز».'}
+];
+const ERRS3=[
+ {bad:'The life is beautiful.',good:'Life^s is^v beautiful^adj.',why:'«الحياة» فيها «ال» للعموم. في الإنجليزية الكلام العام بلا the.'},
+ {bad:"I'm from the Iraq.",good:"I^s +'m^v from^prep Iraq.",why:'«العراق» فيها «ال»، لكن أغلب أسماء البلدان بلا the. الاستثناء: the UAE, the USA, the UK.'},
+ {bad:'She is engineer.',good:'She^s is^v an engineer.',why:'الوظيفة المفردة تحتاج a أو an، وengineer تبدأ بصوت متحرك ← an.'},
+ {bad:'I have a laptop. A laptop is new.',good:'I^s have^v a laptop^o. The_laptop^s is^v new^adj.',why:'المرة الأولى a، وبعدها صار معروفًا فنقول the.'},
+ {bad:'I need an information.',good:'I^s need^v information^o.',why:'information لا تُعد في الإنجليزية، فلا نضع قبلها an، ولا نقول informations.'},
+ {bad:'They are a students.',good:'They^s are^v students.',why:'a تعني «واحد»، فلا تأتي مع الجمع.'},
+ {bad:'Sun is very hot.',good:'The_sun^s is^v very^adv hot^adj.',why:'الشمس واحدة يعرفها الجميع ← the.'},
+ {bad:'I am at the home.',good:"I^s +'m^v at^prep home.",why:'عبارة ثابتة بلا the: at home، at work. لكن نقول: at the office.'}
+];
+const MC3=[
+ {t:'mc',q:'I have ___ idea!',o:A4,a:1,tag:'article',why:'idea تبدأ بصوت متحرك ← an.'},
+ {t:'mc',q:'___ sun is very hot today.',o:A4c,a:2,tag:'the-unique',why:'الشمس واحدة فقط ← the.'},
+ {t:'mc',q:'My sister is ___ doctor.',o:A4,a:0,tag:'article',why:'وظيفة لشخص واحد ← a.'},
+ {t:'mc',q:"I'm from ___ Iraq.",o:A4,a:3,tag:'country-the',why:'اسم البلد بلا the، رغم «ال» في «العراق».'},
+ {t:'mc',q:'___ information is important.',o:A4c,a:3,tag:'uncountable',why:'كلام عام، وinformation لا تُعد ← لا شيء.'},
+ {t:'mc',q:'I have a laptop. ___ laptop is new.',o:A4c,a:2,tag:'second-mention',why:'ذكرناه من قبل فصار معروفًا ← the.'},
+ {t:'mc',q:'___ English is a global language.',o:A4c,a:3,tag:'general-the',why:'أسماء اللغات بلا the.'},
+ {t:'mc',q:'Where is ___ manager? I need him now.',o:A4,a:2,tag:'the-unique',why:'مديرنا المعروف في سياقنا ← the.'},
+ {t:'mc',q:'We are ___ students.',o:A4,a:3,tag:'plural-a',why:'جمع ← لا a.'}
+];
+const CLOZE3=[{t:'cloze',say:'Hi team, we have a new server. The server is in the data center. Omar is an engineer from Iraq. If you have a question, send him an email. Thanks, Lina',parts:['Hi team,\nWe have ',{a:'a',tag:'article',r:'أول مرة نذكر الخادم'},' new server. ',{a:'the',tag:'second-mention',r:'الخادم نفسه الذي ذكرناه'},' server is in ',{a:'the',tag:'the-unique',r:'مركز بياناتنا المعروف'},' data center. Omar is ',{a:'an',tag:'article',r:'وظيفة، وengineer تبدأ بصوت متحرك'},' engineer from ',{a:'—',tag:'country-the',r:'اسم بلد بلا the'},' Iraq. If you have ',{a:'a',tag:'article',r:'أيّ سؤال، واحد غير محدد'},' question, send him ',{a:'an',tag:'article',r:'email تبدأ بصوت متحرك'},' email.\nThanks,\nLina']}];
+const BUILD3=[
+ {t:'build',ar:'هذا هاتف جديد.',w:['This^s','is^v','a','new^adj','phone'],x:['the'],xt:'second-mention',end:'.',tag:'word-order'},
+ {t:'build',ar:'الشمس حارة.',w:['The','sun^s','is^v','hot^adj'],x:['A'],xt:'the-unique',end:'.',tag:'word-order'},
+ {t:'build',ar:'الحياة جميلة.',w:['Life^s','is^v','beautiful^adj'],x:['The'],xt:'general-the',end:'.',tag:'word-order'},
+ {t:'build',ar:'أنا من العراق.',w:['I^s','am^v','from^prep','Iraq'],x:['the'],xt:'country-the',end:'.',tag:'word-order'}
+];
+const FIX3=[
+ {t:'fix',bad:'The coffee is good for you.',ok:['coffee is good for you'],d:'Coffee^s is^v good^adj for^prep you.',tag:'general-the'},
+ {t:'fix',bad:"I'm from the Jordan.",ok:['i am from jordan'],d:"I^s +'m^v from^prep Jordan.",tag:'country-the'},
+ {t:'fix',bad:'She is a engineer.',ok:['she is an engineer'],d:'She^s is^v an engineer.',tag:'article'},
+ {t:'fix',bad:'We are a developers.',ok:['we are developers'],d:'We^s are^v developers.',tag:'plural-a'},
+ {t:'fix',bad:'I need an information.',ok:['i need information','i need some information'],d:'I^s need^v information^o.',tag:'uncountable'}
+];
+const TR3=[
+ {t:'tr',ar:'أنا مهندس.',ok:['i am an engineer'],d:"I^s +'m^v an engineer.",tag:'article'},
+ {t:'tr',ar:'الشمس حارة اليوم.',ok:['the sun is hot today','the sun is very hot today'],d:'The_sun^s is^v hot^adj today^adv.',tag:'the-unique'},
+ {t:'tr',ar:'الوقت مهم.',ok:['time is important'],d:'Time^s is^v important^adj.',tag:'general-the'},
+ {t:'tr',ar:'لديّ سؤال.',ok:['i have a question','i have got a question',"i've got a question"],d:'I^s have^v a question^o.',tag:'article'},
+ {t:'tr',ar:'الاجتماع في المكتب.',ok:['the meeting is in the office','the meeting is at the office'],d:'The_meeting^s is^v in^prep the office.',tag:'the-unique'},
+ {t:'tr',ar:'هم طلاب.',ok:['they are students'],d:'They^s are^v students.',tag:'plural-a'}
+];
+const TREN3=[
+ {t:'tren',en:'Computers are expensive.',model:'الحواسيب غالية.',note:'لاحظ: بلا أداة في الإنجليزية، ومع «ال» في العربية.'},
+ {t:'tren',en:'The computer is on the desk.',model:'الحاسوب على المكتب.'}
+];
+const CONVO3=()=>[
+ {l:'Hi, IT support. This is Sami. How can I help?',ar:'مرحبًا، الدعم الفني. معك سامي. كيف أساعدك؟',o:[['I have problem with my laptop.',0,'article','problem مفرد يُعد، ونذكره أول مرة ← a problem.'],['I have a problem with my laptop.',1],['I have the problem with my laptop.',0,'second-mention','أول مرة نذكر المشكلة والسامع لا يعرفها بعد ← a، لا the.']]},
+ {l:'OK. Is it a new laptop?',ar:'حسنًا. هل هو حاسوب جديد؟',o:[["Yes, it's new laptop. Screen is black.",0,'article','laptop مفرد ← a new laptop. والشاشة شاشة هذا الحاسوب ← the screen.'],["Yes, it's a new laptop. The screen is black.",1],['Yes, is a new laptop. The screen is black.',0,'drop-it',"تحتاج فاعلًا: it's a new laptop."]]},
+ {l:'I see. Is the charger connected?',ar:'فهمت. هل الشاحن موصول؟',o:[['Yes, a charger is connected.',0,'second-mention','الشاحن معروف لكما: شاحن هذا الحاسوب ← the charger.'],['Yes, charger connected.',0,'drop-be','ينقصها the و is: The charger is connected.'],['Yes, the charger is connected.',1]]},
+ {cue:'اسأله: هل الإنترنت بطيء اليوم؟',o:[['Is internet slow today?',0,'the-unique','الإنترنت واحد يعرفه الجميع ← the internet.'],['Is the internet slow today?',1],['Is an internet slow today?',0,'the-unique','الإنترنت ليس «واحدًا من كثير» ← the internet.']]},
+ {l:"No, the internet is fine. Please bring the laptop to the IT office. It's on the second floor.",ar:'لا، الإنترنت يعمل جيدًا. أحضر الحاسوب إلى مكتب تقنية المعلومات من فضلك. إنه في الطابق الثاني.',cue:'اكتب له رسالة قصيرة قبل أن تذهب.',free:{task:'Write a short message (3 or 4 sentences) to Sami from IT support about a problem with your laptop or phone: what you have and what the problem is. Use a/an for the first mention and the for things already known.',extra:'ok is true only if there are at least 3 sentences, a/an and the are used correctly (first mention with a/an, known things with the, no the for general things or country names), and am/is/are is correct.',end:['Thanks! See you soon at the IT office.','شكرًا! أراك قريبًا في مكتب تقنية المعلومات.'],local:localArt,ph:'Hi Sami, I have a … The … is …'}}
+];
+const VOC3=[['a / an','أداة نكرة: واحد غير محدد','I have a question.'],['the','أداة تعريف: الذي نعرفه','The server is down.'],['information','معلومات (لا تُعد)','I need information.'],['software','برمجيات (لا تُعد)','The software is new.'],['advice','نصيحة (لا تُعد)','Thanks for the advice.'],['feedback','ملاحظات وتقييم (لا تُعد)','Your feedback is important.'],['email','بريد إلكتروني','I have an email from Lina.'],['app','تطبيق','This is a great app.'],['idea','فكرة','I have an idea!'],['hour','ساعة (مدة)','The meeting is an hour long.'],['charger','شاحن','The charger is on the desk.'],['screen','شاشة','The screen is black.'],['data center','مركز بيانات','The server is in the data center.'],['internet','الإنترنت','The internet is slow today.']];
+const WARM3=[MC[5],MC2[1],FIX2[0],MC2[7]],WARM3U=['be','intro','intro','intro'];
+const TEST3=[
+ {t:'mc',q:'I have ___ idea!',o:A4,a:1,tag:'article',k:'اختيار'},
+ {t:'mc',q:'Is ___ internet slow today?',o:A4,a:2,tag:'the-unique',k:'اختيار'},
+ {t:'mc',q:"I'm from ___ Kuwait.",o:A4,a:3,tag:'country-the',k:'اختيار'},
+ {t:'mc',q:'___ books are expensive. (الكتب عمومًا)',o:A4c,a:3,tag:'general-the',k:'اختيار'},
+ {t:'build',ar:'لديّ حاسوب محمول. الحاسوب جديد.',pre:'I have a laptop.',w:['The','laptop^s','is^v','new^adj'],x:['A'],xt:'second-mention',end:'.',tag:'word-order',k:'ترتيب'},
+ {t:'build',ar:'هذا تطبيق رائع.',w:['This^s','is^v','a','great^adj','app'],x:['an'],xt:'article',end:'.',tag:'word-order',k:'ترتيب'},
+ {t:'fix',bad:'The time is money.',ok:['time is money'],d:'Time^s is^v money.',tag:'general-the',k:'تصحيح'},
+ {t:'fix',bad:'They are a engineers.',ok:['they are engineers'],d:'They^s are^v engineers.',tag:'plural-a',k:'تصحيح'},
+ {t:'tr',ar:'أنا من الأردن.',ok:['i am from jordan'],d:"I^s +'m^v from^prep Jordan.",tag:'country-the',k:'ترجمة'},
+ {t:'tr',ar:'المدير في المكتب.',ok:['the manager is in the office','the manager is at the office','the boss is in the office','the boss is at the office'],d:'The_manager^s is^v in^prep the office.',tag:'the-unique',k:'ترجمة'},
+ {t:'free',scene:SCENE3,ar:'اكتب 3 أو 4 جمل عن هاتفك أو حاسوبك: ما هو، ثم صِفه. اذكره أول مرة بـ a، ثم عُد إليه بـ the.',task:'Write 3 or 4 sentences about your phone or laptop: say what you have (first mention with a/an), then describe it using the for things already known.',extra:'ok is true only if there are at least 3 sentences, the first mention uses a/an, later mentions of the same thing use the, there is no the for general things or country names, and am/is/are is correct.',local:localArt,model:'I^s have^v a black phone^o. The_phone^s is^v new^adj. The_screen^s is^v big^adj. Phones^s are^v expensive^adj!',k:'كتابة'}
+];
+
 /* ---------- lessons registry ---------- */
 const LESSONS={
  be:{n:1,name:'الدرس 1: am / is / are',test:TEST,pool:()=>({mc:MC.concat(TEST.filter(t=>t.t==='mc')),build:BUILD.concat(TEST.filter(t=>t.t==='build')),fix:FIX.concat(TEST.filter(t=>t.t==='fix')),tr:TR.concat(TEST.filter(t=>t.t==='tr'))}),
@@ -1035,8 +1314,12 @@ const LESSONS={
   desc:'The current lesson is the verb "to be" (am / is / are): agreement, negatives with not, yes/no questions, contractions, and a/an before a singular job. Ignore capital letters.'},
  intro:{n:2,name:'الدرس 2: التعريف بنفسك',test:TEST_IN,pool:()=>({mc:MC2.concat(TEST_IN.filter(t=>t.t==='mc')),build:BUILD2.concat(TEST_IN.filter(t=>t.t==='build')),fix:FIX2.concat(TEST_IN.filter(t=>t.t==='fix')),tr:TR2.concat(TEST_IN.filter(t=>t.t==='tr'))}),
   tintro:'<p>11 سؤالًا: عشرة تُصحَّح فورًا، والأخير تكتب فيه تعريفًا بنفسك لاجتماع عبر الإنترنت. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 8 من 10 على الأقل، ونجاحًا في مهمة الكتابة.</p>',
-  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 3، a / an / the. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
-  desc:'The current lesson is introducing yourself: My name is ..., I am from + country or I am + nationality, I am a/an + job (a/an chosen by sound, e.g. an IT specialist, a university student), I work at / I study at, Nice to meet you, and questions with a question word: What / Where / How / How old / Who + am/is/are + subject (Where are you from?). Lesson 1 (am/is/are) is already known. Mention missing capital letters for I, names, countries and nationalities in why_ar, but capitals alone never make ok false.'}
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الدرس 3، a / an / the.</p><a class="btn" href="#lesson-articles">افتح الدرس 3</a>',
+  desc:'The current lesson is introducing yourself: My name is ..., I am from + country or I am + nationality, I am a/an + job (a/an chosen by sound, e.g. an IT specialist, a university student), I work at / I study at, Nice to meet you, and questions with a question word: What / Where / How / How old / Who + am/is/are + subject (Where are you from?). Lesson 1 (am/is/are) is already known. Mention missing capital letters for I, names, countries and nationalities in why_ar, but capitals alone never make ok false.'},
+ articles:{n:3,name:'الدرس 3: a / an / the',test:TEST3,pool:()=>({mc:MC3.concat(TEST3.filter(t=>t.t==='mc')),build:BUILD3.concat(TEST3.filter(t=>t.t==='build')),fix:FIX3.concat(TEST3.filter(t=>t.t==='fix')),tr:TR3.concat(TEST3.filter(t=>t.t==='tr'))}),
+  tintro:'<p>11 سؤالًا: عشرة تُصحَّح فورًا، والأخير تكتب فيه عن هاتفك أو حاسوبك. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 8 من 10 على الأقل، ونجاحًا في مهمة الكتابة.</p>',
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 4، الملكية my / your / his / her. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
+  desc:'The current lesson is articles: a/an for one countable thing mentioned for the first time and for jobs (chosen by sound), the for things the listener knows (mentioned before, unique like the sun or the internet, or clear from the place like the office), and no article for general plurals and uncountables (Computers are expensive. Information is important.), names, languages, most countries (Iraq, Jordan; but the UAE, the USA, the UK) and fixed phrases (at home, at work). Lessons 1 and 2 are known. Ignore capital letters.'}
 };
 
 /* ---------- progress state ---------- */
@@ -1110,13 +1393,21 @@ function renderAI(out,r){const parts=Array.isArray(r.parts)&&r.parts.length?r.pa
  ${r.why_ar?`<p class="lab">السبب</p><p>${esc(r.why_ar)}</p>`:''}${r.alt?`<p class="lab">طريقة أخرى</p><p class="en">${esc(r.alt)}</p>`:''}</div>`}
 function aiErr(out,e){out.hidden=false;const c=e&&e.code;out.innerHTML=`<p class="fb info">${c==='rate_limited'?'طلبات كثيرة الآن. حاول بعد دقيقة.':c==='not_granted'?'لم تُمنح صلاحية Claude لهذه الصفحة.':'تعذّر الوصول إلى Claude الآن.'}</p>`;if(c==='not_granted'){sample=null;document.body.classList.remove('ai')}}
 const BE=['am','is','are'],WH=['what','where','how','who','when','why'];
-function diag(ans,ok){const n=norm(ans),a=n.split(' '),e=norm(ok[0]).split(' ');
+function diag(ans,ok,hint){const n=norm(ans),a=n.split(' '),e=norm(ok[0]).split(' ');
  if(/\bhave\b/.test(n)&&(/\d/.test(n)||/\byears?\b/.test(n))&&!/\bhave\b/.test(e.join(' ')))return 'age';
  const ea=e.filter(x=>BE.includes(x)),aa=a.filter(x=>BE.includes(x));
  if(ea.length&&!aa.length)return 'drop-be';
  if(ea.length&&aa.length&&aa[0]!==ea[0])return 'agreement';
  const CN=COUNTRIES.map(c=>c[0].toLowerCase().replace(/^the /,''));
  if(a.some((w,i)=>BE.includes(w)&&CN.includes(a[i+1]))&&!a.includes('from'))return 'nationality';
+ const CN2=COUNTRIES.filter(c=>!/^the /.test(c[0])).map(c=>c[0].toLowerCase());
+ if(a.some((w,i)=>w==='the'&&CN2.includes(a[i+1]))&&!e.some((w,i)=>w==='the'&&CN2.includes(e[i+1])))return 'country-the';
+ if(a[0]==='the'&&e[0]!=='the')return 'general-the';
+ const nx=x=>x.map((w,i)=>(w==='a'||w==='an')?x[i+1]:null).filter(Boolean),na=nx(a),ne=nx(e);
+ if(na.length>ne.length){const w=na.find(v=>!ne.includes(v))||'';if(UNC.includes(w))return 'uncountable';if(/s$/.test(w)&&!/ss$/.test(w))return 'plural-a'}
+ const ta=a.filter(w=>w==='the').length,te=e.filter(w=>w==='the').length,th=hint&&TAGS[hint]&&/the|mention|fixed/.test(hint);
+ if(te>ta)return th?hint:'second-mention';
+ if(ta>te)return th?hint:'general-the';
  const V=['work','live','agree','go','study','like','want','need','have','know','think','speak'];
  if(a.some((w,i)=>BE.includes(w)&&V.includes(a[i+1])))return 'be-plus-verb';
  if(e.includes('as')&&!a.includes('as')&&a.some(w=>w==='work'||w==='works'))return 'work-as';
@@ -1139,6 +1430,17 @@ function localIntro(ans){const ss=sents(ans),t=String(ans);
  const ck=[['الاسم',name],['البلد أو الجنسية',country],['العمل',job],['سؤال بترتيب صحيح',qOK]];
  return {ok,tag:dropBe?'drop-be':!qOK?'question-form':'other',msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')+(ss.length<3?' · اكتب 3 جمل على الأقل.':'')+(dropBe?' · في جملتك اسم أو بلد بلا am / is.':'')+(small?' · اكتب I بحرف كبير دائمًا.':'')}}
 
+const UNC=['information','software','advice','news','feedback','equipment','homework','furniture','money','music','water','coffee','time'];
+function localArt(ans){const ss=sents(ans),t=String(ans);
+ const hasA=/\b(a|an)\s+\w+/i.test(t),hasThe=/\bthe\s+\w+/i.test(t);
+ const pairs=[...t.matchAll(/\b(a|an)\s+([A-Za-z]+)/gi)],badAA=pairs.filter(m=>m[1].toLowerCase()!==art(m[2]));
+ const CNs=COUNTRIES.filter(c=>!/^the /.test(c[0])).map(c=>c[0]).join('|'),theCountry=new RegExp('\\bthe\\s+('+CNs+')\\b','i').test(t);
+ const genThe=ss.some(s=>/^the\s+(life|time|coffee|tea|money|love|english|arabic|computers|phones|laptops|people|information|technology)\b/i.test(s));
+ const plA=pairs.some(m=>/s$/i.test(m[2])&&!/(ss|us|is)$/i.test(m[2])),unc=pairs.some(m=>UNC.includes(m[2].toLowerCase()));
+ const ok=ss.length>=3&&hasA&&hasThe&&!badAA.length&&!theCountry&&!genThe&&!plA&&!unc;
+ const ck=[['3 جمل',ss.length>=3],['a / an أول مرة',hasA],['the للشيء المعروف',hasThe],['a أم an بالصوت',!badAA.length],['بلا the مع البلد والكلام العام',!theCountry&&!genThe],['بلا a مع الجمع وما لا يُعد',!plA&&!unc]];
+ return {ok,tag:theCountry?'country-the':genThe?'general-the':unc?'uncountable':plA?'plural-a':(badAA.length||!hasA)?'article':!hasThe?'second-mention':'other',
+  msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')+(badAA.length?' · راجع: <span class="en">'+badAA.map(m=>esc(m[0])).join(', ')+'</span>':'')}}
 /* ---------- generic exercise engine ---------- */
 const blank=q=>esc(q).replace('___','<span class="blank">___</span>');
 function show(el,cls,html){el.className='fb '+cls;el.innerHTML=html}
@@ -1167,10 +1469,22 @@ function mountItem(box,it,mode,done,u){
     else show(fb,'ok','صحيح.')}
    else{errs++;const q=sel.dataset.m;if(!miss.has(q)){miss.add(q);record(false,'wh-word',b.textContent,{q:sel.textContent},u)}b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);show(fb,'bad','ليس جواب هذا السؤال. انظر إلى كلمة السؤال: ماذا تطلب؟')}};
  }
+ else if(it.t==='cloze'){
+  const B=it.parts.filter(p=>typeof p!=='string');let n=0;
+  box.innerHTML=`<div class="cloze en">${it.parts.map(p=>typeof p==='string'?esc(p).replace(/\n/g,'<br>'):`<select class="cz" data-n="${n}" aria-label="الفراغ ${++n}"><option value=""></option>${['a','an','the','—'].map(o=>`<option>${o}</option>`).join('')}</select>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button></div><div class="fb" aria-live="polite"></div>`;
+  const fb=$('.fb',box),sels=$$('.cz',box);let locked=false;
+  $('.chk',box).onclick=()=>{if(locked)return;if(sels.some(x=>!x.value)){show(fb,'info','اختر لكل فراغ: a أو an أو the أو — (لا شيء).');return}
+   const wrong=[];sels.forEach((x,i)=>{const ok=x.value===B[i].a;x.classList.toggle('right',ok);x.classList.toggle('wrong',!ok);if(!ok)wrong.push(i)});
+   if(first){first=false;wrong.forEach(i=>record(false,B[i].tag,sels[i].value+' → '+B[i].a,{q:'cloze'},u));done&&done({ok:!wrong.length,tag:wrong.length?B[wrong[0]].tag:'',k:it.k})}
+   if(!wrong.length){locked=true;sels.forEach(x=>x.disabled=true);show(fb,'ok','ممتاز! كل الفراغات صحيحة. '+spkBtn(it.say||''));return}
+   const lst=`<ul>${wrong.map(i=>`<li>الفراغ ${i+1}: <b class="en">${esc(B[i].a)}</b>، ${esc(B[i].r)}</li>`).join('')}</ul>`;
+   if(mode==='test'){locked=true;sels.forEach(x=>x.disabled=true);show(fb,'bad',`أخطأت في ${wrong.length}.${lst}`)}
+   else{show(fb,'bad',`${wrong.length===1?'فراغ واحد يحتاج':wrong.length+' فراغات تحتاج'} تعديلًا. اسأل نفسك: هل يعرف القارئ أيّه؟ هل هو واحد؟ ثم جرّب مرة أخرى. <button type="button" class="ghost sm czr">أظهر الأسباب</button>`);$('.czr',fb).onclick=e=>{e.target.outerHTML=lst}}};
+ }
  else if(it.t==='build'){
   const all=[...it.w.map((w,i)=>({w,k:'w'+i})),...(it.x||[]).map((w,i)=>({w,k:'x'+i}))];let order=shuffle(all);
   if(order.slice(0,it.w.length).map(o=>o.k).join()===it.w.map((_,i)=>'w'+i).join())order=order.reverse();
-  box.innerHTML=`<p class="hint bigh">${esc(it.ar)}</p><div class="bline"></div><div class="pool">${order.map(o=>{const t=toks(o.w)[0];return `<button type="button" class="chip pk ${t.r}" data-k="${o.k}" draggable="true">${esc(t.w)}</button>`}).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button><button type="button" class="ghost clr">أعد الكلمات</button></div><div class="fb" aria-live="polite"></div>`;
+  box.innerHTML=`<p class="hint bigh">${esc(it.ar)}</p>${it.pre?`<p class="q en">${esc(it.pre)}</p>`:''}<div class="bline"></div><div class="pool">${order.map(o=>{const t=toks(o.w)[0];return `<button type="button" class="chip pk ${t.r}" data-k="${o.k}" draggable="true">${esc(t.w)}</button>`}).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button><button type="button" class="ghost clr">أعد الكلمات</button></div><div class="fb" aria-live="polite"></div>`;
   const line=$('.bline',box),pool=$('.pool',box),fb=$('.fb',box);let locked=false;
   const move=c=>{if(locked)return;(c.parentElement===pool?line:pool).append(c)};
   $$('.pk',box).forEach(c=>{c.onclick=()=>move(c);c.ondragstart=e=>{e.dataTransfer.setData('text/plain',c.dataset.k);c.classList.add('drag')};c.ondragend=()=>c.classList.remove('drag')});
@@ -1199,9 +1513,9 @@ function mountItem(box,it,mode,done,u){
    if(isTr&&sample){show(fb,'info','لم تطابق الإجابة النموذجية. Claude يتحقق إن كانت صحيحة بصيغة أخرى…');
     try{const r=await askJSON(teacherPrompt(task,ans,extra,u));out.hidden=false;renderAI(out,r);
      if(r.ok===true){fin(true,'',ans);good();return}
-     const tg=TAGS[tagOf(r)]&&tagOf(r)!=='other'?tagOf(r):diag(ans,it.ok);fin(false,tg,ans);tagged=tg}
+     const tg=TAGS[tagOf(r)]&&tagOf(r)!=='other'?tagOf(r):diag(ans,it.ok,it.tag);fin(false,tg,ans);tagged=tg}
     catch(e){aiErr(out,e)}}
-   const tag=tagged||diag(ans,it.ok);fin(false,tag,ans);tagged=tag;
+   const tag=tagged||diag(ans,it.ok,it.tag);fin(false,tag,ans);tagged=tag;
    show(fb,'bad',`<b>${TAGS[tag].n}.</b> ${TAGS[tag].c}${mode==='test'?'':' حاول مرة أخرى.'}`);
    if(mode==='test')lockTest();else rev.hidden=false;
    ask.hidden=!!(isTr&&out.innerHTML)};
@@ -1238,7 +1552,7 @@ function mountItem(box,it,mode,done,u){
    const L=(it.local||localBe)(ans);fin(L.ok,L.tag,ans);show(fb,L.ok?'ok':'bad',L.msg+model)};
  }
 }
-function list(sel,items,mode,u,onDone){const el=$(sel);el.innerHTML=items.map((_,i)=>`<div class="item" id="${el.id}-${i}"></div>`).join('');items.forEach((it,i)=>mountItem($('#'+el.id+'-'+i),it,mode,r=>onDone&&onDone(r,i),u))}
+function list(sel,items,mode,u,onDone){const el=$(sel);el.innerHTML=items.map((_,i)=>`<div class="item" id="${el.id}-${i}"></div>`).join('');items.forEach((it,i)=>mountItem($('#'+el.id+'-'+i),it,mode,r=>onDone&&onDone(r,i),typeof u==='function'?u(i):u))}
 
 /* ---------- shared lesson widgets ---------- */
 function mountErrs(el,data){el.innerHTML=data.map((x,i)=>`<div class="err"><span class="xl n">خطأ</span><p class="xbad">${esc(x.bad)}</p><button type="button" class="ghost" data-err="${i}">أين الخطأ؟ اكشف التصحيح</button><div hidden data-fix="${i}"><span class="xl y">صحيح</span><p class="xgood">${g(x.good)} ${spkBtn(plain(x.good))}</p><p style="margin:0">${esc(x.why)}</p></div></div>`).join('');
@@ -1373,8 +1687,48 @@ function buildIntro(){
  mountCards($('#in-cards'),VOC2);
 }
 
+/* ---------- lesson 3 build ---------- */
+function warmUp(sel,msg,items,us){let wn=0,wok=0;list(sel,items,'practice',i=>us[i],r=>{wn++;if(r.ok)wok++;if(wn===items.length)show($(msg),wok>=3?'ok':'bad',wok>=3?`أجبت ${wok} من ${items.length} من أول محاولة. ذاكرتك جيدة، تابع.`:`أجبت ${wok} من ${items.length} من أول محاولة. ستحتاج ما سبق في هذا الدرس، فراجع الدروس السابقة من <a href="#roadmap">الخريطة</a> قبل المتابعة أو بالتوازي.`)})}
+function buildArticles(){
+ $('#ar-pic').innerHTML=`<svg viewBox="0 0 240 210" role="img" aria-label="شخص يلوّح بجانب حاسوب جديد عليه نجمة">${person(70,200,1.6,Object.assign({pose:'wave'},YOU))}${laptop(172,196,2.2)}<path d="${star(172,154)}" fill="#ffd34d" stroke="#15171c"/></svg><div class="bubble"><div class="sent">${chips('I^s have^v a^fx laptop^o.')}</div><div class="sent">${chips('The^fx laptop^s is^v new^adj.')}</div>${spkBtn('I have a laptop. The laptop is new.')}</div>`;
+ warmUp('#ar-warm','#ar-warmMsg',WARM3,WARM3U);
+ // comic
+ let cc=0;$('#ar-comic').innerHTML=COMIC.map((p,i)=>`<figure class="panel" data-i="${i}">${p.svg}<figcaption><div class="sent">${chips(p.c)}</div><p class="tr">${esc(p.ar)}</p><p class="why2" hidden>${esc(p.r)}</p><div>${spkBtn(p.say)}</div></figcaption></figure>`).join('');
+ const comic=()=>{$$('#ar-comic .panel').forEach((f,i)=>{f.classList.toggle('dim',i>cc);f.classList.toggle('cur',i===cc);$('.why2',f).hidden=i>cc});$('#comicNext').disabled=cc>=COMIC.length-1};
+ $('#comicNext').onclick=()=>{if(cc<COMIC.length-1){cc++;comic();say(COMIC[cc].say)}};$('#comicReset').onclick=()=>{cc=0;comic()};comic();
+ // spotlight
+ $('#ar-spot').innerHTML=spotSVG();let spT=0;
+ $$('[data-sp]').forEach(b=>b.onclick=()=>{const m=b.dataset.sp,rs=$$('#ar-spot .ring');clearInterval(spT);rs.forEach(r=>r.setAttribute('class','ring'));
+  if(m==='the')rs[3].setAttribute('class','ring on');
+  else if(m==='zero')rs.forEach(r=>r.setAttribute('class','ring on thin'));
+  else{let k=0;const tick=()=>{const j=Math.floor(Math.random()*5);rs.forEach((r,i)=>r.setAttribute('class','ring dash'+(i===j?' on':'')));if(++k>=6)clearInterval(spT)};tick();if(!reduce)spT=setInterval(tick,450)}
+  $('#spNote').textContent=SPOT[m][0];$('#spSay').dataset.say=SPOT[m][1];$$('[data-sp]').forEach(x=>x.classList.toggle('ghost',x.dataset.sp!==m))});
+ // decision tree
+ let ti=0,path=[];const T=$('#ar-tree');
+ const outcome=()=>path[0]==='y'?'∅':path[1]==='y'?'the':path[2]==='y'?'a/an':path[2]==='n'?'∅':null;
+ const tree=()=>{const c=TREE[ti],o=outcome();
+  T.innerHTML=`<div class="tcases">${TREE.map((t,i)=>`<button type="button" class="sm ${i===ti?'':'ghost'}" data-tc="${i}">${esc(t.s)}</button>`).join('')}</div><p class="chk-q">${blank(c.s)}</p>`+
+  TQ.map((q,i)=>`<div class="tq ${!o&&i===path.length?'act':''} ${i<path.length?'done':''}" data-q="${i}"><span class="badge">${['السؤال الأول','السؤال الثاني','السؤال الثالث'][i]}</span><span>${q}</span><span class="yn">${i<path.length?`<b>${path[i]==='y'?'نعم':'لا'}</b>`:!o&&i===path.length?'<button type="button" class="sm" data-yn="y">نعم</button><button type="button" class="ghost sm" data-yn="n">لا</button>':''}</span></div>`).join('')+'<div class="fb" aria-live="polite"></div>';
+  if(!o)return;
+  const art2=o==='a/an'?(c.a==='a'||c.a==='an'?c.a:'a/an'):o==='the'?'the':'',raw=c.s.replace(/___ ?/,art2?art2+' ':''),filled=raw[0].toUpperCase()+raw.slice(1);
+  const match=o===c.a||(o==='a/an'&&(c.a==='a'||c.a==='an')),fb=$('.fb',T);
+  if(match)show(fb,'ok',`صحيح: <span class="en">${esc(filled)}</span><br>${esc(c.r)}`);
+  else{const wi=c.p.findIndex((v,i)=>path[i]!==v);const q=$(`.tq[data-q="${wi}"]`,T);if(q)q.classList.add('wrongq');
+   show(fb,'bad',`مسارك يعطي «${o==='∅'?'∅ لا شيء':o}»، لكن الصحيح «${c.a==='∅'?'∅ لا شيء':c.a}». ${esc(c.r)} <button type="button" class="ghost sm" data-tr="1">جرّب مرة أخرى</button>`)}};
+ T.onclick=e=>{const tc=e.target.closest('[data-tc]'),yn=e.target.closest('[data-yn]'),tr=e.target.closest('[data-tr]');
+  if(tc){ti=+tc.dataset.tc;path=[];tree()}else if(yn){path.push(yn.dataset.yn);tree()}else if(tr){path=[];tree()}};
+ tree();
+ mountPats($('#ar-pats'),PATS3);
+ $('#ar-unc').innerHTML=UNCX.map(x=>`<div><span>${esc(x[0])} · ${x[1]}</span>${spkBtn(x[0])}</div>`).join('');
+ mountCtx($('#ar-ctx'),CTX3);mountLR($('#ar-lr'),LR3);mountErrs($('#ar-errs'),ERRS3);
+ list('#ar-mc',MC3,'practice','articles');list('#ar-cloze',CLOZE3,'practice','articles');list('#ar-build',BUILD3,'practice','articles');list('#ar-fix',FIX3,'practice','articles');list('#ar-tr',TR3,'practice','articles');list('#ar-trar',TREN3,'practice','articles');
+ mountConvo($('#ar-convo'),CONVO3,SAMI,'articles');
+ $('#ar-almap').innerHTML=`<div class="al" aria-hidden="true">ال</div><div class="alrows">${[['محدد: الحاسوب الذي ذكرته','the laptop','the'],['وحيد أو معروف للجميع: الشمس، الإنترنت','the sun · the internet','the'],['عام: الحياة، القهوة، الحواسيب','Life · Coffee · Laptops','∅'],['اسم بلد أو لغة: العراق، العربية','Iraq · Arabic','∅']].map(r=>`<div class="alr"><span>${r[0]}</span><span class="arr" aria-hidden="true">←</span><span class="chip fx">${r[2]}</span><span class="en">${r[1]}</span></div>`).join('')}</div>`;
+ mountCards($('#ar-cards'),VOC3);
+}
+
 /* ---------- lesson navigation and tests ---------- */
-const LS={be:{step:0},intro:{step:0}};
+const LS={be:{step:0},intro:{step:0},articles:{step:0}};
 const lroot=l=>$('#v-lesson-'+l);
 function renderStepper(l){const r=lroot(l),seen=P.steps[l]||[],st=LS[l].step;
  $('.stepper',r).innerHTML=STEPS.map((n,i)=>`<button type="button" role="tab" aria-selected="${i===st}" class="${seen[i]?'seen':''}" data-go="${i}">${n}</button>`).join('');
@@ -1396,7 +1750,7 @@ function runQuiz(items,c){let idx=0;const res=[];
   const f=c.box.querySelector('input,textarea');if(f)f.focus({preventScroll:true})};
  c.next.onclick=()=>{if(idx<items.length-1){idx++;showQ()}else{c.bar.style.width='100%';c.done(res)}};showQ()}
 function analysis(items,res){
- const tags={},kinds={};items.forEach((it,i)=>{const r=res[i]||{ok:false,tag:'other'};const k=it.k||({mc:'اختيار',build:'ترتيب',fix:'تصحيح',tr:'ترجمة',match:'توصيل'}[it.t]);kinds[k]=kinds[k]||[0,0];kinds[k][1]++;if(r.ok)kinds[k][0]++;else{const t=TAGS[r.tag]?r.tag:'other';tags[t]=(tags[t]||0)+1}});
+ const tags={},kinds={};items.forEach((it,i)=>{const r=res[i]||{ok:false,tag:'other'};const k=it.k||({mc:'اختيار',build:'ترتيب',fix:'تصحيح',tr:'ترجمة',match:'توصيل',cloze:'فقرة'}[it.t]);kinds[k]=kinds[k]||[0,0];kinds[k][1]++;if(r.ok)kinds[k][0]++;else{const t=TAGS[r.tag]?r.tag:'other';tags[t]=(tags[t]||0)+1}});
  const tagHTML=Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="card"><b>${TAGS[t].n}</b> × ${n}<p style="margin:.3em 0 0">${TAGS[t].c}</p></div>`).join(''):'<p>لا أخطاء. ممتاز.</p>';
  const kindHTML=Object.entries(kinds).map(([k,[c,t]])=>`<div class="brow"><span>${k}</span><div class="btrack"><i style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`).join('');
  return {tagHTML,kindHTML}}
@@ -1437,14 +1791,14 @@ function reviewResult(u,items,res){
 
 /* ---------- roadmap ---------- */
 function unitStatus(u){
- if(LESSONS[u.id]){const s=(P.units[u.id]||{}).status;if(s)return s;return u.id==='be'||(P.units.be||{}).status==='mastered'?'now':'ready'}
+ if(LESSONS[u.id]){const s=(P.units[u.id]||{}).status;if(s)return s;const ks=Object.keys(LESSONS),i=ks.indexOf(u.id);return i===0||(P.units[ks[i-1]]||{}).status==='mastered'?'now':'ready'}
  const c=P.check&&P.check.per[u.id];if(!c)return 'planned';return c[0]===c[1]?'known':'focus'}
 const ST={now:['ابدأ الآن','go'],ready:['متاح',''],learning:['قيد التعلّم',''],weak:['يحتاج تقوية','badb'],mastered:['أتقنته','okb'],known:['نجحت في الفحص','okb'],focus:['ركّز عليه','badb'],planned:['لاحقًا','']};
 function recommend(){
- const be=(P.units.be||{}).status,intro=(P.units.intro||{}).status;let s=P.check?`نتيجتك في الفحص: ${P.check.score} من ${CHECK.length}. `:'';
- if(be!=='mastered')s+=P.check&&P.check.per.be&&P.check.per.be[0]===P.check.per.be[1]?'أجبت عن أسئلة am / is / are كلها بشكل صحيح، فاذهب إلى اختبار الدرس 1 مباشرة لإثبات الإتقان. الدرس 2 متاح أيضًا ويبدأ بإحماء يراجع الدرس 1. ':'ابدأ بالدرس 1 وأنهِ اختباره، فهو أساس كل ما بعده. الدرس 2 متاح أيضًا ويبدأ بإحماء يراجع الدرس 1. ';
- else if(intro!=='mastered')s+='أتقنت الدرس 1. خطوتك التالية: الدرس 2، التعريف بنفسك. ';
- else s+='أتقنت الدرسين 1 و2. الوحدة التالية: a / an / the، اطلب من Claude بناءها. ';
+ const ks=Object.keys(LESSONS),cur=ks.find(l=>(P.units[l]||{}).status!=='mastered');let s=P.check?`نتيجتك في الفحص: ${P.check.score} من ${CHECK.length}. `:'';
+ if(cur==='be')s+=(P.check&&P.check.per.be&&P.check.per.be[0]===P.check.per.be[1]?'أجبت عن أسئلة am / is / are كلها بشكل صحيح، فاذهب إلى اختبار الدرس 1 مباشرة لإثبات الإتقان. ':'ابدأ بالدرس 1 وأنهِ اختباره، فهو أساس كل ما بعده. ')+'الدروس التالية متاحة أيضًا، وكل درس يبدأ بإحماء يراجع ما قبله. ';
+ else if(cur)s+=`أتقنت ما قبله. خطوتك التالية: ${LESSONS[cur].name}. `;
+ else s+='أتقنت كل الدروس المتاحة. الوحدة التالية: الملكية my / your / his / her، اطلب من Claude بناءها. ';
  const weak=UNITS.filter(u=>unitStatus(u)==='focus').map(u=>u.ar.split(':')[0]);
  if(weak.length)s+='من الفحص، نحتاج التركيز على: '+weak.join('، ')+'. ';
  if(!P.check)s+='إذا كنت تعرف بعض الوحدات، خذ فحص A1 السريع لنعلّم ما يمكنك تخطّيه.';
@@ -1456,7 +1810,7 @@ function renderMeta(){
    act=st==='mastered'?`<a class="btn ghost" href="#lesson-${u.id}">راجع الدرس</a>`:(ck?`<a class="btn ghost" href="#lesson-${u.id}" data-step="9">اختبرني مباشرة</a> `:'')+`<a class="btn" href="#lesson-${u.id}">افتح الدرس</a>`}
   return `<li class="unit ${u.id===curId?'cur':''} ${st}"><span class="num">${i+1}</span><div><h3>${esc(u.ar)} <span class="badge ${cls}">${lab}</span></h3><p class="ex en">${g(u.ex)}</p></div><div class="act row">${act}</div></li>`}).join('');
  $('#recText').textContent=recommend();
- const hg=$('#heroGo');if(curId==='intro'){hg.href='#lesson-intro';hg.innerHTML='تابع: الدرس 2، التعريف بنفسك'}else if(curId==='be'){hg.href='#lesson-be';hg.innerHTML='ابدأ الدرس 1: <span class="en">am / is / are</span>'}else{hg.href='#progress';hg.textContent='افتح سجلّ تقدّمك'}
+ const hg=$('#heroGo');if(curId==='be'){hg.href='#lesson-be';hg.innerHTML='ابدأ الدرس 1: <span class="en">am / is / are</span>'}else if(curId){hg.href='#lesson-'+curId;hg.textContent='تابع: '+LESSONS[curId].name}else{hg.href='#progress';hg.textContent='افتح سجلّ تقدّمك'}
  $('#dueDot').hidden=!Object.keys(LESSONS).some(l=>{const r=P.rev[l];return r&&r.next&&r.next<=today()});
  if(!$('#v-progress').hidden)renderProgress()}
 
@@ -1534,7 +1888,7 @@ $('#resetYes').onclick=()=>{P=fresh();save();$('#resetAsk').hidden=true;restoreV
 let pendingStep=null;
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&s.dataset.say)say(s.dataset.say,+(s.dataset.rate||1));
  const a=e.target.closest('a[data-step]');if(a)pendingStep=+a.dataset.step});
-const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','progress','review'];let checkStarted=false;
+const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','progress','review'];let checkStarted=false;
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='roadmap';
  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));
  if(h==='a1-check'&&!checkStarted){checkStarted=true;startCheck()}
@@ -1552,13 +1906,13 @@ function start(d){
  $('#keyEx').insertAdjacentHTML('afterend','<p class="note">في الدرسين 1 و2 تكون am / is / are فعلًا رئيسيًا (أحمر). عندما تساعد فعلًا آخر، مثل is working، تصبح فعلًا مساعدًا (أصفر). ستراه في A2.</p>');
  $$('[data-g]').forEach(el=>el.innerHTML=g(el.dataset.g));
  $$('.spk').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ICON.spk)});
- audioUI();buildBe();buildIntro();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
+ audioUI();buildBe();buildIntro();buildArticles();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
   $('.stepper',r).onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(l,+b.dataset.go)};
   $('.prev',r).onclick=()=>go(l,LS[l].step-1);$('.next',r).onclick=()=>{if(LS[l].step===9)location.hash='progress';else go(l,LS[l].step+1)}});
  renderMeta();
  if(d&&d.steps)Object.keys(LS).forEach(l=>{if(typeof d.steps[l]==='number')LS[l].step=d.steps[l]});
  route();
- if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({steps:{be:LS.be.step,intro:LS.intro.step}}));
+ if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>({steps:Object.fromEntries(Object.keys(LS).map(l=>[l,LS[l].step]))}));
  const C=window.claude;
  if(!C||!C.use){setSave('local');return}
  C.use('tts').then(t=>{if(t){tts=t;audioUI()}}).catch(()=>{});
