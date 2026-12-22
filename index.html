@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual English path</title>
-<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, the articles a, an and the, and possessives (my, your, 's, whose), with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, an error hunt, listen-and-type and an endless practice generator, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
+<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, the articles a, an and the, possessives (my, your, 's, whose), and there is / there are, with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, a room you build to see is and are change, an error hunt, listen-and-type and an endless practice generator, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -335,6 +335,20 @@ details.deep[open] summary{margin-bottom:8px}
 .owner{display:grid;gap:8px}
 .orow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
 .orow .sent{min-height:0;gap:6px}.orow .chip{font-size:17px}
+.rmrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
+.rmrow .sent{min-height:0;gap:6px}
+.rmrow .chip{font-size:17px}
+.rmrow > .spk{justify-self:start}
+.cnt{display:flex;align-items:center;gap:6px}
+.cnt b{min-width:1.4em;text-align:center;font-size:20px}
+.cnt .nm{min-width:4.2em}
+#th-map{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+#th-map .chip{font-size:16px;white-space:normal;max-width:100%}
+.bins2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.bins2 .dbtn{min-height:84px}
+.bins2 .dbtn .en{font-size:24px;font-weight:800}
+.pop{animation:popIn .35s ease-out}
+@keyframes popIn{from{transform:scale(.9);opacity:.2}to{transform:none;opacity:1}}
 .order2{display:grid;gap:10px}
 .order2 .xrow{border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
 .cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
@@ -342,7 +356,8 @@ details.deep[open] summary{margin-bottom:8px}
 .cheat .en{font-size:18px}
 .sbins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sbins .card{text-align:center;display:grid;gap:4px}
-@media(max-width:600px){.orow{grid-template-columns:minmax(0,1fr)}.sbins{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.orow{grid-template-columns:minmax(0,1fr)}
+.rmrow{grid-template-columns:minmax(0,1fr)}.sbins{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hgrid,.two,.idgrid{grid-template-columns:minmax(0,1fr)}.stairs{order:-1}}
 @media(max-width:600px){.doors,.mn{grid-template-columns:minmax(0,1fr)}.dbtn{flex-direction:row;justify-content:flex-start;text-align:right}.dbtn svg{width:110px;flex:none}.unit{grid-template-columns:40px minmax(0,1fr)}.unit .act{grid-column:2}.brow{grid-template-columns:minmax(0,1fr) 3em}.brow .btrack{grid-column:1/-1;grid-row:2}.ladder .rung{font-size:15px}.pic{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -358,6 +373,7 @@ details.deep[open] summary{margin-bottom:8px}
    <a href="#lesson-intro" data-v="lesson-intro">الدرس 2</a>
    <a href="#lesson-articles" data-v="lesson-articles">الدرس 3</a>
    <a href="#lesson-poss" data-v="lesson-poss">الدرس 4</a>
+   <a href="#lesson-there" data-v="lesson-there">الدرس 5</a>
    <a href="#progress" data-v="progress">تقدّمي <span class="due" id="dueDot" hidden title="مراجعة مستحقة"></span></a>
   </nav>
  </div>
@@ -1017,6 +1033,183 @@ details.deep[open] summary{margin-bottom:8px}
  </div>
 </section>
 
+<!-- ============ LESSON 5 ============ -->
+<section id="v-lesson-there" class="view lesson" data-l="there" hidden>
+ <div class="band board lhead">
+  <div class="in">
+   <p class="kick">المستوى A1 · الدرس 5</p>
+   <h1>ماذا يوجد؟ <span class="en">There is · There are</span></h1>
+   <div class="stepper" role="tablist" aria-label="أجزاء الدرس"></div>
+   <div class="pbar"><i class="lbar"></i></div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="in">
+
+  <div class="step" data-s="0">
+   <div class="two">
+    <div>
+     <h2>بعد هذا الدرس ستستطيع:</h2>
+     <ul class="can">
+      <li>أن تقول ما يوجد في مكان: <span class="en" data-g="There^fx is^v a_printer^s in^prep the office."></span></li>
+      <li>أن تختار <span class="en">is</span> أو <span class="en">are</span> حسب الاسم <b>بعدها</b>: <span class="en" data-g="There^fx are^v two_bugs^s in^prep my^fx code."></span></li>
+      <li>أن تنفي وتسأل وتجيب: <span class="en" data-g="Is^v there^fx a_bank^s near^prep here^adv? — No, there^fx is^v +n't^adv."></span></li>
+      <li>أن تسأل عن العدد: <span class="en" data-g="How_many^q rooms^s are^v there^fx?"></span></li>
+      <li>ألّا تقول <span class="en strike">In the office have a printer</span> ولا <span class="en strike">It is a bank near my house</span>.</li>
+     </ul>
+     <p class="note">المدة: حوالي 45 دقيقة، ويمكنك تقسيمها. فيه شرح مفصّل، و32 مثالًا، وأكثر من 70 سؤالًا، وتدريب إضافي لا ينتهي. ألوان الدرس: <span class="en">There</span> بإطار عريض لأنها كلمة تحجز مكان الفاعل، والشيء الموجود بالأزرق، و <span class="en">is / are</span> بالأحمر.</p>
+    </div>
+    <figure class="pic" id="th-pic"></figure>
+   </div>
+   <h3>إحماء: من الدروس 1 إلى 4</h3>
+   <p class="note">خمسة أسئلة سريعة. الاسترجاع المختلط قبل الجديد يثبّت القديم.</p>
+   <div class="items" id="th-warm"></div>
+   <p class="fb" id="th-warmMsg" aria-live="polite"></p>
+  </div>
+
+  <div class="step" data-s="1" hidden>
+   <h2>في العربية «يوجد» أو «في»، وفي الإنجليزية <span class="en">There is</span></h2>
+   <p>عندما نخبر أن شيئًا موجود في مكان، تبدأ العربية غالبًا بالمكان: «في المكتب طابعة». الإنجليزية تبدأ بـ <span class="en">There</span>، ثم <span class="en">is</span> أو <span class="en">are</span>، ثم الشيء، والمكان في الآخر: <span class="en" data-g="There^fx is^v a_printer^s in^prep the office."></span></p>
+   <p>اضغط «حوّل» مرتين، وشاهد الجملة العربية تنقلب، ثم تصير إنجليزية.</p>
+   <div class="board tf">
+    <div class="xform" id="th-tx"></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="th-txGo">حوّل</button><button type="button" class="ghost" id="th-txNext">مثال آخر</button><button type="button" class="ghost spk" id="th-txSay" data-say="">استمع</button></div>
+    <p class="bnote" id="th-txNote" aria-live="polite"></p>
+   </div>
+   <h2>آكو، فيه، يوجد، كاين: كلها <span class="en">There is</span></h2>
+   <p>لكل لهجة عربية كلمتها للوجود، وللإنجليزية تعبير واحد. ابحث عن كلمة لهجتك:</p>
+   <div class="map12" id="th-map"></div>
+   <p class="why" style="margin-top:14px"><b>لماذا <span class="en">There</span>؟</b> الجملة الإنجليزية لا تبدأ بلا فاعل، كما رأيت في <span class="en">It is fine</span> في الدرس 2. عندما نخبر بوجود شيء نضع <span class="en">There</span> في مقعد الفاعل، و <span class="en">There</span> هنا لا تعني «هناك»: هي كلمة تحجز المقعد فقط.</p>
+   <details class="deep"><summary>تعمّق أكثر: There بمعنيين، والفرق بينها وبين have</summary>
+    <ul>
+     <li><b>معنيان في جملة واحدة:</b> <span class="en">There is a café there.</span> الأولى تعني «يوجد»، والثانية تعني «هناك».</li>
+     <li><b>«عندنا» أم «يوجد»؟</b> «عندنا اجتماع» = <span class="en">We have a meeting</span>، والمالك (<span class="en">We</span>) قبل <span class="en">have</span>. و«يوجد اجتماع» = <span class="en">There is a meeting</span>. الخطأ أن نحذف المالك: <span class="en strike">Have a meeting today</span> أو <span class="en strike">In the office have a printer</span>.</li>
+     <li><b>في الكلام نختصر:</b> <span class="en">There's a problem.</span> أما <span class="en">there're</span> فتُسمع أحيانًا لكنها لا تُكتب.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="2" hidden>
+   <h2>ابنِ مكتبك</h2>
+   <p>أضف أشياء إلى المكتب أو احذفها بالزرين <b>+</b> و <b>−</b>، وشاهد الجملة تتغير. راقب الفعل الأحمر: يتغير حسب <b>الاسم الذي بعده</b>.</p>
+   <div class="scene" style="max-width:none" id="th-room"></div>
+   <div class="row" style="margin:10px 0"><span class="lab" style="margin:0">اعرض:</span><button type="button" class="sm" data-rm="s">جملة خبرية</button><button type="button" class="sm ghost" data-rm="q">سؤال وجواب</button><button type="button" class="sm ghost" id="th-rmAll" style="white-space:nowrap">اسمع الكل</button></div>
+   <div class="owner" id="th-rows"></div>
+   <p class="why" style="margin-top:14px"><b>القاعدة في جملة:</b> انظر إلى الاسم بعد الفعل. واحد ← <span class="en">is</span>، أكثر من واحد ← <span class="en">are</span>، لا شيء ← <span class="en">isn't a</span> أو <span class="en">aren't any</span>. وانتبه: في العربية «أربعة كراسٍ» جمع لكن «عشرون كرسيًا» مفرد، أما في الإنجليزية فكل ما فوق الواحد جمع: <span class="en">four chairs · twenty chairs</span>.</p>
+  </div>
+
+  <div class="step" data-s="3" hidden>
+   <h2>القوالب</h2>
+   <div class="pats" id="th-pats"></div>
+   <h3>الاختصارات</h3>
+   <div class="ctr plain" id="th-ctr"></div>
+   <h2><span class="en">There is</span> أم <span class="en">There are</span>؟ افرز</h2>
+   <p>اضغط عبارة من الأسفل، ثم اضغط الصندوق المناسب. انتبه للكلمات التي لا تُعد مثل <span class="en">water</span> و <span class="en">information</span>: تأخذ <span class="en">is</span> دائمًا.</p>
+   <div id="th-sort"></div>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على ما شرحناه للتو.</p><div class="items" id="th-qc1"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: القوائم، والكلام اليومي، و no</summary>
+    <ul>
+     <li><b>قائمة أشياء:</b> الفعل يتبع أول اسم بعده: <span class="en">There is a desk and two chairs.</span> و <span class="en">There are two chairs and a desk.</span></li>
+     <li><b>في الكلام السريع</b> يقول بعض أهل اللغة <span class="en">There's two ...</span>، لكن في الكتابة والامتحانات اكتب <span class="en">There are two ...</span>.</li>
+     <li><b><span class="en">There is no</span> أم <span class="en">There isn't</span>؟</b> المعنى واحد: <span class="en">There is no printer = There isn't a printer.</span> ولا نجمع النفيين: <span class="en strike">There isn't no printer</span>.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="4" hidden>
+   <h2><span class="en">some</span> و <span class="en">any</span> و <span class="en">no</span></h2>
+   <div class="compare" id="th-sa"></div>
+   <h2>الجمع بعد الأعداد: هنا تختلف العربية</h2>
+   <div class="order2">
+    <div class="xrow"><span class="lab">العربية</span><span class="chip" style="direction:rtl">ثلاثة طلاب</span><span class="note" style="margin:0">جمع</span><span class="chip" style="direction:rtl">عشرون طالبًا</span><span class="note" style="margin:0">مفرد!</span></div>
+    <div class="xrow"><span class="lab">الإنجليزية</span><span class="sent" style="min-height:0"><span class="chip s">three students</span><span class="chip s">twenty students</span><span class="chip s">a hundred students</span></span><span class="note" style="margin:0">كلها جمع</span></div>
+   </div>
+   <p style="margin-top:12px">في العربية يأتي المعدود مفردًا بعد العشرة («أحد عشر حاسوبًا»). في الإنجليزية كل عدد فوق الواحد يأخذ الجمع: <span class="en" data-g="There^fx are^v twenty_laptops^s in^prep the lab."></span></p>
+   <h2>كم؟ <span class="en">How many ... are there?</span></h2>
+   <p><span class="en">How many</span> ثم الاسم بالجمع، ثم <span class="en">are there</span> مقلوبة كأي سؤال.</p>
+   <div class="card" id="th-hm"></div>
+   <h2><span class="en">There</span> أولًا، ثم <span class="en">It</span></h2>
+   <div class="compare">
+    <div class="card"><p class="lab">There: شيء جديد نذكره أول مرة</p><p class="en" style="font-size:21px;margin:0" data-g="There^fx +'s^v a_café^s near^prep my^fx house."></p></div>
+    <div class="card"><p class="lab">It: نعود إلى الشيء نفسه</p><p class="en" style="font-size:21px;margin:0" data-g="It^s +'s^v small^adj and quiet^adj."></p></div>
+    <div class="card"><p class="lab">اختبار سريع</p><p style="margin:0">هل يعرف السامع الشيء؟ لا ← <span class="en">There is a ...</span>. نعم ← <span class="en">It is ...</span> أو <span class="en">The ... is ...</span></p></div>
+   </div>
+   <p>بعض المتعلمين يترجمون «يوجد مقهى قرب بيتي» إلى <span class="en strike">It is a café near my house</span>. هذه تعني «هذا المكان مقهى قرب بيتي»، ولا تعني «يوجد».</p>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على some و any والأعداد و It.</p><div class="items" id="th-qc2"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: a lot of، و How much، وأماكن الأشياء</summary>
+    <ul>
+     <li><span class="en">a lot of</span> تعمل مع النوعين، والفعل يتبع الاسم: <span class="en">There are a lot of people.</span> و <span class="en">There is a lot of traffic.</span></li>
+     <li><span class="en">How many</span> للجمع الذي يُعد: <span class="en">How many chairs are there?</span> و <span class="en">How much</span> لما لا يُعد: <span class="en">How much water is there?</span></li>
+     <li>مع <span class="en">There is</span> يأتي المكان غالبًا في الآخر: <span class="en">in the office · on the table · near my house · on Main Street</span>. ستتعلم حروف الجر بالتفصيل في الوحدة 8.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="5" hidden>
+   <h2>32 مثالًا من حياتك</h2>
+   <p>اختر مجالًا، واضغط زر الصوت لتسمع كل جملة، أو «اسمع الكل». راقب الفعل الأحمر والاسم الأزرق بعده.</p>
+   <div id="th-ex"></div>
+   <h2>اسمع، ثم قلها بصوتك</h2>
+   <p class="note"><span class="mics">عند الضغط على «قلها» يحوّل المتصفح كلامك إلى نص، ونقارن الكلمات فقط. هذا لا يقيس جودة النطق أو اللكنة.</span><span class="nomic">التعرّف على الكلام غير متاح هنا. اسمع الجملة، ثم اقرأها بصوت عالٍ 3 مرات، وسجّل نفسك بهاتفك وقارن بالتسجيل.</span></p>
+   <div class="lr" id="th-lr"></div>
+  </div>
+
+  <div class="step" data-s="6" hidden>
+   <h2>عشرة أخطاء يقع فيها العرب مع There is</h2>
+   <p>اقرأ الجملة الخاطئة وحاول أن تجد الخطأ بنفسك أولًا، ثم اكشف التصحيح.</p>
+   <div class="errs" id="th-errs"></div>
+   <h2>صيد الأخطاء</h2>
+   <p>الآن ابحث عن الأخطاء بنفسك داخل رسائل حقيقية.</p>
+   <div class="items" id="th-hunt"></div>
+  </div>
+
+  <div class="step" data-s="7" hidden>
+   <h2>تمارين</h2>
+   <p>لن ترى الإجابة قبل أن تحاول. التمارين مرتبة من الأسهل إلى الأصعب.</p>
+   <h3>اختر الكلمة</h3><div class="items" id="th-mc"></div>
+   <h3>أكمل الفقرة</h3><div class="items" id="th-cloze"></div>
+   <h3>صِل</h3><p class="note">اضغط العبارة في العمود الأول، ثم اضغط مقابلها.</p><div class="items" id="th-match"></div>
+   <h3>رتّب الجملة</h3><p class="note">في كل جملة كلمة زائدة.</p><div class="items" id="th-build"></div>
+   <h3>صحّح الخطأ</h3><div class="items" id="th-fix"></div>
+   <h3>حوّل الجملة</h3><p class="note">سؤال، أو نفي، أو جمع: اقرأ المطلوب فوق كل جملة.</p><div class="items" id="th-xf"></div>
+   <h3>اسمع واكتب</h3><p class="note">تمرين للأذن: there's و theirs، و thirteen و thirty، و there و their.</p><div class="items" id="th-listen"></div>
+   <h3>ترجم إلى الإنجليزية</h3><p class="note">بعضها بالعامية، كما تتكلم في الحياة اليومية.</p><div class="items" id="th-tr"></div>
+   <h3>ترجم إلى العربية</h3><div class="items" id="th-trar"></div>
+  </div>
+
+  <div class="step" data-s="8" hidden>
+   <h2>أول يوم في المكتب الجديد</h2>
+   <p>آدم زميلك يرحّب بك في المكتب الجديد. اسأله عمّا يوجد فيه وأجب عن أسئلته، وفي النهاية صف غرفتك في البيت.</p>
+   <div id="th-convo"></div>
+  </div>
+
+  <div class="step" data-s="9" hidden>
+   <h2>صورة تتذكرها: الفعل ينظر إلى الأمام</h2>
+   <div class="scene" style="max-width:640px" id="th-look"></div>
+   <p class="why"><b>احفظها هكذا:</b> في الدرس 1 كان الفعل ينظر إلى الخلف، إلى الفاعل قبله (<span class="en">I am · they are</span>). مع <span class="en">There</span> ينظر الفعل إلى <b>الأمام</b>: ماذا بعدي؟ واحد ← <span class="en">is</span>، أكثر ← <span class="en">are</span>. و <span class="en">There</span> نفسها مقعد محجوز للفاعل، لأن الجملة الإنجليزية لا تبدأ فارغة.</p>
+   <h2>ملخص القواعد</h2>
+   <div class="cheat" id="th-cheat"></div>
+   <h2>بطاقات الكلمات</h2>
+   <p>اضغط البطاقة لتقلبها. عندما تتذكر المعنى دون قلبها، اضغط «أعرفها».</p>
+   <div class="cards" id="th-cards"></div>
+  </div>
+
+  <div class="step" data-s="10" hidden>
+   <h2>تدريب إضافي لا ينتهي</h2>
+   <p>كل جولة تختار 8 أسئلة عشوائية من بنك الدرس كله. اختر المستوى، وكرّر حتى تجيب 7 من 8 من أول محاولة.</p>
+   <div id="th-gen"></div>
+  </div>
+
+  <div class="step" data-s="11" hidden>
+   <h2>اختبار الاسترجاع</h2>
+   <div class="testArea"></div>
+  </div>
+
+  <div class="nav"><button type="button" class="ghost prev">السابق</button><button type="button" class="next">التالي</button></div>
+  </div>
+ </div>
+</section>
+
 <!-- ============ PROGRESS ============ -->
 <section id="v-progress" class="view" hidden>
  <div class="band">
@@ -1168,6 +1361,35 @@ const HAT=`<svg viewBox="0 0 520 160" role="img" aria-label="في العربية
 <rect x="390" y="78" width="96" height="44" rx="10" fill="#fff" stroke="#15171c" stroke-width="2"/><text x="438" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">كتاب</text>
 <path d="M390 104 q-16 4 -22 18" stroke="#15171c" stroke-width="3" fill="none"/><circle cx="352" cy="124" r="17" fill="#15171c"/><text x="352" y="131" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">ـي</text>
 <text x="420" y="148" text-anchor="middle" font-size="14" fill="#596070" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">ذيل في آخر الاسم</text></svg>`;
+const chairSVG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-14" y="-62" width="28" height="30" rx="7" fill="#334155"/><rect x="-3" y="-34" width="6" height="8" fill="#1f2937"/><rect x="-18" y="-28" width="36" height="8" rx="4" fill="#475569"/><rect x="-2.5" y="-20" width="5" height="12" fill="#1f2937"/><path d="M-15 -6 H15" stroke="#1f2937" stroke-width="4" stroke-linecap="round"/><circle cx="-15" cy="-2" r="3" fill="#15171c"/><circle cx="0" cy="-2" r="3" fill="#15171c"/><circle cx="15" cy="-2" r="3" fill="#15171c"/></g>`;
+const plantSVG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -22 q-16 -18 -6 -38 q8 18 6 38z M0 -22 q16 -16 8 -34 q-10 14 -8 34z M0 -22 q-3 -24 2 -46 q6 24 -2 46z" fill="#15803d"/><path d="M-11 -22 h22 l-3 22 h-16z" fill="#b45309"/></g>`;
+const winSVG=(x,y)=>`<g transform="translate(${x} ${y})"><rect width="96" height="66" rx="4" fill="#9fd0f5" stroke="#fff" stroke-width="5"/><path d="M48 0 V66 M0 33 H96" stroke="#fff" stroke-width="4"/></g>`;
+const printerSVG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-18" y="-40" width="36" height="12" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/><rect x="-26" y="-30" width="52" height="24" rx="4" fill="#cbd5e1"/><rect x="-20" y="-12" width="40" height="5" fill="#475569"/><circle cx="18" cy="-22" r="2.5" fill="#16a34a"/></g>`;
+const bugSVG=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-8 -3 l-7 -4 M-9 3 l-8 0 M-8 9 l-7 4 M8 -3 l7 -4 M9 3 l8 0 M8 9 l7 4" stroke="#15171c" stroke-width="2" stroke-linecap="round"/><ellipse cx="0" cy="3" rx="10" ry="12" fill="#dc2626"/><path d="M0 -9 V15" stroke="#15171c" stroke-width="1.5"/><circle cx="0" cy="-11" r="5.5" fill="#15171c"/><circle cx="-5" cy="0" r="2" fill="#15171c"/><circle cx="5" cy="6" r="2" fill="#15171c"/><circle cx="-4" cy="9" r="1.6" fill="#15171c"/><circle cx="4" cy="-2" r="1.6" fill="#15171c"/></g>`;
+const ROOM_MAX={laptop:4,chair:4,plant:3,window:2,printer:1};
+const roomLab=c=>`مكتب فيه: نوافذ ${c.window}، وحواسيب ${c.laptop} على مكتب طويل، وكراسٍ ${c.chair}، ونباتات ${c.plant}، وطابعة ${c.printer} على طاولة صغيرة`;
+function roomSVG(c,lab){const lx=[200,265,335,400],px=[486,514,542],wx=[176,300];
+ return `<svg viewBox="0 0 560 260" role="img" aria-label="${lab||roomLab(c)}"><rect width="560" height="260" fill="#e7edf5"/><rect y="210" width="560" height="50" fill="#c6d0dd"/>
+ ${wx.slice(0,c.window).map(x=>winSVG(x,28)).join('')}
+ <circle cx="500" cy="62" r="22" fill="#fff" stroke="#2b3240" stroke-width="4"/><path d="M500 62 V46 M500 62 H488" stroke="#2b3240" stroke-width="3" stroke-linecap="round"/>
+ <rect x="18" y="168" width="96" height="8" fill="#8a5a3b"/><rect x="24" y="176" width="6" height="34" fill="#6f4730"/><rect x="102" y="176" width="6" height="34" fill="#6f4730"/>
+ ${c.printer?printerSVG(66,168,1.2):''}
+ <rect x="150" y="150" width="300" height="10" rx="2" fill="#8a5a3b"/><rect x="150" y="150" width="300" height="3" fill="#a8744f"/><rect x="158" y="160" width="8" height="50" fill="#6f4730"/><rect x="434" y="160" width="8" height="50" fill="#6f4730"/>
+ ${lx.slice(0,c.laptop).map(x=>laptop(x,150,1.3)).join('')}
+ ${px.slice(0,c.plant).map(x=>plantSVG(x,236)).join('')}
+ ${lx.slice(0,c.chair).map(x=>chairSVG(x,252)).join('')}</svg>`}
+const TESTROOM5=roomSVG({laptop:2,chair:3,plant:1,window:2,printer:0},'مكتب فيه نافذتان، ومكتب طويل عليه حاسوبان، وثلاثة كراسٍ، ونبتة واحدة، والطاولة الصغيرة فارغة بلا طابعة');
+const P_CHAIRS=picBox('ثلاثة كراسٍ',chairSVG(52,108)+chairSVG(100,108)+chairSVG(148,108));
+const P_PRINTER=picBox('طابعة على طاولة','<rect x="50" y="78" width="100" height="6" fill="#8a5a3b"/><rect x="56" y="84" width="5" height="22" fill="#6f4730"/><rect x="139" y="84" width="5" height="22" fill="#6f4730"/>'+printerSVG(100,78,1.3));
+const P_PLANTS=picBox('نبتتان',plantSVG(75,108,1.3)+plantSVG(125,108,1.3));
+const P_LAPTOPS=picBox('ثلاثة حواسيب على طاولة','<rect x="20" y="78" width="160" height="6" fill="#8a5a3b"/><rect x="26" y="84" width="5" height="22" fill="#6f4730"/><rect x="169" y="84" width="5" height="22" fill="#6f4730"/>'+laptop(52,78,1.1)+laptop(100,78,1.1)+laptop(148,78,1.1));
+const LOOK5=`<svg viewBox="0 0 520 200" role="img" aria-label="There ثم is ثم a laptop، و There ثم are ثم two laptops، وعين فوق الفعل تنظر إلى الاسم الذي بعده"><rect width="520" height="200" rx="16" fill="#e7edf5"/>
+${[[34,'is','a laptop'],[108,'are','two laptops']].map(([y,v,n])=>{const w=n.length*13+30;return `<rect x="24" y="${y}" width="104" height="46" rx="10" fill="#fff" stroke="#15171c" stroke-width="4"/><text x="76" y="${y+31}" text-anchor="middle" font-size="22" font-weight="800" fill="#15171c" font-family="Baloo Bhaijaan 2, sans-serif">There</text>
+<rect x="146" y="${y}" width="76" height="46" rx="10" fill="#fff" stroke="#dc2626" stroke-width="3"/><text x="184" y="${y+31}" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626" font-family="Baloo Bhaijaan 2, sans-serif">${v}</text>
+<g transform="translate(184 ${y-13})"><ellipse rx="13" ry="7.5" fill="#fff" stroke="#15171c" stroke-width="2"/><circle cx="5" r="4" fill="#15171c"/></g>
+<path d="M228 ${y+23} H276" stroke="#596070" stroke-width="4"/><path d="M266 ${y+13} L278 ${y+23} L266 ${y+33}" stroke="#596070" stroke-width="4" fill="none"/>
+<rect x="288" y="${y}" width="${w}" height="46" rx="10" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="${288+w/2}" y="${y+31}" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb" font-family="Baloo Bhaijaan 2, sans-serif">${n}</text>`}).join('')}
+<text x="260" y="186" text-anchor="middle" font-size="16" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">الفعل ينظر إلى الأمام، إلى الاسم الذي بعده</text></svg>`;
 function stairsSVG(){
  const W=640,B=312;let s='';
  LEVELS.forEach((L,i)=>{const w=95,x=W-30-(i+1)*w,h=58+i*36,y=B-h,cur=i===0;
@@ -1213,7 +1435,7 @@ const UNITS=[
  {id:'intro',ar:'التعريف بنفسك: الاسم والعمل والبلد',ex:"Where^q are^v you^s from^prep?"},
  {id:'articles',ar:'أدوات التنكير والتعريف: a / an / the',ex:"She^s is^v an engineer."},
  {id:'poss',ar:'الملكية: my / your / his / her',ex:"This^s is^v Sara +'s^fx laptop."},
- {id:'there',ar:'يوجد: There is / There are',ex:"There is^v a_bug^s in^prep the code."},
+ {id:'there',ar:'يوجد: There is / There are',ex:"There^fx is^v a_bug^s in^prep the code."},
  {id:'pres',ar:'المضارع البسيط: I work / she works',ex:"She^s works^v in^prep a bank."},
  {id:'do',ar:'السؤال والنفي: do / does',ex:"Do^aux you^s speak^v English^o?"},
  {id:'prep',ar:'حروف الجر: in / on / at',ex:"The_meeting^s is^v on^prep Monday."},
@@ -1253,6 +1475,16 @@ const TAGS={
  'pron-poss':{n:'ضمير بدل كلمة الملكية',c:'he و him و me و they ضمائر وليست للملكية. قبل الاسم نستخدم كلمة الملكية: his name، my car، their house.'},
  'poss-choice':{n:'اختيار كلمة الملكية',c:'اختر الكلمة حسب المالك لا حسب الشيء: رجل ← his، امرأة ← her، شيء ← its، جماعة ← their، أنا ← my، أنت ← your، نحن ← our.'},
  'poss-order':{n:'ترتيب الملكية',c:'في العربية يلتصق الضمير بآخر الاسم (سيارتي). في الإنجليزية الكلمة منفصلة وتأتي قبل الاسم: my car.'},
+ 'drop-there':{n:'نسيان There',c:'في العربية «يوجد» أو «في» تكفي، أما الإنجليزية فتحتاج فاعلًا في أول الجملة. للإخبار بوجود شيء نبدأ بـ There: There is a bug.'},
+ 'there-have':{n:'have بدل There is',c:'«عندنا / فيه» قد تُترجم have، لكن have تحتاج مالكًا قبلها (We have a printer). للوجود في مكان نقول: There is a printer in the office.'},
+ 'there-agree':{n:'is أم are بعد There',c:'بعد There ينظر الفعل إلى الأمام، إلى الاسم الذي بعده: واحد أو ما لا يُعد ← is، جمع ← are: There are two bugs. There is some water.'},
+ 'plural-s':{n:'المفرد بعد الأعداد',c:'في العربية يأتي المعدود مفردًا بعد 11 (عشرون طالبًا). في الإنجليزية كل عدد فوق الواحد يأخذ الجمع: twenty students.'},
+ 'there-order':{n:'ترتيب الشيء والمكان',c:'العربية تبدأ غالبًا بالمكان (في غرفتي نافذة). الإنجليزية: There is + الشيء + المكان: There is a window in my room.'},
+ 'there-it':{n:'It بدل There',c:'لنذكر وجود شيء أول مرة نستخدم There is، ثم نعود إليه بـ It: There is a café near my house. It is small.'},
+ 'there-neg':{n:'النفي مع There',c:"للنفي: There isn't a ... مع المفرد، و There aren't any ... مع الجمع، أو There is no / There are no. لا نحذف is أو are."},
+ 'some-any':{n:'some أم any',c:'some في الإثبات (There are some chairs)، و any في النفي والسؤال (There aren\'t any chairs. Are there any chairs?).'},
+ 'there-answer':{n:'الجواب القصير',c:"نجيب بالكلمتين نفسيهما: Is there ...? — Yes, there is. / No, there isn't. لا نقول Yes, it is، ولا نختصر في الآخر (Yes, there's)."},
+ 'there-the':{n:'the بعد There is',c:'There is تقدّم شيئًا جديدًا لا يعرفه السامع، فنستخدم a أو an أو some، لا the: There is a printer in the office.'},
  'spelling':{n:'الإملاء',c:'راجع كتابة الكلمة حرفًا حرفًا.'},
  'other':{n:'أخطاء أخرى',c:'قارن جملتك بالجملة الصحيحة كلمة بكلمة.'}
 };
@@ -1718,6 +1950,195 @@ const TEST4=[
  {t:'free',scene:SCENE4,ar:"صف صورة العائلة في 4 جمل: لمن كل شيء؟ استخدم his أو her أو its أو their، واستخدم 's مرة واحدة على الأقل.",task:"Describe the family picture in 4 sentences: who owns what. Use his/her/its/their and 's at least once. The picture: Karim and Mona (the parents) next to their car, their son Omar with his laptop on a table, their daughter Huda with her guitar, and their dog Max with a red ball, in front of the family house with a blue door.",extra:"ok is true only if there are at least 4 sentences, possessives match the owner (his for a man, her for a woman, its for things, their for groups), 's is used correctly at least once, and there is no \"the car of ...\" pattern for people.",local:localPoss,model:"Huda^s is^v Omar +'s^fx sister. Her^fx guitar^s is^v new^adj. Karim and Mona are^v next to their^fx car. Max +'s^fx ball^s is^v red^adj.",k:'كتابة'}
 ];
 
+/* ============ LESSON 5 DATA ============ */
+const STEPS5=['الهدف','الفكرة','بالصور','القاعدة','some و any','أمثلة','أخطاء شائعة','تمارين','محادثة','تذكّر','تدريب إضافي','اختبار'];
+const WARM5=[MC4[1],FIX4[1],MC3[1],MC2[2],MC[2]],WARM5U=['poss','poss','articles','intro','be'];
+const TX5=[
+ {ar:'في المكتب طابعة.',th:'طابعة',pl:'في المكتب',en:'There^fx is^v a_printer^s in^prep the office.'},
+ {ar:'في الكود خطأ.',th:'خطأ',pl:'في الكود',en:'There^fx is^v a_bug^s in^prep the code.'},
+ {ar:'في الصف عشرون طالبًا.',th:'عشرون طالبًا',pl:'في الصف',en:'There^fx are^v twenty_students^s in^prep the class.'},
+ {ar:'آكو صيدلية قريبة.',th:'صيدلية',pl:'قريبة من هنا',en:'There^fx is^v a_pharmacy^s near^prep here^adv.'},
+ {ar:'فيه اجتماعين اليوم.',th:'اجتماعان',pl:'اليوم',en:'There^fx are^v two_meetings^s today^adv.'},
+ {ar:'ماكو إنترنت بالبيت.',th:'لا إنترنت',pl:'في البيت',en:'There^fx is^v no_internet^s at^prep home.'}
+];
+const MAP5=[['There is / There are','يوجد / توجد / هناك','الفصحى'],['There is / There are','آكو','العراق والكويت'],['There is / There are','فيه / في','الشام ومصر والخليج'],['There is / There are','كاين / كاينة','المغرب'],["There isn't / There aren't",'ماكو / مافي / مفيش','النفي'],['Is there ...? / Are there ...?','آكو ...؟ / فيه ...؟','السؤال'],['We have ...','عندنا','مالك + have']];
+const RM5=[{k:'laptop',ar:'حواسيب',one:'laptop',many:'laptops'},{k:'chair',ar:'كراسٍ',one:'chair',many:'chairs'},{k:'plant',ar:'نباتات',one:'plant',many:'plants'},{k:'window',ar:'نوافذ',one:'window',many:'windows'},{k:'printer',ar:'طابعة',one:'printer',many:'printers'}];
+const NUMW=['zero','one','two','three','four'];
+const rmSent=(r,n,mode)=>{const one=ROOM_MAX[r.k]===1;
+ if(mode==='q'){if(one)return `Is^v there^fx a_${r.one}^s? — ${n?'Yes, there^fx is^v.':"No, there^fx is^v +n't^adv."}`;
+  return `How_many^q ${r.many}^s are^v there^fx? — ${n===0?"There^fx are^v +n't^adv any.":n===1?'There^fx is^v one.':'There^fx are^v '+NUMW[n]+'.'}`}
+ if(n===0)return one?`There^fx is^v +n't^adv a_${r.one}^s.`:`There^fx are^v +n't^adv any_${r.many}^s.`;
+ return n===1?`There^fx is^v a_${r.one}^s.`:`There^fx are^v ${NUMW[n]}_${r.many}^s.`};
+const PATS5=[
+ {n:'مفرد',f:[['There','fx'],['is','v'],['a / an + مفرد','s'],['المكان','']],ex:'There^fx is^v a_printer^s in^prep the office.',ar:"شيء واحد أو ما لا يُعد ← is. وفي الكلام: There's."},
+ {n:'جمع',f:[['There','fx'],['are','v'],['عدد / some + جمع','s'],['المكان','']],ex:'There^fx are^v two_printers^s in^prep the office.',ar:'أكثر من واحد ← are.'},
+ {n:'نفي',f:[['There','fx'],["isn't / aren't",'v'],['a / any + الاسم','s']],ex:"There^fx are^v +n't^adv any_chairs^s.",ar:'أو: There is no printer. There are no chairs.'},
+ {n:'سؤال',f:[['Is / Are','v'],['there','fx'],['a / any + الاسم','s'],['؟','']],ex:'Is^v there^fx a_bank^s near^prep here^adv?',ar:"الجواب: Yes, there is. / No, there isn't."},
+ {n:'كم؟',f:[['How many','q'],['اسم جمع','s'],['are','v'],['there','fx'],['؟','']],ex:'How_many^q chairs^s are^v there^fx?',ar:'الجواب: There are six.'}
+];
+const CTR5=[['There is',"There's"],['There is not',"There isn't"],['There are not',"There aren't"],['There is not a','There is no'],['There are not any','There are no']];
+const SORT5=[['a bug',0,'شيء واحد ← is.'],['two bugs',1,'جمع ← are.'],['some water',0,'water لا يُعد ← is، حتى مع some.'],['some files',1,'files جمع ← are.'],['an error',0,'واحد ← is.'],['a lot of people',1,'people تعني «ناس»، وهي جمع ← are.'],['a lot of traffic',0,'traffic لا يُعد ← is.'],['information',0,'information لا تُعد ← is.'],['twenty students',1,'عشرون ← جمع ← are، مع أن «طالبًا» مفرد بالعربية.'],['a meeting',0,'واحد ← is.'],['three meetings',1,'جمع ← are.'],['some coffee',0,'coffee لا يُعد ← is.']];
+const BINS5=[['There^fx is^v','واحد، أو ما لا يُعد'],['There^fx are^v','أكثر من واحد']];
+const SA5=[['some: في الإثبات','There^fx are^v some_chairs^s in^prep the room.','في الغرفة بعض الكراسي.'],['any: في النفي والسؤال',"There^fx are^v +n't^adv any_chairs^s. Are^v there^fx any_chairs^s?",'لا توجد كراسٍ. هل توجد كراسٍ؟'],['no = not any','There^fx are^v no_chairs^s in^prep the room.','لا توجد كراسٍ في الغرفة.']];
+const HM5=['How_many^q chairs^s are^v there^fx? — There^fx are^v six.','How_many^q people^s are^v there^fx in^prep your^fx team? — There^fx are^v five.','How_many^q bugs^s are^v there^fx? — There^fx is^v only^adv one!'];
+const CTX5=[
+ {h:'البيت',l:[['There^fx is^v a_big_window^s in^prep my^fx room.','في غرفتي نافذة كبيرة.'],['There^fx are^v two_bedrooms^s in^prep our^fx apartment.','في شقتنا غرفتا نوم.'],["There^fx +'s^v a_sofa^s in^prep the living room.",'في غرفة الجلوس أريكة.'],['There^fx are^v some_books^s on^prep the table.','على الطاولة بعض الكتب.'],['There^fx is^v no_TV^s in^prep my^fx bedroom.','لا يوجد تلفاز في غرفة نومي.'],['Is^v there^fx a_garden^s? — Yes, there^fx is^v.','هل توجد حديقة؟ نعم، توجد.'],["There^fx are^v +n't^adv any_chairs^s in^prep the kitchen.",'لا توجد كراسٍ في المطبخ.'],['How_many^q rooms^s are^v there^fx? — There^fx are^v four.','كم غرفة يوجد؟ أربع.']]},
+ {h:'العمل والتقنية',l:[['There^fx is^v a_bug^s in^prep the code.','في الكود خطأ.'],['There^fx are^v three_meetings^s today^adv.','اليوم ثلاثة اجتماعات.'],["There^fx +'s^v a_problem^s with^prep the server.",'توجد مشكلة في الخادم.'],['Is^v there^fx any_coffee^s in^prep the kitchen?','هل توجد قهوة في المطبخ؟'],['There^fx are^v twelve_people^s in^prep our^fx team.','في فريقنا اثنا عشر شخصًا.'],['There^fx is^v no_Wi-Fi^s in^prep this room.','لا يوجد واي فاي في هذه الغرفة.'],["There^fx are^v +n't^adv any_new_messages^s.",'لا توجد رسائل جديدة.'],['Are^v there^fx any_questions^s?','هل توجد أسئلة؟']]},
+ {h:'المدينة',l:[['Is^v there^fx a_pharmacy^s near^prep here^adv?','هل توجد صيدلية قريبة من هنا؟'],['There^fx is^v a_bank^s on^prep Main Street.','يوجد مصرف في الشارع الرئيسي.'],['There^fx are^v a_lot_of_cars^s in^prep the city.','في المدينة سيارات كثيرة.'],['There^fx is^v a_lot_of_traffic^s today^adv.','الزحام شديد اليوم.'],["There^fx +'s^v a_nice_café^s near^prep my^fx house. It^s +'s^v small^adj.",'يوجد مقهى جميل قرب بيتي. إنه صغير.'],['There^fx are^v two_parks^s in^prep my^fx area.','في منطقتي حديقتان.'],["There^fx is^v +n't^adv a_metro^s in^prep my^fx city.",'لا يوجد مترو في مدينتي.'],['Excuse me, is^v there^fx a_bus_stop^s near^prep here^adv?','عذرًا، هل يوجد موقف حافلات قريب من هنا؟']]},
+ {h:'الجامعة',l:[['There^fx are^v thirty_students^s in^prep my^fx class.','في صفّي ثلاثون طالبًا.'],['There^fx is^v a_library^s on^prep the campus.','في الحرم الجامعي مكتبة.'],['There^fx is^v an_exam^s on^prep Sunday.','يوجد امتحان يوم الأحد.'],["Are^v there^fx any_lectures^s today^adv? — No, there^fx are^v +n't^adv.",'هل توجد محاضرات اليوم؟ لا، لا توجد.'],["There^fx +'s^v a_mistake^s in^prep my^fx answer.",'يوجد خطأ في إجابتي.'],['There^fx are^v ten_questions^s in^prep the test.','في الاختبار عشرة أسئلة.'],['There^fx is^v some_information^s on^prep the website.','توجد بعض المعلومات على الموقع.'],['How_many^q students^s are^v there^fx in^prep your^fx group?','كم طالبًا في مجموعتك؟']]}
+];
+const LR5=[
+ {t:'There is a bug in the code.',syl:[['There',1],['is',0],['a',0],['bug',2],['in',0],['the',0],['code',2]],tip:'th في there مثل «ذ» في الفصحى: ضع طرف لسانك بين أسنانك. لا تقلها «دير» ولا «زير».'},
+ {t:'There are two meetings today.',syl:[['There',0],['are',0],['two',2],['mee',2],['tings',0],['to',0],['day',2]],tip:'There are تتصل في الكلام: «ذيرَر» /ðeərə/، و are خفيفة. والنبر على المعلومة: TWO MEEtings toDAY.'},
+ {t:'Is there a pharmacy near here?',syl:[['Is',0],['there',1],['a',0],['phar',2],['ma',0],['cy',0],['near',1],['here',2]],tip:'سؤال نعم أو لا: الصوت يصعد في الآخر ↗. و pharmacy نبرها في أولها: PHAR-ma-cy.',rise:true},
+ {t:"There's no Wi-Fi in this room.",syl:[["There's",1],['no',2],['Wi',2],['Fi',1],['in',0],['this',1],['room',2]],tip:"There's = There is، وتُنطق «ذيرز» /ðeəz/، وهي أكثر استعمالًا في الكلام. و no تأخذ نبرًا قويًا لأنها المعنى المهم."}
+];
+const ERRS5=[
+ {bad:'In the office have a printer.',good:'There^fx is^v a_printer^s in^prep the office.',why:'«عندنا طابعة في المكتب»: have تحتاج مالكًا قبلها (We have a printer). للوجود في مكان: There is.'},
+ {bad:'Is a bug in the code.',good:'There^fx is^v a_bug^s in^prep the code.',why:'«يوجد خطأ»: العربية تبدأ بالفعل مباشرة، والإنجليزية تحتاج There في مقعد الفاعل.'},
+ {bad:'There is two meetings today.',good:'There^fx are^v two_meetings^s today^adv.',why:'الفعل يتبع الاسم بعده: two meetings جمع ← are.'},
+ {bad:'There are twenty student in my class.',good:'There^fx are^v twenty_students^s in^prep my^fx class.',why:'«عشرون طالبًا» مفرد بالعربية، لكن في الإنجليزية كل ما فوق الواحد جمع: students.'},
+ {bad:'In my room a big window.',good:'There^fx is^v a_big_window^s in^prep my^fx room.',why:'«في غرفتي نافذة كبيرة»: الإنجليزية تحتاج There is، والمكان في الآخر.'},
+ {bad:'It is a pharmacy near my house.',good:'There^fx is^v a_pharmacy^s near^prep my^fx house.',why:'It is تعني «هو / هذا». للإخبار بوجود شيء جديد نستخدم There is.'},
+ {bad:'There is a bank near here?',good:'Is^v there^fx a_bank^s near^prep here^adv?',why:'في السؤال ينتقل is إلى أول الجملة: Is there ...?'},
+ {bad:'There not any chairs in the room.',good:"There^fx are^v +n't^adv any_chairs^s in^prep the room.",why:"النفي يحتاج is أو are: There aren't any chairs. أو: There are no chairs."},
+ {bad:'There are many informations.',good:'There^fx is^v a_lot_of_information^s.',why:'information لا تُعد في الإنجليزية: بلا s، ومعها is.'},
+ {bad:"Is there a printer? — Yes, there's.",good:'Yes, there^fx is^v.',why:"لا نختصر في آخر الجملة: Yes, there is. والنفي: No, there isn't."}
+];
+const HUNT5=[
+ {t:'hunt',ar:'رسالة من المدير عن المكتب الجديد.',text:"Welcome to our new office! There {{is=>are::there-agree::ten desks جمع ← There are ten desks.}} ten desks and a big meeting room. {{Is=>There is::drop-there::للإخبار بالوجود نبدأ بـ There: There is a kitchen.}} a kitchen on the second floor. There are two {{printer=>printers::plural-s::بعد two يأتي الجمع: two printers.}} near the door. There aren't {{some=>any::some-any::في النفي نستخدم any.}} parking spaces, sorry. {{Their=>There::homophone::There = يوجد، و their = ملكهم.}} is a bus stop near the building."},
+ {t:'hunt',ar:'رسالة عن الحيّ الذي تسكن فيه.',text:"I love my neighborhood. {{It=>There::there-it::للتقديم نستخدم There is، ثم نعود إلى الشيء بـ It.}} is a big park near my house. It is very green. There are three {{shop=>shops::plural-s::three ← جمع: three shops.}} on my street. {{Have=>There is::there-have::للوجود في مكان: There is a pharmacy.}} a pharmacy too. There {{isn't=>aren't::there-agree::banks جمع ← aren't.}} any banks, but there is a bank in the city center."}
+];
+const MC5=[
+ {t:'mc',img:P_CHAIRS,q:'There ___ three chairs in the room.',o:['is','are','have'],a:1,tag:'there-agree',why:'ثلاثة كراسٍ = جمع ← are.'},
+ {t:'mc',img:P_PRINTER,q:'___ a printer in the office.',o:['It is','There is','Have'],a:1,tag:'there-have',why:'للإخبار بالوجود ← There is.'},
+ {t:'mc',img:P_PLANTS,q:'How many plants are there? — There ___ two.',o:['is','are'],a:1,tag:'there-agree',why:'two ← جمع ← are.'},
+ {t:'mc',q:'There ___ a lot of traffic today.',o:['is','are'],a:0,tag:'there-agree',why:'traffic لا يُعد ← is.'},
+ {t:'mc',q:'___ there any questions?',o:['Is','Are','Do'],a:1,tag:'there-agree',why:'questions جمع ← Are there.'},
+ {t:'mc',q:'There are twenty ___ in my class.',o:['student','students'],a:1,tag:'plural-s',why:'كل ما فوق الواحد جمع ← students.'},
+ {t:'mc',q:"There aren't ___ chairs in the room.",o:['some','any','a'],a:1,tag:'some-any',why:'في النفي ← any.'},
+ {t:'mc',q:'Is there a bank near here? — Yes, ___.',o:['there is',"there's",'it is'],a:0,tag:'there-answer',why:'الجواب بالكلمتين نفسيهما وبلا اختصار في الآخر ← Yes, there is.'},
+ {t:'mc',q:'There is a café near my office. ___ is very good.',o:['There','It','Its'],a:1,tag:'there-it',why:'ذكرناه من قبل، فنعود إليه بـ It.'},
+ {t:'mc',q:'___ is a problem with the server.',o:['Their','There',"They're"],a:1,tag:'homophone',why:'There = يوجد.'}
+];
+const QC5A=[
+ {t:'mc',q:'There ___ a bug in my code.',o:['is','are','have'],a:0,tag:'there-agree',why:'a bug مفرد ← is.'},
+ {t:'mc',q:'There ___ three meetings today.',o:['is','are','am'],a:1,tag:'there-agree',why:'three meetings جمع ← are.'},
+ {t:'mc',q:'___ a printer in the office?',o:['There is','Is there','Have'],a:1,tag:'question-form',why:'في السؤال يأتي Is أولًا ← Is there.'},
+ {t:'mc',q:'There ___ any chairs in the room.',o:["isn't","aren't",'not'],a:1,tag:'there-neg',why:"chairs جمع منفي ← aren't."}
+];
+const QC5B=[
+ {t:'mc',q:'There are twenty ___ in the class.',o:['student','students'],a:1,tag:'plural-s',why:'كل عدد فوق الواحد ← جمع.'},
+ {t:'mc',q:'Are there ___ questions?',o:['some','any'],a:1,tag:'some-any',why:'في السؤال ← any.'},
+ {t:'mc',q:'There is a café near my house. ___ is small.',o:['There','It'],a:1,tag:'there-it',why:'نعود إلى الشيء نفسه ← It.'},
+ {t:'mc',q:'How many people ___ in your team?',o:['there are','are there','is there'],a:1,tag:'question-form',why:'سؤال ← are there، و people جمع.'}
+];
+const OPT5=['is','are',"isn't","aren't"],NEED5="اختر لكل فراغ: is أو are أو isn't أو aren't.",ASK5='اسأل نفسك: ما الاسم بعد الفراغ؟ مفرد أم جمع؟ وهل الجملة إثبات أم نفي؟';
+const CLOZE5=[
+ {t:'cloze',opts:OPT5,need:NEED5,ask:ASK5,say:"My office is small, but it is nice. There is a big desk and there are two chairs. There isn't a printer, and there aren't any plants. Is there a window? Yes, there is.",
+  parts:['My office is small, but it is nice. There ',{a:'is',r:'a big desk مفرد ← is.',tag:'there-agree'},' a big desk and there ',{a:'are',r:'two chairs جمع ← are.',tag:'there-agree'},' two chairs. There ',{a:"isn't",r:"a printer مفرد منفي ← isn't.",tag:'there-neg'},' a printer, and there ',{a:"aren't",r:"any plants جمع منفي ← aren't.",tag:'there-neg'},' any plants. Is there a window? Yes, there ',{a:'is',r:'الجواب القصير بالكلمة نفسها: Yes, there is.',tag:'there-answer'},'.']},
+ {t:'cloze',opts:OPT5,need:NEED5,ask:ASK5,say:"I live in a small town. There are two schools and there is a hospital. There isn't a cinema, and there aren't any big malls. But there is a lot of nature, and there are some beautiful parks.",
+  parts:['I live in a small town. There ',{a:'are',r:'two schools جمع ← are.',tag:'there-agree'},' two schools and there ',{a:'is',r:'a hospital مفرد ← is.',tag:'there-agree'},' a hospital. There ',{a:"isn't",r:"a cinema مفرد منفي ← isn't.",tag:'there-neg'},' a cinema, and there ',{a:"aren't",r:"any big malls جمع منفي ← aren't.",tag:'there-neg'},' any big malls. But there ',{a:'is',r:'nature لا تُعد ← is، حتى مع a lot of.',tag:'there-agree'},' a lot of nature, and there ',{a:'are',r:'parks جمع ← are.',tag:'there-agree'},' some beautiful parks.']}
+];
+const MATCH5=[
+ {t:'match',tag:'there-answer',tip:'تذكّر: نجيب بالكلمات نفسها: Is there ← there is، و Are there ← there are. ومع شيء معروف (the printer) نستخدم It.',wrong:'ليس هذا. انظر إلى أول كلمة في السؤال: Is أم Are أم How many أم Where؟',pairs:[['Is there a printer here?','Yes, there is.'],['Are there any chairs?',"No, there aren't."],['How many rooms are there?','There are four.'],["What's in the box?",'There are some books.'],['Where is the printer?',"It's next to the door."]]},
+ {t:'match',tag:'there-have',tip:'تذكّر: كل كلمات الوجود العامية = There is / There are، و«عندنا» = We have.',wrong:'ليس هذا. هل الجملة إثبات أم نفي؟ مفرد أم جمع؟',pairs:[['آكو مشكلة.','There is a problem.'],['ماكو إنترنت.',"There's no internet."],['فيه ناس كثير.','There are a lot of people.'],['مافي كراسي.',"There aren't any chairs."],['عندنا اجتماع.','We have a meeting.']]}
+];
+const BUILD5=[
+ {t:'build',ar:'في المكتب طابعة.',w:['There^fx','is^v','a','printer^s','in^prep','the','office'],x:['have'],xt:'there-have',end:'.',tag:'there-order'},
+ {t:'build',ar:'هل توجد صيدلية قريبة من هنا؟',w:['Is^v','there^fx','a','pharmacy^s','near^prep','here^adv'],x:['It'],xt:'there-it',end:'?',tag:'question-form'},
+ {t:'build',ar:'في صفّي عشرون طالبًا.',w:['There^fx','are^v','twenty','students^s','in^prep','my^fx','class'],x:['student'],xt:'plural-s',end:'.',tag:'there-order'},
+ {t:'build',ar:'لا توجد كراسٍ في الغرفة.',w:['There^fx',"aren't^v",'any','chairs^s','in^prep','the','room'],x:['some'],xt:'some-any',end:'.',tag:'there-neg'},
+ {t:'build',ar:'كم شخصًا في فريقك؟',w:['How^q','many^q','people^s','are^v','there^fx','in^prep','your^fx','team'],x:['is'],xt:'there-agree',end:'?',tag:'question-form'}
+];
+const FIX5=[
+ {t:'fix',bad:'Is a bug in the code.',ok:['there is a bug in the code'],d:'There^fx is^v a_bug^s in^prep the code.',tag:'drop-there'},
+ {t:'fix',bad:'There is three meetings today.',ok:['there are three meetings today'],d:'There^fx are^v three_meetings^s today^adv.',tag:'there-agree'},
+ {t:'fix',bad:'In my room have a big window.',ok:['there is a big window in my room','in my room there is a big window','my room has a big window'],d:'There^fx is^v a_big_window^s in^prep my^fx room.',tag:'there-have'},
+ {t:'fix',bad:'There are ten student in the class.',ok:['there are ten students in the class'],d:'There^fx are^v ten_students^s in^prep the class.',tag:'plural-s'},
+ {t:'fix',bad:'There is a pharmacy near here?',ok:['is there a pharmacy near here'],d:'Is^v there^fx a_pharmacy^s near^prep here^adv?',tag:'question-form'},
+ {t:'fix',bad:'There not any chairs.',ok:['there are not any chairs','there are no chairs'],d:"There^fx are^v +n't^adv any_chairs^s.",tag:'there-neg'}
+];
+const XF5=[
+ ['حوّل إلى سؤال:','There is a bank near here.',['is there a bank near here'],'Is^v there^fx a_bank^s near^prep here^adv?','question-form','Make it a question'],
+ ['حوّل إلى سؤال:','There are some chairs in the room.',['are there any chairs in the room'],'Are^v there^fx any_chairs^s in^prep the room?','some-any','Make it a question'],
+ ['حوّل إلى نفي:','There is a printer in the office.',['there is not a printer in the office','there is no printer in the office'],"There^fx is^v +n't^adv a_printer^s in^prep the office.",'there-neg','Make it negative'],
+ ['حوّل إلى نفي:','There are some plants in my room.',['there are not any plants in my room','there are no plants in my room'],"There^fx are^v +n't^adv any_plants^s in^prep my^fx room.",'some-any','Make it negative'],
+ ['حوّل إلى الجمع مع three:','There is a bug in the code.',['there are three bugs in the code'],'There^fx are^v three_bugs^s in^prep the code.','there-agree','Make it plural with "three"'],
+ ['اسأل عن العدد بـ How many:','There are five people in the team.',['how many people are there in the team','how many people are in the team'],'How_many^q people^s are^v there^fx in^prep the team?','question-form','Ask about the number with "How many"']
+].map(x=>({t:'fix',lab:x[0],bad:x[1],ok:x[2],d:x[3],tag:x[4],task:`${x[5]}: "${x[1]}"`}));
+const LISTEN5=[
+ {t:'listen',en:"There's a bug in the code.",ok:['there is a bug in the code'],ar:'في الكود خطأ.',d:"There^fx +'s^v a_bug^s in^prep the code.",note:"There's = There is.",tag:'drop-there'},
+ {t:'listen',en:'Are there any questions?',ok:['are there any questions'],ar:'هل توجد أسئلة؟',d:'Are^v there^fx any_questions^s?',tag:'question-form'},
+ {t:'listen',en:"There aren't any chairs in the room.",ok:['there are not any chairs in the room'],ar:'لا توجد كراسٍ في الغرفة.',d:"There^fx are^v +n't^adv any_chairs^s in^prep the room.",tag:'there-neg'},
+ {t:'listen',en:'There are thirteen students in my class.',ok:['there are thirteen students in my class','there are 13 students in my class'],ar:'في صفّي ثلاثة عشر طالبًا.',d:'There^fx are^v thirteen_students^s in^prep my^fx class.',note:'انتبه: thirteen (13) أم thirty (30)؟ في thirteen النبر على آخرها: thir-TEEN.',tag:'plural-s'},
+ {t:'listen',en:'There are thirty people in their office.',ok:['there are thirty people in their office','there are 30 people in their office'],ar:'في مكتبهم ثلاثون شخصًا.',d:'There^fx are^v thirty_people^s in^prep their^fx office.',note:'في الجملة there و their: الصوت واحد والكتابة مختلفة.',tag:'homophone'}
+];
+const TR5=[
+ {t:'tr',ar:'في الكود خطأ.',ok:['there is a bug in the code','there is an error in the code','there is a mistake in the code','there is a problem in the code'],d:'There^fx is^v a_bug^s in^prep the code.',tag:'drop-there'},
+ {t:'tr',ar:'في مكتبي حاسوبان.',ok:['there are two laptops in my office','there are two computers in my office','in my office there are two laptops','in my office there are two computers'],d:'There^fx are^v two_laptops^s in^prep my^fx office.',tag:'there-agree'},
+ {t:'tr',ar:'هل يوجد مصرف قريب من هنا؟',ok:['is there a bank near here','is there a bank nearby','is there a bank close to here'],d:'Is^v there^fx a_bank^s near^prep here^adv?',tag:'question-form'},
+ {t:'tr',ar:'لا توجد طابعة في المكتب.',ok:['there is not a printer in the office','there is no printer in the office'],d:"There^fx is^v +n't^adv a_printer^s in^prep the office.",tag:'there-neg'},
+ {t:'tr',ar:'في صفّنا خمسة وعشرون طالبًا.',ok:['there are twenty-five students in our class','there are twenty five students in our class','there are 25 students in our class'],d:'There^fx are^v twenty-five_students^s in^prep our^fx class.',tag:'plural-s'},
+ {t:'tr',ar:'كم غرفة في بيتك؟',ok:['how many rooms are there in your house','how many rooms are in your house','how many rooms are there in your home','how many rooms are in your home','how many rooms does your house have'],d:'How_many^q rooms^s are^v there^fx in^prep your^fx house?',tag:'question-form'},
+ {t:'tr',ar:'يوجد مقهى قرب بيتي. إنه صغير.',ok:['there is a cafe near my house it is small','there is a café near my house it is small','there is a coffee shop near my house it is small','there is a cafe near my home it is small','there is a café near my home it is small','there is a coffee shop near my home it is small'],d:"There^fx +'s^v a_café^s near^prep my^fx house. It^s +'s^v small^adj.",tag:'there-it'},
+ {t:'tr',ar:'هل توجد أسئلة؟',ok:['are there any questions'],d:'Are^v there^fx any_questions^s?',tag:'some-any'}
+];
+const TREN5=[
+ {t:'tren',en:'There are a lot of cars in the city.',model:'في المدينة سيارات كثيرة.',note:'لاحظ: الإنجليزية تبدأ بـ There، والعربية بالمكان.'},
+ {t:'tren',en:'Is there a pharmacy near here?',model:'هل توجد صيدلية قريبة من هنا؟'},
+ {t:'tren',en:"There aren't any chairs in the meeting room.",model:'لا توجد كراسٍ في غرفة الاجتماعات.'}
+];
+const EX5A=[
+ {t:'mc',q:'There ___ a new message for you.',o:['is','are'],a:0,tag:'there-agree',why:'رسالة واحدة ← is.'},
+ {t:'mc',q:'There ___ some coffee in the kitchen.',o:['is','are'],a:0,tag:'there-agree',why:'coffee لا تُعد ← is.'},
+ {t:'mc',q:'___ there a hospital in your town?',o:['Is','Are','Have'],a:0,tag:'there-agree',why:'hospital مفرد ← Is there.'},
+ {t:'mc',q:'There are thirty ___ in the hall.',o:['chair','chairs'],a:1,tag:'plural-s',why:'thirty ← جمع ← chairs.'},
+ {t:'mc',q:'There is ___ problem with my laptop.',o:['a','the','any'],a:0,tag:'there-the',why:'شيء جديد نذكره أول مرة ← a.'},
+ {t:'mc',q:'There ___ any milk in the fridge.',o:["isn't","aren't",'not'],a:0,tag:'there-neg',why:"milk لا يُعد ← isn't."}
+];
+const EX5B=[
+ {t:'fix',bad:'It is a bank near my house.',ok:['there is a bank near my house'],d:'There^fx is^v a_bank^s near^prep my^fx house.',tag:'there-it'},
+ {t:'fix',bad:'There are many informations on the website.',ok:['there is a lot of information on the website','there is much information on the website','there is some information on the website','there is information on the website'],d:'There^fx is^v a_lot_of_information^s on^prep the website.',tag:'uncountable'},
+ {t:'fix',bad:'Are there some questions?',ok:['are there any questions'],d:'Are^v there^fx any_questions^s?',tag:'some-any'},
+ {t:'fix',bad:'There is the printer in my office.',ok:['there is a printer in my office'],d:'There^fx is^v a_printer^s in^prep my^fx office.',tag:'there-the'},
+ {t:'build',ar:'يوجد مقهى قرب بيتي.',w:['There^fx','is^v','a','café^s','near^prep','my^fx','house'],x:['It'],xt:'there-it',end:'.',tag:'there-order'}
+];
+const EX5C=[
+ {t:'tr',ar:'آكو مشكلة بالخادم. (بالعامية)',ok:['there is a problem with the server','there is a problem in the server','there is an issue with the server','there is a problem on the server'],d:'There^fx is^v a_problem^s with^prep the server.',tag:'drop-there'},
+ {t:'tr',ar:'فيه ناس كثير بالمول. (بالعامية)',ok:['there are a lot of people in the mall','there are many people in the mall','there are lots of people in the mall','there are a lot of people at the mall','there are many people at the mall','there are lots of people at the mall'],d:'There^fx are^v a_lot_of_people^s in^prep the mall.',tag:'there-agree'},
+ {t:'tr',ar:'ماكو كراسي بالغرفة. (بالعامية)',ok:['there are not any chairs in the room','there are no chairs in the room'],d:"There^fx are^v +n't^adv any_chairs^s in^prep the room.",tag:'there-neg'},
+ {t:'tren',en:'There are twelve people in our team, and there is one manager.',model:'في فريقنا اثنا عشر شخصًا، ومدير واحد.'}
+];
+const BANK5=[...MC5.map(it=>({it,lv:1})),...QC5A.map(it=>({it,lv:1})),...QC5B.map(it=>({it,lv:1})),...EX5A.map(it=>({it,lv:1})),...MATCH5.map(it=>({it,lv:1})),
+ ...BUILD5.map(it=>({it,lv:2})),...FIX5.map(it=>({it,lv:2})),...XF5.map(it=>({it,lv:2})),...LISTEN5.map(it=>({it,lv:2})),...EX5B.map(it=>({it,lv:2})),...CLOZE5.map(it=>({it,lv:2})),
+ ...TR5.map(it=>({it,lv:3})),...HUNT5.map(it=>({it,lv:3})),...TREN5.map(it=>({it,lv:3})),...EX5C.map(it=>({it,lv:3}))];
+const CONVO5=()=>[
+ {l:"Welcome to the new office! I'm Adam. Do you have any questions?",ar:'أهلًا بك في المكتب الجديد! أنا آدم. هل لديك أي أسئلة؟',cue:'اسأله: هل يوجد مطبخ هنا؟',o:[['Is there a kitchen here?',1],['There is a kitchen here?',0,'question-form','في السؤال يأتي Is قبل there: Is there a kitchen here?'],['Have a kitchen here?',0,'there-have','have تحتاج فاعلًا قبلها. للسؤال عن الوجود: Is there a kitchen here?']]},
+ {l:"Yes, there is. It's on the second floor. There are two coffee machines too!",ar:'نعم، يوجد. إنه في الطابق الثاني. وفيه أيضًا آلتا قهوة!',cue:'اسأله: كم غرفة اجتماعات يوجد؟',o:[['How many meeting rooms there are?',0,'question-form','في السؤال ينقلب الترتيب: How many ... are there?'],['How many meeting rooms are there?',1],['How many meeting room is there?',0,'plural-s','بعد How many يأتي الجمع، ومعه are: How many meeting rooms are there?']]},
+ {l:'There are three: Room A, Room B and Room C. Is there a printer near your desk?',ar:'ثلاث: الغرفة A و B و C. هل توجد طابعة قرب مكتبك؟',cue:'أجب: لا، لا توجد.',o:[["No, it isn't.",0,'there-answer',"نجيب بالكلمات نفسها: Is there ...? — No, there isn't."],["No, there isn't.",1],["No, there's not printer.",0,'there-neg',"للنفي: No, there isn't. أو There is no printer."]]},
+ {l:"OK. There's a printer next to my desk, you can use it. How many people are there in your team?",ar:'حسنًا. توجد طابعة بجانب مكتبي، يمكنك استخدامها. كم شخصًا في فريقك؟',cue:'أجب: في فريقي خمسة أشخاص.',o:[['There is five people in my team.',0,'there-agree','five people جمع ← are.'],['In my team have five people.',0,'there-have','للوجود: There are five people in my team. أو: My team has five people.'],['There are five people in my team.',1]]},
+ {l:'Great! Is everything OK in Room B?',ar:'رائع! هل كل شيء على ما يرام في الغرفة B؟',cue:'أخبره: لا توجد كراسٍ في الغرفة B.',o:[["There aren't any chairs in Room B.",1],["There isn't any chairs in Room B.",0,'there-agree',"chairs جمع ← aren't."],['There are any chairs in Room B.',0,'there-neg',"هذه ليست جملة نفي. للنفي: There aren't any chairs."]]},
+ {l:'Oh no! I can fix that today. Now tell me about your room at home. What is there? Three or four sentences, please.',ar:'يا للأسف! يمكنني إصلاح ذلك اليوم. والآن أخبرني عن غرفتك في البيت: ماذا يوجد فيها؟ ثلاث أو أربع جمل من فضلك.',free:{task:"Describe your room at home to a colleague in 3 or 4 sentences: what is there and what isn't there. Use there is and there are.",extra:'ok is true only if there are at least 3 sentences, there is/there are agree with the noun after them, plural nouns have -s after numbers, and existence is never expressed with have or it.',end:['Nice! Your room sounds comfortable.','جميل! تبدو غرفتك مريحة.'],local:localThere,ph:"There is a … in my room. There are two … There isn't a …"}}
+];
+const CHEAT5=[['الوجود: يوجد / فيه / آكو','There is + مفرد، There are + جمع','There is a bug.'],['الفعل ينظر إلى الأمام','is أو are حسب الاسم بعده','There are two bugs.'],['الشيء ثم المكان','There is + الشيء + المكان','There is a printer in the office.'],['النفي',"There isn't a / There aren't any / There is no","There aren't any chairs."],['السؤال والجواب','Is there أولًا، والجواب بالكلمات نفسها: Yes, there is','Is there a bank near here?'],['some و any','some في الإثبات، any في النفي والسؤال','Are there any questions?'],['الجمع بعد الأعداد','كل ما فوق الواحد بـ s','twenty students'],['There ثم It','There يقدّم الشيء، و It يعود إليه','There is a café. It is small.']];
+const VOC5=[['there is','يوجد (لواحد)','There is a bug.'],['there are','يوجد (لأكثر)','There are two bugs.'],["there's",'اختصار there is',"There's a problem."],['some','بعض','There are some books.'],['any','أي (في النفي والسؤال)','Are there any questions?'],['no','لا يوجد','There is no Wi-Fi.'],['how many','كم (للعدد)','How many rooms are there?'],['a lot of','كثير من','There are a lot of cars.'],['near','قريب من','Is there a bank near here?'],['pharmacy','صيدلية','There is a pharmacy near my house.'],['printer','طابعة',"There isn't a printer."],['meeting','اجتماع','There are three meetings today.'],['bug','خطأ برمجي','There is a bug in the code.'],['traffic','زحام المرور','There is a lot of traffic.']];
+const TEST5=[
+ {t:'mc',img:P_LAPTOPS,q:'There ___ three laptops on the table.',o:['is','are','have'],a:1,tag:'there-agree',why:'ثلاثة حواسيب = جمع ← are.',k:'اختيار'},
+ {t:'mc',q:'There ___ a lot of traffic today.',o:['is','are'],a:0,tag:'there-agree',why:'traffic لا يُعد ← is.',k:'اختيار'},
+ {t:'mc',q:'Which sentence is correct?',o:['In the office have a printer.','There is a printer in the office.','Is a printer in the office.'],a:1,tag:'there-have',why:'للوجود في مكان: There is، والمكان في الآخر.',k:'اختيار'},
+ {t:'mc',q:'Is there a bank near here? — No, ___.',o:["there isn't","it isn't","there's not bank"],a:0,tag:'there-answer',why:"الجواب بالكلمات نفسها: No, there isn't.",k:'اختيار'},
+ {t:'mc',q:'There is a café near my house. ___ is small and quiet.',o:['There','It','Its'],a:1,tag:'there-it',why:'ذكرنا المقهى من قبل، فنعود إليه بـ It.',k:'اختيار'},
+ {t:'build',ar:'في مكتبنا ثلاث طابعات.',w:['There^fx','are^v','three','printers^s','in^prep','our^fx','office'],x:['printer'],xt:'plural-s',end:'.',tag:'there-order',k:'ترتيب'},
+ {t:'build',ar:'هل يوجد مصرف في هذا الشارع؟',w:['Is^v','there^fx','a','bank^s','on^prep','this','street'],x:['It'],xt:'there-it',end:'?',tag:'question-form',k:'ترتيب'},
+ {t:'fix',bad:'Is a problem with the server.',ok:['there is a problem with the server'],d:'There^fx is^v a_problem^s with^prep the server.',tag:'drop-there',k:'تصحيح'},
+ {t:'fix',bad:'There is two bugs in my code.',ok:['there are two bugs in my code'],d:'There^fx are^v two_bugs^s in^prep my^fx code.',tag:'there-agree',k:'تصحيح'},
+ {t:'fix',lab:'حوّل إلى سؤال:',bad:'There are some questions.',ok:['are there any questions'],d:'Are^v there^fx any_questions^s?',tag:'some-any',task:'Make it a question: "There are some questions."',k:'تصحيح'},
+ {t:'tr',ar:'لا توجد كراسٍ في المطبخ.',ok:['there are not any chairs in the kitchen','there are no chairs in the kitchen'],d:"There^fx are^v +n't^adv any_chairs^s in^prep the kitchen.",tag:'there-neg',k:'ترجمة'},
+ {t:'tr',ar:'كم طالبًا في صفّك؟',ok:['how many students are there in your class','how many students are in your class'],d:'How_many^q students^s are^v there^fx in^prep your^fx class?',tag:'question-form',k:'ترجمة'},
+ {t:'free',scene:TESTROOM5,ar:'صف صورة المكتب في 4 جمل: ماذا يوجد فيه، وماذا لا يوجد؟ استخدم There is و There are، وجملة نفي واحدة على الأقل.',task:"Describe the office picture in 4 sentences: what is there and what isn't there. Use there is, there are and at least one negative. The picture: an office with two windows, a long desk with two laptops on it, three chairs, one plant, a clock on the wall, and a small empty table with no printer.",extra:"ok is true only if there are at least 4 sentences, there is/there are agree with the noun after them (is + singular or uncountable, are + plural), plural nouns have -s after numbers, there is at least one correct negative (there isn't / there aren't any / there is no), and no sentence uses have or it instead of there to say something exists.",local:a=>localThere(a,true,4),model:"There^fx are^v two_windows^s in^prep the office. There^fx is^v a_long_desk^s with^prep two_laptops^s. There^fx are^v three_chairs^s and a_plant^s. There^fx is^v +n't^adv a_printer^s.",k:'كتابة'}
+];
+
 /* ---------- lessons registry ---------- */
 const LESSONS={
  be:{n:1,name:'الدرس 1: am / is / are',test:TEST,pool:()=>({mc:MC.concat(TEST.filter(t=>t.t==='mc')),build:BUILD.concat(TEST.filter(t=>t.t==='build')),fix:FIX.concat(TEST.filter(t=>t.t==='fix')),tr:TR.concat(TEST.filter(t=>t.t==='tr'))}),
@@ -1734,8 +2155,12 @@ const LESSONS={
   desc:'The current lesson is articles: a/an for one countable thing mentioned for the first time and for jobs (chosen by sound), the for things the listener knows (mentioned before, unique like the sun or the internet, or clear from the place like the office), and no article for general plurals and uncountables (Computers are expensive. Information is important.), names, languages, most countries (Iraq, Jordan; but the UAE, the USA, the UK) and fixed phrases (at home, at work). Lessons 1 and 2 are known. Ignore capital letters.'},
  poss:{n:4,name:'الدرس 4: الملكية',steps:STEPS4,convoStep:8,test:TEST4,pool:()=>({mc:MC4.concat(QC1,EX4A),build:BUILD4,fix:FIX4.concat(XF4),tr:TR4}),
   tintro:'<p>13 سؤالًا: 12 تُصحَّح فورًا، والأخير تصف فيه صورة عائلة: لمن كل شيء؟ لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 80% على الأقل (10 من 12)، ونجاحًا في مهمة الكتابة.</p>',
-  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 5، There is / There are. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
-  desc:'The current lesson is possessives: my/your/his/her/its/our/their before a noun (the owner decides: his for a man, her for a woman, its for things and unknown animals, their for groups), \'s for people (Sara\'s laptop, my brother\'s car) instead of "the car of my brother", plural owners (my parents\' car), Whose ...? and mine/yours/his/hers/ours/theirs without a noun, no the with possessives, its vs it\'s, their/there/they\'re, whose/who\'s, and no repeated subject (My brother is a doctor, not My brother he is). Lessons 1 to 3 are known. Ignore capital letters.'}
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الدرس 5، There is / There are.</p><a class="btn" href="#lesson-there">افتح الدرس 5</a>',
+  desc:'The current lesson is possessives: my/your/his/her/its/our/their before a noun (the owner decides: his for a man, her for a woman, its for things and unknown animals, their for groups), \'s for people (Sara\'s laptop, my brother\'s car) instead of "the car of my brother", plural owners (my parents\' car), Whose ...? and mine/yours/his/hers/ours/theirs without a noun, no the with possessives, its vs it\'s, their/there/they\'re, whose/who\'s, and no repeated subject (My brother is a doctor, not My brother he is). Lessons 1 to 3 are known. Ignore capital letters.'},
+ there:{n:5,name:'الدرس 5: There is / There are',steps:STEPS5,convoStep:8,test:TEST5,pool:()=>({mc:MC5.concat(QC5A,QC5B,EX5A),build:BUILD5,fix:FIX5.concat(XF5),tr:TR5}),
+  tintro:'<p>13 سؤالًا: 12 تُصحَّح فورًا، والأخير تصف فيه صورة مكتب: ماذا يوجد فيه، وماذا لا يوجد. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 80% على الأقل (10 من 12)، ونجاحًا في مهمة الكتابة.</p>',
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 6، المضارع البسيط I work / she works. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
+  desc:'The current lesson is there is / there are: There + is + a singular or uncountable noun, There + are + a plural noun (the verb agrees with the noun after it), plural -s after every number above one (twenty students, unlike Arabic), the thing first and the place last (There is a printer in the office), negatives (There isn\'t a / There aren\'t any / There is no), questions and short answers (Is there ...? Yes, there is. / No, there isn\'t.), How many ... are there?, some in positive sentences and any in negatives and questions, a/an (not the) for something new, There is to introduce something and It to refer back to it, and never have or it alone to say that something exists (not "In the office have a printer", not "It is a bank near my house"). Lessons 1 to 4 are known. Ignore capital letters.'}
 };
 
 /* ---------- progress state ---------- */
@@ -1798,7 +2223,7 @@ Learner's answer: """${ans}"""
 ${extra||''}
 Judge meaning and grammar at A1 level. Accept any natural, correct answer, including contractions. Ignore final punctuation.
 Reply with JSON only, no other text:
-{"ok": true or false, "arabic_meaning": "what the learner meant, in natural Arabic", "corrected": "natural English that keeps the learner's meaning and about the same length; the answer itself if ok", "parts": [{"w": "word or short chunk of corrected, in order", "r": "subject|verb|aux|object|adjective|adverb|preposition|question|other"}], "why_ar": "one or two short Arabic sentences on the most important correction and why Arabic speakers make it; empty if ok", "alt": "one other natural way to say it in English, or empty", "tags": ["drop-be|agreement|be-plus-verb|article|word-order|question-form|wh-word|drop-it|contraction|capitals|nationality|age|work-as|spelling|other"]}
+{"ok": true or false, "arabic_meaning": "what the learner meant, in natural Arabic", "corrected": "natural English that keeps the learner's meaning and about the same length; the answer itself if ok", "parts": [{"w": "word or short chunk of corrected, in order", "r": "subject|verb|aux|object|adjective|adverb|preposition|question|other"}], "why_ar": "one or two short Arabic sentences on the most important correction and why Arabic speakers make it; empty if ok", "alt": "one other natural way to say it in English, or empty", "tags": ["${Object.keys(TAGS).join('|')}"]}
 Mark am/is/are as "verb" when it is the main verb and "aux" only when it helps another verb. Mark What/Where/How/Who as "question".`}
 const RMAP={subject:'s',verb:'v',aux:'aux',object:'o',adjective:'adj',adverb:'adv',preposition:'prep',question:'q'};
 const tagOf=r=>(r&&Array.isArray(r.tags)&&TAGS[r.tags[0]])?r.tags[0]:'other';
@@ -1810,6 +2235,32 @@ function renderAI(out,r){const parts=Array.isArray(r.parts)&&r.parts.length?r.pa
 function aiErr(out,e){out.hidden=false;const c=e&&e.code;out.innerHTML=`<p class="fb info">${c==='rate_limited'?'طلبات كثيرة الآن. حاول بعد دقيقة.':c==='not_granted'?'لم تُمنح صلاحية Claude لهذه الصفحة.':'تعذّر الوصول إلى Claude الآن.'}</p>`;if(c==='not_granted'){sample=null;document.body.classList.remove('ai')}}
 const BE=['am','is','are'],WH=['what','where','how','who','when','why'];
 function diag(ans,ok,hint){const n=norm(ans),a=n.split(' '),e=norm(ok[0]).split(' ');
+ {const E=e.join(' '),A=a.join(' ');
+  if(E.includes('they are')&&!A.includes('they are')&&(a.includes('their')||a.includes('there')))return 'homophone';
+  if(/\bthere (is|are)\b|\b(is|are) there\b/.test(E)){
+   const nT=x=>x.filter(w=>w==='there').length,ng=x=>x.includes('not')||x.includes('no'),PL=['in','on','at','near'];
+   if(e.includes('their')&&!a.includes('their')&&nT(a)>nT(e))return 'homophone';
+   if(nT(a)>nT(e)&&e.includes('it')&&!a.includes('it'))return 'there-it';
+   if(nT(a)<nT(e)){
+    if(a.includes('their')||a.includes('theirs')||A.includes('they are'))return 'homophone';
+    if((e[0]==='yes'||e[0]==='no')&&a.includes('it'))return 'there-answer';
+    if(a.includes('have')||a.includes('has'))return 'there-have';
+    if(a.includes('it')&&!e.includes('it'))return 'there-it';
+    if(PL.includes(a[0])&&!PL.includes(e[0]))return 'there-order';
+    return e[0]==='how'?'question-form':'drop-there'}
+   if(/\b(is|are) there\b/.test(E)&&!/\b(is|are) there\b/.test(A))return 'question-form';
+   if(a.some(w=>w.length>3&&/s$/.test(w)&&UNC.includes(w.slice(0,-1))))return 'uncountable';
+   const bt=x=>{for(let i=0;i<x.length;i++)if(x[i]==='there'){if(BE.includes(x[i+1]))return x[i+1];if(BE.includes(x[i-1]))return x[i-1]}return null},eb=bt(e),ab=bt(a);
+   if(eb&&!ab)return ng(a)?'there-neg':'drop-be';
+   if(eb&&ab&&eb!==ab)return 'there-agree';
+   if(ng(e)!==ng(a))return 'there-neg';
+   if((e.includes('any')&&a.includes('some'))||(e.includes('some')&&a.includes('any')))return 'some-any';
+   if(ng(e)&&(e.includes('a')||e.includes('any'))&&!(a.includes('a')||a.includes('any')||a.includes('no')))return 'there-neg';
+   if(a.some((w,i)=>w==='the'&&a[i-2]==='there'&&BE.includes(a[i-1]))&&!e.some((w,i)=>w==='the'&&e[i-2]==='there'))return 'there-the';
+   if(e.some(w=>w.length>3&&/s$/.test(w)&&!a.includes(w)&&(a.includes(w.slice(0,-1))||a.includes(w.replace(/es$/,'')))))return 'plural-s';
+   if(a.slice().sort().join()===e.slice().sort().join())return (BE.includes(e[0])||e[0]==='how')?'question-form':'there-order';
+   const ms=e.filter(w=>!a.includes(w)),ex=a.filter(w=>!e.includes(w));
+   if(ms.length===1&&ex.length===1&&ms[0][0]===ex[0][0])return 'spelling'}}
  if(/\bhave\b/.test(n)&&(/\d/.test(n)||/\byears?\b/.test(n))&&!/\bhave\b/.test(e.join(' ')))return 'age';
  const ea=e.filter(x=>BE.includes(x)),aa=a.filter(x=>BE.includes(x));
  if(ea.length&&!aa.length)return 'drop-be';
@@ -1880,6 +2331,19 @@ function localPoss(ans){const ss=sents(ans),t=String(ans);
  const ok=ss.length>=3&&hasPos&&hasS&&!theP&&!ofP&&!itsErr&&!res&&!mineErr;
  const ck=[['3 جمل على الأقل',ss.length>=3],['كلمة ملكية قبل الاسم',hasPos],["'s مرة واحدة",hasS],['بلا the مع my',!theP],["'s بدل of مع الأشخاص",!ofP],['its بلا فاصلة علوية',!itsErr],['بلا تكرار الفاعل',!res],['mine إذا لم يأتِ اسم',!mineErr]];
  return {ok,tag:theP?'the-poss':ofP?'poss-of':itsErr?'its-its':res?'resumptive':mineErr?'mine':!hasS?'poss-s':'poss-choice',msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')}}
+function localThere(ans,needNeg,minS){minS=minS||3;const ss=sents(ans),t=String(ans).replace(/[’‘]/g,"'");
+ const NUM='two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|thirty|forty|fifty|hundred|(?!1\\b)\\d+';
+ const has=/\bthere('s| is| are| isn't| aren't)\b/i.test(t)||/\b(is|are) there\b/i.test(t);
+ const agree=!new RegExp("\\bthere('s| is| isn't)\\s+("+NUM+"|many)\\b","i").test(t)&&!/\bthere (are|aren't)\s+(a|an|one)\s+(?!lot\b|few\b|couple\b)/i.test(t);
+ const neg=/\bthere (isn't|aren't|is not|are not|is no|are no)\b|\bthere's (no|not)\b/i.test(t);
+ const have=ss.some(s=>/^(in|on|at|near)\b.*\b(have|has)\b/i.test(s)||/^(have|has)\s+(a|an|some|any|two|three|many|no)\b/i.test(s));
+ const dropT=ss.some(s=>/^(is|are)\s+(a|an|some|two|three|four|five|many|no)\b/i.test(s)&&!/\?$/.test(s));
+ const SKIP=['big','small','new','old','white','black','red','blue','green','nice','good','large','long','tall','short','beautiful','brown','grey','gray','yellow','modern','comfortable','wooden','people','children','men','women','of','or','and','hundred','thousand','more','other'];
+ const pl=[...t.matchAll(new RegExp("\\b("+NUM+")\\s+([A-Za-z]+)","gi"))].filter(m=>!/s$/i.test(m[2])&&!SKIP.includes(m[2].toLowerCase()));
+ const ok=ss.length>=minS&&has&&agree&&!have&&!dropT&&!pl.length&&(!needNeg||neg);
+ const ck=[[minS+' جمل على الأقل',ss.length>=minS],['There is أو There are',has],['is للمفرد، are للجمع',agree],['جمع بعد الأعداد',!pl.length],['بلا have للوجود',!have],['There في أول الجملة',!dropT],[needNeg?'جملة نفي':'جملة نفي (اختياري)',neg]];
+ return {ok,tag:have?'there-have':(dropT||!has)?'drop-there':!agree?'there-agree':pl.length?'plural-s':(needNeg&&!neg)?'there-neg':'other',
+  msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')+(pl.length?' · راجع الجمع: <span class="en">'+pl.map(m=>esc(m[0])).join(', ')+'</span>':'')}}
 /* ---------- generic exercise engine ---------- */
 const blank=q=>esc(q).replace('___','<span class="blank">___</span>');
 function show(el,cls,html){el.className='fb '+cls;el.innerHTML=html}
@@ -1933,19 +2397,19 @@ function mountItem(box,it,mode,done,u){
    missed.forEach(w=>record(false,w.tag,w.w,{q:'hunt'},u));
    if(first){first=false;done&&done({ok:!missed.length&&!extra,tag:missed.length?missed[0].tag:'other',k:it.k})}
    const lst=`<ul>${W2.filter(w=>w.err).map(w=>`<li><span class="en strike">${esc(w.w)}</span> ← ${w.fix?`<b class="en">${esc(w.fix)}</b>`:'احذفها'}: ${esc(w.r)}</li>`).join('')}</ul>`;
-   show(fb,!missed.length&&!extra?'ok':'bad',`وجدت ${found} من ${nE}${extra?`، واخترت ${extra} ${extra===1?'كلمة صحيحة':'كلمات صحيحة'} بالخطأ`:''}.${lst}`)};
+   show(fb,!missed.length&&!extra?'ok':'bad',`وجدت ${found} من ${nE}${extra?`، واخترت ${extra===1?'كلمة صحيحة واحدة':extra+' كلمات صحيحة'} بالخطأ`:''}.${lst}`)};
  }
  else if(it.t==='cloze'){
   const B=it.parts.filter(p=>typeof p!=='string');let n=0;
-  box.innerHTML=`<div class="cloze en">${it.parts.map(p=>typeof p==='string'?esc(p).replace(/\n/g,'<br>'):`<select class="cz" data-n="${n}" aria-label="الفراغ ${++n}"><option value=""></option>${['a','an','the','—'].map(o=>`<option>${o}</option>`).join('')}</select>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button></div><div class="fb" aria-live="polite"></div>`;
+  box.innerHTML=`<div class="cloze en">${it.parts.map(p=>typeof p==='string'?esc(p).replace(/\n/g,'<br>'):`<select class="cz" data-n="${n}" aria-label="الفراغ ${++n}"><option value=""></option>${(it.opts||['a','an','the','—']).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button></div><div class="fb" aria-live="polite"></div>`;
   const fb=$('.fb',box),sels=$$('.cz',box);let locked=false;
-  $('.chk',box).onclick=()=>{if(locked)return;if(sels.some(x=>!x.value)){show(fb,'info','اختر لكل فراغ: a أو an أو the أو — (لا شيء).');return}
+  $('.chk',box).onclick=()=>{if(locked)return;if(sels.some(x=>!x.value)){show(fb,'info',it.need||'اختر لكل فراغ: a أو an أو the أو — (لا شيء).');return}
    const wrong=[];sels.forEach((x,i)=>{const ok=x.value===B[i].a;x.classList.toggle('right',ok);x.classList.toggle('wrong',!ok);if(!ok)wrong.push(i)});
    if(first){first=false;wrong.forEach(i=>record(false,B[i].tag,sels[i].value+' → '+B[i].a,{q:'cloze'},u));done&&done({ok:!wrong.length,tag:wrong.length?B[wrong[0]].tag:'',k:it.k})}
    if(!wrong.length){locked=true;sels.forEach(x=>x.disabled=true);show(fb,'ok','ممتاز! كل الفراغات صحيحة. '+spkBtn(it.say||''));return}
    const lst=`<ul>${wrong.map(i=>`<li>الفراغ ${i+1}: <b class="en">${esc(B[i].a)}</b>، ${esc(B[i].r)}</li>`).join('')}</ul>`;
    if(mode==='test'){locked=true;sels.forEach(x=>x.disabled=true);show(fb,'bad',`أخطأت في ${wrong.length}.${lst}`)}
-   else{show(fb,'bad',`${wrong.length===1?'فراغ واحد يحتاج':wrong.length+' فراغات تحتاج'} تعديلًا. اسأل نفسك: هل يعرف القارئ أيّه؟ هل هو واحد؟ ثم جرّب مرة أخرى. <button type="button" class="ghost sm czr">أظهر الأسباب</button>`);$('.czr',fb).onclick=e=>{e.target.outerHTML=lst}}};
+   else{show(fb,'bad',`${wrong.length===1?'فراغ واحد يحتاج':wrong.length+' فراغات تحتاج'} تعديلًا. ${it.ask||'اسأل نفسك: هل يعرف القارئ أيّه؟ هل هو واحد؟'} ثم جرّب مرة أخرى. <button type="button" class="ghost sm czr">أظهر الأسباب</button>`);$('.czr',fb).onclick=e=>{e.target.outerHTML=lst}}};
  }
  else if(it.t==='build'){
   const all=[...it.w.map((w,i)=>({w,k:'w'+i})),...(it.x||[]).map((w,i)=>({w,k:'x'+i}))];let order=shuffle(all);
@@ -2047,6 +2511,15 @@ function mountGen(el,u,bank){let round=0,lv=0;
   $('.genBox',el).innerHTML=`<div class="items" id="${id}" style="margin-top:12px"></div>`;msg.className='fb genMsg';msg.textContent='';let n=0,ok=0;
   list('#'+id,pick,'practice',u,r=>{n++;if(r.ok)ok++;if(n===pick.length)show(msg,ok>=6?'ok':'bad',`أجبت ${ok} من ${pick.length} من أول محاولة. `+(ok>=7?'ممتاز، جرّب مستوى أصعب.':ok>=5?'جيد، جولة أخرى بنفس المستوى ستثبّت القاعدة.':'جرّب مستوى أسهل، أو ارجع إلى خطوة «القاعدة».'))});
   $('#'+id).scrollIntoView({block:'start'})}}
+function mountSort(el,items,bins,u,tag){const miss=new Set();let sel=null;
+ el.innerHTML=`<div class="bins2">${bins.map((b,i)=>`<div><button type="button" class="dbtn" data-bin="${i}"><span class="en">${g(b[0])}</span><span class="dl">${b[1]}</span></button><div class="placed" data-pl="${i}"></div></div>`).join('')}</div><div class="pool">${shuffle(items.map((_,i)=>i)).map(i=>`<button type="button" class="chip s pick" data-i="${i}">${esc(items[i][0])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;
+ const fb=$('.fb',el);
+ el.onclick=e=>{const c=e.target.closest('.pick');if(c){$$('.pick.sel',el).forEach(x=>x.classList.remove('sel'));sel=c;c.classList.add('sel');show(fb,'info',`اخترت <span class="en">${esc(items[c.dataset.i][0])}</span>. الآن اضغط الصندوق المناسب.`);return}
+  const d=e.target.closest('[data-bin]');if(!d)return;if(!sel){show(fb,'info','اختر عبارة من الأسفل أولًا، ثم اضغط الصندوق.');return}
+  const it=items[sel.dataset.i],b=+d.dataset.bin,full=plain(bins[b][0])+' '+it[0];
+  if(it[1]===b){sel.classList.remove('sel','pick');sel.disabled=true;$(`[data-pl="${b}"]`,el).append(sel);sel=null;const left=$$('.pick',el).length;
+   show(fb,'ok',left?`صحيح: <span class="en">${esc(full)}</span>. ${esc(it[2])} بقي ${left}.`:'ممتاز! فرزت كل العبارات.');say(full)}
+  else{if(!miss.has(it[0])){miss.add(it[0]);record(false,tag,full,{q:'sort'},u)}show(fb,'bad',`ليس هذا الصندوق. ${esc(it[2])}`)}}}
 const CARDSETS=[];
 function mountCards(el,data){CARDSETS.push({el,data});
  el.innerHTML=data.map((v,i)=>`<div class="fc" data-i="${i}"><div class="fci" role="button" tabindex="0" aria-label="بطاقة ${esc(v[0])}، اضغط لقلبها" data-fc="1"><div class="face front"><span class="w en">${esc(v[0])}</span><span class="x en">${esc(v[2])}</span></div><div class="face back"><span class="w">${esc(v[1])}</span><span class="x en">${esc(v[2])}</span></div></div><div class="fcb">${spkBtn(v[2])}<button type="button" class="ghost" data-know="${i}">أعرفها</button></div></div>`).join('');
@@ -2243,8 +2716,48 @@ function buildPoss(){
  mountGen($('#po-gen'),'poss',BANK4);
 }
 
+/* ---------- lesson 5 build ---------- */
+function buildThere(){const R5=$('#v-lesson-there');
+ $('#th-pic').innerHTML=`<svg viewBox="0 0 240 210" role="img" aria-label="عمر بجانب حاسوب على شاشته حشرتان، أي خطآن في الكود">${person(62,200,1.6,YOU)}<rect x="112" y="150" width="124" height="8" fill="#8a5a3b"/><rect x="118" y="158" width="6" height="42" fill="#6f4730"/><rect x="224" y="158" width="6" height="42" fill="#6f4730"/>${laptop(174,150,2.6)}${bugSVG(162,97,.85)}${bugSVG(188,109,.85)}</svg><div class="bubble"><p class="who">Omar</p><div class="sent">${chips('There^fx is^v a_bug^s.')}</div><div class="sent">${chips('No! There^fx are^v two_bugs^s!')}</div>${spkBtn('There is a bug. No! There are two bugs!')}</div>`;
+ warmUp('#th-warm','#th-warmMsg',WARM5,WARM5U);
+ // transformer
+ let ti=0,ts=0;const tx=()=>{const x=TX5[ti];
+  $('#th-tx').innerHTML=`<div class="xrow"><span class="lab">العربية</span><span class="chip" style="direction:rtl">${x.ar}</span></div>`+(ts>=1?`<div class="xrow ${reduce?'':'pop'}"><span class="lab">الشيء أولًا</span><span class="chip s" style="direction:rtl">${x.th}</span><span class="plus">←</span><span class="chip" style="direction:rtl">${x.pl}</span></div>`:'')+(ts>=2?`<div class="xrow ${reduce?'':'pop'}"><span class="lab">بالإنجليزية</span><span class="sent" style="min-height:0">${chips(x.en)}</span></div>`:'');
+  $('#th-txNote').textContent=ts===0?'العربية تبدأ غالبًا بالمكان أو بكلمة الوجود. اضغط «حوّل».':ts===1?'الإنجليزية تذكر الشيء الموجود أولًا، والمكان في الآخر.':'وقبل الشيء نضع There ثم is لواحد أو are لأكثر.';
+  $('#th-txSay').dataset.say=plain(x.en);$('#th-txGo').disabled=ts>=2};
+ $('#th-txGo').onclick=()=>{ts=Math.min(2,ts+1);tx();if(ts===2)say(plain(TX5[ti].en))};$('#th-txNext').onclick=()=>{ti=(ti+1)%TX5.length;ts=0;tx()};tx();
+ $('#th-map').innerHTML=MAP5.map(m=>`<div class="card"><span class="ar2">${m[1]}</span><span class="chip fx en">${esc(m[0])}</span><span class="note" style="margin:0">${m[2]}</span></div>`).join('');
+ // room builder
+ const cnt={laptop:2,chair:3,plant:1,window:1,printer:0};let rm='s',last=null;
+ const drawRoom=()=>{$('#th-room').innerHTML=roomSVG(cnt);
+  $('#th-rows').innerHTML=RM5.map(r=>{const n=cnt[r.k],t=rmSent(r,n,rm);return `<div class="rmrow ${r.k===last&&!reduce?'pop':''}"><span class="cnt"><button type="button" class="sm ghost" data-dec="${r.k}" aria-label="احذف ${r.one}" ${n<=0?'disabled':''}>−</button><b class="en">${n}</b><button type="button" class="sm ghost" data-inc="${r.k}" aria-label="أضف ${r.one}" ${n>=ROOM_MAX[r.k]?'disabled':''}>+</button><span class="nm">${r.ar}</span></span><div class="sent">${t.split(' — ').map(chips).join('<span class="plus">→</span>')}</div>${spkBtn(plain(t))}</div>`}).join('')};
+ $('#th-rows').onclick=e=>{const b=e.target.closest('[data-inc],[data-dec]');if(!b||b.disabled)return;const up=!!b.dataset.inc,k=b.dataset.inc||b.dataset.dec;
+  cnt[k]=Math.max(0,Math.min(ROOM_MAX[k],cnt[k]+(up?1:-1)));last=k;drawRoom();say(plain(rmSent(RM5.find(r=>r.k===k),cnt[k],rm)));
+  const f=$(`[data-${up?'inc':'dec'}="${k}"]`,$('#th-rows'));if(f&&!f.disabled)f.focus()};
+ $$('[data-rm]',R5).forEach(b=>b.onclick=()=>{rm=b.dataset.rm;$$('[data-rm]',R5).forEach(x=>x.classList.toggle('ghost',x!==b));last=null;drawRoom()});
+ $('#th-rmAll').innerHTML=ICON.spk+' اسمع الكل';$('#th-rmAll').onclick=()=>sayAll(RM5.map(r=>plain(rmSent(r,cnt[r.k],rm))));
+ drawRoom();
+ // rules
+ mountPats($('#th-pats'),PATS5);
+ $('#th-ctr').innerHTML=CTR5.map(x=>`<div><span>${esc(x[0])} → <b>${esc(x[1])}</b></span>${spkBtn(x[1])}</div>`).join('');
+ mountSort($('#th-sort'),SORT5,BINS5,'there','there-agree');
+ list('#th-qc1',QC5A,'practice','there');
+ $('#th-sa').innerHTML=SA5.map(c=>`<div class="card"><p class="lab">${c[0]}</p><p class="en" style="font-size:19px;margin:0 0 4px">${g(c[1])}</p><p class="note" style="margin:0">${c[2]}</p><div>${spkBtn(plain(c[1]))}</div></div>`).join('');
+ $('#th-hm').innerHTML=HM5.map(l=>`<div class="line">${spkBtn(plain(l))}<div><span class="en">${g(l)}</span></div></div>`).join('');
+ list('#th-qc2',QC5B,'practice','there');
+ // examples, errors, practice
+ mountExplorer($('#th-ex'),CTX5);mountLR($('#th-lr'),LR5);mountErrs($('#th-errs'),ERRS5);
+ list('#th-hunt',HUNT5,'practice','there');
+ list('#th-mc',MC5,'practice','there');list('#th-cloze',CLOZE5,'practice','there');list('#th-match',MATCH5,'practice','there');list('#th-build',BUILD5,'practice','there');list('#th-fix',FIX5,'practice','there');list('#th-xf',XF5,'practice','there');list('#th-listen',LISTEN5,'practice','there');list('#th-tr',TR5.concat(EX5C.filter(i=>i.t==='tr')),'practice','there');list('#th-trar',TREN5,'practice','there');
+ mountConvo($('#th-convo'),CONVO5,ADAM,'there');
+ $('#th-look').innerHTML=LOOK5;
+ $('#th-cheat').innerHTML=CHEAT5.map(c=>`<div class="card"><p class="lab">${c[0]}</p><p style="margin:0 0 4px">${esc(c[1])}</p><p class="en" style="margin:0">${esc(c[2])}</p></div>`).join('');
+ mountCards($('#th-cards'),VOC5);
+ mountGen($('#th-gen'),'there',BANK5);
+}
+
 /* ---------- lesson navigation and tests ---------- */
-const LS={be:{step:0},intro:{step:0},articles:{step:0},poss:{step:0}};
+const LS={be:{step:0},intro:{step:0},articles:{step:0},poss:{step:0},there:{step:0}};
 const lroot=l=>$('#v-lesson-'+l);
 const stepsOf=l=>(LESSONS[l]&&LESSONS[l].steps)||STEPS;
 function renderStepper(l){const r=lroot(l),seen=P.steps[l]||[],st=LS[l].step;
@@ -2405,7 +2918,7 @@ $('#resetYes').onclick=()=>{P=fresh();save();$('#resetAsk').hidden=true;restoreV
 let pendingStep=null;
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&s.dataset.say)say(s.dataset.say,+(s.dataset.rate||1));
  const a=e.target.closest('a[data-step]');if(a)pendingStep=a.dataset.step==='test'?'test':+a.dataset.step});
-const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','lesson-poss','progress','review'];let checkStarted=false;
+const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','lesson-poss','lesson-there','progress','review'];let checkStarted=false;
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='roadmap';
  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));
  if(h==='a1-check'&&!checkStarted){checkStarted=true;startCheck()}
@@ -2423,7 +2936,7 @@ function start(d){
  $('#keyEx').insertAdjacentHTML('afterend','<p class="note">في الدرسين 1 و2 تكون am / is / are فعلًا رئيسيًا (أحمر). عندما تساعد فعلًا آخر، مثل is working، تصبح فعلًا مساعدًا (أصفر). ستراه في A2.</p>');
  $$('[data-g]').forEach(el=>el.innerHTML=g(el.dataset.g));
  $$('.spk').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ICON.spk)});
- audioUI();buildBe();buildIntro();buildArticles();buildPoss();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
+ audioUI();buildBe();buildIntro();buildArticles();buildPoss();buildThere();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
   $('.stepper',r).onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(l,+b.dataset.go)};
   $('.prev',r).onclick=()=>go(l,LS[l].step-1);$('.next',r).onclick=()=>{if(LS[l].step===stepsOf(l).length-1)location.hash='progress';else go(l,LS[l].step+1)}});
  renderMeta();

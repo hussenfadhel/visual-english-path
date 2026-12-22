@@ -14,6 +14,7 @@ An interactive, illustrated English course for Arabic speakers, starting at CEFR
 - Lesson 2: introducing yourself, with a question builder, a personal ID card, question words, a/an by sound, capital letters, a tech-meetup role-play and a scored test
 - Lesson 3: a / an / the, with a comic strip, a "which laptop?" spotlight, a decision tree, a work-email cloze, an IT-support role-play and a scored test
 - Lesson 4: possessives (my / your / 's / whose), in a richer format: an Arabic-to-English suffix transformer, a family scene showing how the word changes with the speaker, quick checks after each explanation, deep-dive notes, 32 examples by context, error hunts, listen-and-type, 60+ exercises and an endless practice generator
+- Lesson 5: there is / there are, in the same richer format: a "build your office" scene where the verb changes as you add things, Arabic dialect words (آكو، فيه، ماكو) mapped to English, is/are sorting, some/any, plurals after numbers, There vs It, 70+ exercises, a new-office role-play and a scored test
 - A progress record with recurring mistakes and spaced review dates (1, 3, 7, 14 and 30 days)
 
 ## Run it
