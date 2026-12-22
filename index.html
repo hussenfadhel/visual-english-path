@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual English path</title>
-<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, the articles a, an and the, possessives (my, your, 's, whose), and there is / there are, with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, a room you build to see is and are change, an error hunt, listen-and-type and an endless practice generator, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
+<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, the articles a, an and the, possessives (my, your, 's, whose), there is / there are, and the present simple (I work, she works), with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, a room you build to see is and are change, a daily routine where the verb changes with the person, an error hunt, listen-and-type and an endless practice generator, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -229,8 +229,8 @@ input.en,textarea.en{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}
 .mn .card svg{max-width:180px;width:100%}
 .mn .card .chip{font-size:24px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.fc{perspective:900px;min-height:170px}
-.fci{position:relative;height:100%;min-height:170px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border-radius:18px}
+.fc{perspective:900px;display:flex;flex-direction:column}
+.fci{position:relative;flex:1;min-height:170px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer;border-radius:18px}
 .fc.on .fci{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:2px solid var(--ln);background:var(--bg);display:grid;align-content:center;justify-items:center;gap:6px;padding:12px;text-align:center}
 .face.back{transform:rotateY(180deg);background:var(--sf)}
@@ -349,6 +349,34 @@ details.deep[open] summary{margin-bottom:8px}
 .bins2 .dbtn .en{font-size:24px;font-weight:800}
 .pop{animation:popIn .35s ease-out}
 @keyframes popIn{from{transform:scale(.9);opacity:.2}to{transform:none;opacity:1}}
+.chip .sx{background:#fff;color:var(--v);border-radius:6px;padding:0 5px;margin-left:2px;font-weight:800;line-height:1.35}
+.g.sx{background:var(--v);color:#fff;text-decoration:none;border-radius:5px;padding:0 4px;margin-left:1px}
+.bins3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bins3 .dbtn{flex-direction:column;justify-content:center;text-align:center}
+.bins3 .dbtn .en{font-size:21px}
+.conj{display:grid;gap:6px;margin-bottom:1em}
+.cj{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:center;border:2px solid var(--ln);border-radius:12px;padding:6px 14px}
+.cj .sent{min-height:0;gap:6px}
+.cj .chip{font-size:18px}
+.cj.on{border-color:var(--v);border-width:3px}
+.rtwrap{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:start}
+.rtfig{background:#e7edf5;color:#15171c;border-radius:16px;padding:10px;text-align:center;color-scheme:light}
+.rtfig svg{margin-inline:auto;width:100%;max-width:130px}
+.rtrow{display:grid;grid-template-columns:40px 8em minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:6px 12px}
+.rtrow .sent{min-height:0;gap:6px}
+.rtrow .chip{font-size:17px}
+.rtrow .ico{width:36px;height:36px}
+.rtrow .tm b{display:block;line-height:1.2;text-align:right}
+.fql{display:grid;gap:6px;max-width:640px}
+.fqb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;background:var(--sf);color:var(--ink);border:2px solid var(--ln);text-align:start;direction:ltr}
+.fqb .fbar{height:14px;border-radius:99px;background:var(--ln);overflow:hidden}
+.fqb .fbar i{display:block;height:100%;background:var(--adv)}
+.fqb[aria-pressed=true]{border-color:var(--ink)}
+.fqb .arw{direction:rtl;text-align:right}
+#pr-time .chip{font-size:17px;padding:2px 9px 0}
+.slotb{min-width:40px;min-height:40px;padding:0;border-radius:10px;background:transparent;color:var(--ink);border:2px dashed var(--mute);font-size:20px;line-height:1}
+.slotb:hover{border-style:solid}
+.slotb.no{opacity:.35}
 .order2{display:grid;gap:10px}
 .order2 .xrow{border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
 .cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
@@ -357,7 +385,10 @@ details.deep[open] summary{margin-bottom:8px}
 .sbins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sbins .card{text-align:center;display:grid;gap:4px}
 @media(max-width:600px){.orow{grid-template-columns:minmax(0,1fr)}
-.rmrow{grid-template-columns:minmax(0,1fr)}.sbins{grid-template-columns:minmax(0,1fr)}}
+.rmrow{grid-template-columns:minmax(0,1fr)}
+.rtwrap{grid-template-columns:minmax(0,1fr)}.rtfig{display:flex;align-items:center;gap:12px;text-align:start}.rtfig svg{width:84px;margin:0;flex:none}
+.rtrow{grid-template-columns:40px minmax(0,1fr) auto}.rtrow .sent{grid-column:1/-1;grid-row:2}
+.sbins{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hgrid,.two,.idgrid{grid-template-columns:minmax(0,1fr)}.stairs{order:-1}}
 @media(max-width:600px){.doors,.mn{grid-template-columns:minmax(0,1fr)}.dbtn{flex-direction:row;justify-content:flex-start;text-align:right}.dbtn svg{width:110px;flex:none}.unit{grid-template-columns:40px minmax(0,1fr)}.unit .act{grid-column:2}.brow{grid-template-columns:minmax(0,1fr) 3em}.brow .btrack{grid-column:1/-1;grid-row:2}.ladder .rung{font-size:15px}.pic{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -374,6 +405,7 @@ details.deep[open] summary{margin-bottom:8px}
    <a href="#lesson-articles" data-v="lesson-articles">الدرس 3</a>
    <a href="#lesson-poss" data-v="lesson-poss">الدرس 4</a>
    <a href="#lesson-there" data-v="lesson-there">الدرس 5</a>
+   <a href="#lesson-pres" data-v="lesson-pres">الدرس 6</a>
    <a href="#progress" data-v="progress">تقدّمي <span class="due" id="dueDot" hidden title="مراجعة مستحقة"></span></a>
   </nav>
  </div>
@@ -1093,7 +1125,7 @@ details.deep[open] summary{margin-bottom:8px}
    <h2>ابنِ مكتبك</h2>
    <p>أضف أشياء إلى المكتب أو احذفها بالزرين <b>+</b> و <b>−</b>، وشاهد الجملة تتغير. راقب الفعل الأحمر: يتغير حسب <b>الاسم الذي بعده</b>.</p>
    <div class="scene" style="max-width:none" id="th-room"></div>
-   <div class="row" style="margin:10px 0"><span class="lab" style="margin:0">اعرض:</span><button type="button" class="sm" data-rm="s">جملة خبرية</button><button type="button" class="sm ghost" data-rm="q">سؤال وجواب</button><button type="button" class="sm ghost" id="th-rmAll" style="white-space:nowrap">اسمع الكل</button></div>
+   <div class="row" style="margin:10px 0"><span class="lab" style="margin:0">اعرض:</span><button type="button" class="sm" data-rm="s">جملة خبرية</button><button type="button" class="sm ghost" data-rm="q">سؤال وجواب</button><button type="button" class="sm ghost spk" id="th-rmAll" style="white-space:nowrap">اسمع الكل</button></div>
    <div class="owner" id="th-rows"></div>
    <p class="why" style="margin-top:14px"><b>القاعدة في جملة:</b> انظر إلى الاسم بعد الفعل. واحد ← <span class="en">is</span>، أكثر من واحد ← <span class="en">are</span>، لا شيء ← <span class="en">isn't a</span> أو <span class="en">aren't any</span>. وانتبه: في العربية «أربعة كراسٍ» جمع لكن «عشرون كرسيًا» مفرد، أما في الإنجليزية فكل ما فوق الواحد جمع: <span class="en">four chairs · twenty chairs</span>.</p>
   </div>
@@ -1210,6 +1242,204 @@ details.deep[open] summary{margin-bottom:8px}
  </div>
 </section>
 
+<!-- ============ LESSON 6 ============ -->
+<section id="v-lesson-pres" class="view lesson" data-l="pres" hidden>
+ <div class="band board lhead">
+  <div class="in">
+   <p class="kick">المستوى A1 · الدرس 6</p>
+   <h1>المضارع البسيط <span class="en">I work · She works</span></h1>
+   <div class="stepper" role="tablist" aria-label="أجزاء الدرس"></div>
+   <div class="pbar"><i class="lbar"></i></div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="in">
+
+  <div class="step" data-s="0">
+   <div class="two">
+    <div>
+     <h2>بعد هذا الدرس ستستطيع:</h2>
+     <ul class="can">
+      <li>أن تتكلم عن عملك وعاداتك: <span class="en" data-g="I^s work^v in^prep a bank."></span></li>
+      <li>أن تتكلم عن غيرك وتضيف <span class="en">s</span> في مكانها: <span class="en" data-g="My_sister^s work^v +s^sx in^prep a hospital."></span></li>
+      <li>أن تكتب <span class="en">s</span> بشكل صحيح: <span class="en" data-g="He^s watch^v +es^sx TV^o. She^s stud^v +ies^sx English^o."></span></li>
+      <li>أن تقول كم مرة تفعل الشيء: <span class="en" data-g="I^s always^adv drink^v tea^o. He^s is^v never^adv late^adj."></span></li>
+      <li>ألّا تقول <span class="en strike">I am work</span> ولا <span class="en strike">She work</span> ولا <span class="en strike">My brother he works</span>.</li>
+     </ul>
+     <p class="note">المدة: حوالي 50 دقيقة، ويمكنك تقسيمها. فيه شرح مفصّل، و32 مثالًا، وأكثر من 70 سؤالًا، وتدريب إضافي لا ينتهي. في هذا الدرس ترى حرف <span class="en">s</span> داخل مربع صغير حتى تلاحظه: <span class="en" data-g="She^s work^v +s^sx."></span></p>
+    </div>
+    <figure class="pic" id="pr-pic"></figure>
+   </div>
+   <h3>إحماء: من الدروس 1 إلى 5</h3>
+   <p class="note">خمسة أسئلة سريعة. الاسترجاع المختلط قبل الجديد يثبّت القديم.</p>
+   <div class="items" id="pr-warm"></div>
+   <p class="fb" id="pr-warmMsg" aria-live="polite"></p>
+  </div>
+
+  <div class="step" data-s="1" hidden>
+   <h2>الفعل العربي يتغير دائمًا، والإنجليزي مرة واحدة</h2>
+   <p>في العربية يتغير الفعل مع كل شخص: <b>أ</b>عمل، <b>ت</b>عمل، <b>ي</b>عمل، <b>ن</b>عمل، <b>ي</b>عمل<b>ون</b>. في الإنجليزية شكلان فقط: <span class="en">work</span>، ومع <span class="en">he / she / it</span> نضيف <span class="en">s</span>.</p>
+   <div class="conj" id="pr-conj"></div>
+   <p class="why"><b>لذلك لا نحذف الفاعل:</b> «أعمل» بالعربية تخبرك وحدها أن الفاعل «أنا». أما <span class="en">work</span> فلا تخبرك من يعمل، فيجب أن تقول <span class="en">I work</span>.</p>
+   <h2>من العربية إلى الإنجليزية</h2>
+   <p>اضغط «حوّل» مرتين: أولًا نضع الفاعل في البداية، ثم نسأل هل يحتاج الفعل <span class="en">s</span>.</p>
+   <div class="board tf">
+    <div class="xform" id="pr-tx"></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="pr-txGo">حوّل</button><button type="button" class="ghost" id="pr-txNext">مثال آخر</button><button type="button" class="ghost spk" id="pr-txSay" data-say="">استمع</button></div>
+    <p class="bnote" id="pr-txNote" aria-live="polite"></p>
+   </div>
+   <h2>متى نستخدمه؟</h2>
+   <div class="compare" id="pr-use"></div>
+   <details class="deep"><summary>تعمّق أكثر: «أعمل» لها معنيان</summary>
+    <ul>
+     <li>«أعمل في مصرف» قد تعني عادتك أو وظيفتك، و«أعمل، لا تتصل بي» تعني الآن. العربية تستخدم الفعل نفسه للمعنيين.</li>
+     <li>الإنجليزية تفرّق: العادة <span class="en" data-g="I^s work^v in^prep a bank."></span>، والآن <span class="en">I am working</span>. هذا الدرس عن العادة فقط، وصيغة «الآن» تأتي في مستوى لاحق.</li>
+     <li>بعض اللهجات تفرّق مثل الإنجليزية: «بشتغل» للعادة و«عم بشتغل» أو «دا أشتغل» للآن.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="2" hidden>
+   <h2>يوم كامل: غيّر الشخص وراقب الفعل</h2>
+   <p>اختر الفاعل، وشاهد جمل اليوم كلها تتغير. حرف <span class="en">s</span> يظهر مع <span class="en">He</span> و <span class="en">She</span> و <span class="en">Sara</span>، ويختفي مع الباقي.</p>
+   <div class="row" id="pr-subj" style="direction:ltr;margin-bottom:12px"></div>
+   <div class="rtwrap"><div class="rtfig" id="pr-fig"></div><div class="owner" id="pr-rows"></div></div>
+   <div class="row" style="margin-top:12px"><button type="button" class="ghost spk" id="pr-all" style="white-space:nowrap">اسمع اليوم كله</button></div>
+   <p class="why" style="margin-top:14px"><b>السؤال الذي تسأله قبل كل فعل:</b> هل أستطيع أن أضع <span class="en">he</span> أو <span class="en">she</span> أو <span class="en">it</span> مكان الفاعل؟ نعم ← <span class="en">s</span>. لا ← الفعل كما هو.</p>
+  </div>
+
+  <div class="step" data-s="3" hidden>
+   <h2>القوالب</h2>
+   <div class="pats" id="pr-pats"></div>
+   <h2><span class="en">work</span> أم <span class="en">works</span>؟ افرز</h2>
+   <p>اضغط الفاعل من الأسفل، ثم اضغط الفعل المناسب له. انتبه إلى <span class="en">People</span> و <span class="en">Everyone</span>: معناهما متقارب، لكنهما مختلفتان في القواعد.</p>
+   <div id="pr-sortA"></div>
+   <h2>حرف <span class="en">s</span> له وظيفتان</h2>
+   <p>على الاسم تعني <b>الجمع</b>، وعلى الفعل تعني <b>واحدًا غائبًا</b>. لذلك إذا أخذها الاسم فلا يأخذها الفعل:</p>
+   <div class="compare" id="pr-two"></div>
+   <h2>لا تضع <span class="en">am / is / are</span> قبل الفعل العادي</h2>
+   <p>هذا خطأ شائع جدًا ينتقل من العربية: «أنا أعمل» تصير <span class="en strike">I am work</span>. كل جملة تحتاج فعلًا واحدًا: إما <span class="en">am / is / are</span>، وإما فعلًا عاديًا.</p>
+   <div class="compare" id="pr-bv"></div>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على ما شرحناه للتو.</p><div class="items" id="pr-qc1"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: everyone و people و family</summary>
+    <ul>
+     <li><span class="en">everyone</span> و <span class="en">everybody</span> و <span class="en">nobody</span> مفرد في القواعد: <span class="en" data-g="Everyone^s work^v +s^sx hard^adv."></span></li>
+     <li><span class="en">people</span> جمع <span class="en">person</span>، فلا تأخذ s ولا يأخذها فعلها: <span class="en" data-g="People^s work^v hard^adv here^adv."></span></li>
+     <li><span class="en">my family</span> و <span class="en">my team</span>: الأمريكيون يقولون <span class="en">My team works</span>، والبريطانيون يقولون أيضًا <span class="en">My team work</span>. استخدم s وستكون إجابتك مقبولة.</li>
+     <li>اسمان بينهما <span class="en">and</span> = <span class="en">they</span>: <span class="en" data-g="Sara_and_Ali^s work^v together^adv."></span></li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="4" hidden>
+   <h2>كيف نكتب <span class="en">s</span>؟</h2>
+   <p>أغلب الأفعال تأخذ <span class="en">s</span> فقط. انظر إلى آخر الفعل:</p>
+   <div class="compare" id="pr-spell"></div>
+   <h3>افرز الأفعال</h3>
+   <p>كل فعل هنا مع <span class="en">She</span>. اضغط الفعل، ثم اضغط طريقة كتابته.</p>
+   <div id="pr-sortB"></div>
+   <h2>كيف ننطقها؟</h2>
+   <p>كثير من المتعلمين يكتبون <span class="en">s</span> ثم ينسونها في الكلام. لها ثلاثة أصوات، واللسان يختار الأسهل بعد آخر صوت في الفعل:</p>
+   <div class="compare" id="pr-pron"></div>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على الكتابة.</p><div class="items" id="pr-qc2"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: does و says و has</summary>
+    <ul>
+     <li><span class="en">does</span> تُكتب مثل <span class="en">goes</span> لكن نطقها مختلف: «دَز» /dʌz/. أما <span class="en">goes</span> فهي «غوز» /ɡoʊz/.</li>
+     <li><span class="en">says</span> كتابتها عادية ونطقها «سِز» /sez/، وليس «سَيز».</li>
+     <li><span class="en">have</span> هو الفعل الشاذ الوحيد هنا: <span class="en">I have → she has</span>. كلمة <span class="en strike">haves</span> لا تُستخدم فعلًا.</li>
+     <li>لماذا <span class="en">plays</span> وليس <span class="en strike">plaies</span>؟ لأن قبل y حرفًا متحركًا (a). التغيير إلى ies يحدث فقط بعد حرف ساكن: <span class="en">study → studies</span>.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="5" hidden>
+   <h2>كم مرة؟ من <span class="en">always</span> إلى <span class="en">never</span></h2>
+   <p>اضغط كلمة لترى مكانها في جملتين. طول الشريط تقريبي.</p>
+   <div class="fql" id="pr-freq"></div>
+   <div class="card" id="pr-freqEx" style="margin-top:12px" aria-live="polite"></div>
+   <h2>أين نضعها؟</h2>
+   <div class="compare" id="pr-pos"></div>
+   <p>في العربية مكانها حر: «أشرب دائمًا الشاي» و«أشرب الشاي دائمًا» و«دائمًا أشرب الشاي». في الإنجليزية مكانها ثابت تقريبًا. جرّب بنفسك:</p>
+   <div class="card" id="pr-slot"></div>
+   <h2>كلمات الوقت: في آخر الجملة</h2>
+   <p><span class="en">every day</span> وأخواتها ليست مثل <span class="en">always</span>: تأتي في آخر الجملة، ويمكن أن تأتي في أولها.</p>
+   <div class="map12" id="pr-time"></div>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على مكان الكلمات والعادة.</p><div class="items" id="pr-qc3"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: never و sometimes و every day</summary>
+    <ul>
+     <li><span class="en">never</span> نفي كامل وحدها، والفعل بعدها يحتفظ بـ s: <span class="en" data-g="He^s never^adv eat^v +s^sx meat^o."></span> ولا نضيف معها نفيًا آخر.</li>
+     <li><span class="en">sometimes</span> و <span class="en">usually</span> يمكن أن تأتيا في أول الجملة أيضًا: <span class="en" data-g="Sometimes^adv I^s work^v from^prep home."></span> أما <span class="en">always</span> و <span class="en">never</span> فلا.</li>
+     <li><span class="en">every day</span> كلمتان وتعني «كل يوم». أما <span class="en">everyday</span> كلمة واحدة فهي صفة تعني «يومي».</li>
+     <li>بعد <span class="en">every</span> يأتي المفرد: <span class="en">every day</span>، وليس <span class="en strike">every days</span>.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="6" hidden>
+   <h2>32 مثالًا من حياتك</h2>
+   <p>اختر مجالًا، واضغط زر الصوت لتسمع كل جملة، أو «اسمع الكل». قبل أن تنظر إلى الفعل، اسأل نفسك: هل سيأخذ <span class="en">s</span>؟</p>
+   <div id="pr-ex"></div>
+   <h2>اسمع، ثم قلها بصوتك</h2>
+   <p class="note"><span class="mics">عند الضغط على «قلها» يحوّل المتصفح كلامك إلى نص، ونقارن الكلمات فقط. هذا لا يقيس جودة النطق أو اللكنة.</span><span class="nomic">التعرّف على الكلام غير متاح هنا. اسمع الجملة، ثم اقرأها بصوت عالٍ 3 مرات، وسجّل نفسك بهاتفك وقارن بالتسجيل.</span></p>
+   <div class="lr" id="pr-lr"></div>
+  </div>
+
+  <div class="step" data-s="7" hidden>
+   <h2>عشرة أخطاء يقع فيها العرب مع المضارع البسيط</h2>
+   <p>اقرأ الجملة الخاطئة وحاول أن تجد الخطأ بنفسك أولًا، ثم اكشف التصحيح.</p>
+   <div class="errs" id="pr-errs"></div>
+   <h2>صيد الأخطاء</h2>
+   <p>الآن ابحث عن الأخطاء بنفسك داخل رسائل حقيقية.</p>
+   <div class="items" id="pr-hunt"></div>
+  </div>
+
+  <div class="step" data-s="8" hidden>
+   <h2>تمارين</h2>
+   <p>لن ترى الإجابة قبل أن تحاول. التمارين مرتبة من الأسهل إلى الأصعب.</p>
+   <h3>اختر الكلمة</h3><div class="items" id="pr-mc"></div>
+   <h3>أكمل الفقرة</h3><div class="items" id="pr-cloze"></div>
+   <h3>صِل</h3><p class="note">اضغط العبارة في العمود الأول، ثم اضغط مقابلها.</p><div class="items" id="pr-match"></div>
+   <h3>رتّب الجملة</h3><p class="note">في كل جملة كلمة زائدة.</p><div class="items" id="pr-build"></div>
+   <h3>صحّح الخطأ</h3><div class="items" id="pr-fix"></div>
+   <h3>حوّل الجملة</h3><p class="note">غيّر الفاعل أو أضف كلمة: اقرأ المطلوب فوق كل جملة.</p><div class="items" id="pr-xf"></div>
+   <h3>اسمع واكتب</h3><p class="note">تمرين للأذن: هل سمعت s في آخر الفعل؟</p><div class="items" id="pr-listen"></div>
+   <h3>ترجم إلى الإنجليزية</h3><p class="note">بعضها بالعامية، كما تتكلم في الحياة اليومية.</p><div class="items" id="pr-tr"></div>
+   <h3>ترجم إلى العربية</h3><div class="items" id="pr-trar"></div>
+  </div>
+
+  <div class="step" data-s="9" hidden>
+   <h2>استراحة قهوة مع آدم</h2>
+   <p>آدم يسألك عن يومك وعن عائلتك. أجبه، وفي النهاية صف يوم شخص تعرفه. لا تقلق من شكل أسئلته الآن: السؤال بـ <span class="en">do</span> و <span class="en">does</span> هو درسك القادم.</p>
+   <div id="pr-convo"></div>
+  </div>
+
+  <div class="step" data-s="10" hidden>
+   <h2>صورة تتذكرها: كرة <span class="en">s</span> واحدة</h2>
+   <div class="scene" style="max-width:640px" id="pr-look"></div>
+   <p class="why"><b>احفظها هكذا:</b> بين الاسم العادي والفعل كرة <span class="en">s</span> واحدة. إذا كان الشخص واحدًا فالكرة مع الفعل، وإذا كانوا أكثر فالكرة مع الاسم. ولا يمسكها الاثنان معًا: <span class="en strike">The students works</span>. وللضمائر احفظ هذه الجملة القصيرة: <span class="en">He, she, it: add an s to it!</span></p>
+   <h2>ملخص القواعد</h2>
+   <div class="cheat" id="pr-cheat"></div>
+   <h2>بطاقات الكلمات</h2>
+   <p>اضغط البطاقة لتقلبها. عندما تتذكر المعنى دون قلبها، اضغط «أعرفها».</p>
+   <div class="cards" id="pr-cards"></div>
+  </div>
+
+  <div class="step" data-s="11" hidden>
+   <h2>تدريب إضافي لا ينتهي</h2>
+   <p>كل جولة تختار 8 أسئلة عشوائية من بنك الدرس كله. اختر المستوى، وكرّر حتى تجيب 7 من 8 من أول محاولة.</p>
+   <div id="pr-gen"></div>
+  </div>
+
+  <div class="step" data-s="12" hidden>
+   <h2>اختبار الاسترجاع</h2>
+   <div class="testArea"></div>
+  </div>
+
+  <div class="nav"><button type="button" class="ghost prev">السابق</button><button type="button" class="next">التالي</button></div>
+  </div>
+ </div>
+</section>
+
 <!-- ============ PROGRESS ============ -->
 <section id="v-progress" class="view" hidden>
  <div class="band">
@@ -1273,11 +1503,12 @@ const ICON={
 /* ---------- colour-coded sentence markup: word^role, + joins to previous, _ = space ---------- */
 function toks(str){
  return str.split(' ').filter(Boolean).map(t=>{let j=false;if(t[0]==='+'){j=true;t=t.slice(1)}
-  const m=t.match(/^(.+?)\^(s|v|o|adj|adv|prep|aux|q|fx)([.,?!]*)$/);
+  const m=t.match(/^(.+?)\^(s|v|o|adj|adv|prep|aux|q|fx|sx)([.,?!]*)$/);
   return m?{w:m[1].replace(/_/g,' '),r:m[2],p:m[3],j}:{w:t.replace(/_/g,' '),r:'',p:'',j}});
 }
 const g=str=>toks(str).map((t,i)=>(i&&!t.j?' ':'')+(t.r?`<span class="g ${t.r}">${esc(t.w)}</span>`:esc(t.w))+esc(t.p)).join('');
-const chips=str=>toks(str).map(t=>`<span class="chip ${t.r}">${esc(t.w)}</span>`+(t.p?`<span class="punct">${esc(t.p)}</span>`:'')).join('');
+const chips=str=>toks(str).reduce((h,t)=>{const p=t.p?`<span class="punct">${esc(t.p)}</span>`:'';
+ return t.r==='sx'&&h.endsWith('</span>')?h.slice(0,-7)+`<b class="sx">${esc(t.w)}</b></span>`+p:h+`<span class="chip ${t.r}">${esc(t.w)}</span>`+p},'');
 const plain=str=>toks(str).map((t,i)=>(i&&!t.j?' ':'')+t.w+t.p).join('');
 const spkBtn=(text,label='')=>`<button type="button" class="ghost spk sm" data-say="${esc(text)}" aria-label="استمع">${ICON.spk}${label}</button>`;
 
@@ -1390,6 +1621,31 @@ ${[[34,'is','a laptop'],[108,'are','two laptops']].map(([y,v,n])=>{const w=n.len
 <path d="M228 ${y+23} H276" stroke="#596070" stroke-width="4"/><path d="M266 ${y+13} L278 ${y+23} L266 ${y+33}" stroke="#596070" stroke-width="4" fill="none"/>
 <rect x="288" y="${y}" width="${w}" height="46" rx="10" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="${288+w/2}" y="${y+31}" text-anchor="middle" font-size="22" font-weight="700" fill="#2563eb" font-family="Baloo Bhaijaan 2, sans-serif">${n}</text>`}).join('')}
 <text x="260" y="186" text-anchor="middle" font-size="16" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">الفعل ينظر إلى الأمام، إلى الاسم الذي بعده</text></svg>`;
+const ICO6={
+ sun:'<circle cx="20" cy="23" r="8" fill="#f59e0b"/><path d="M20 7 V11 M7 23 H3 M37 23 H33 M11 14 L8 11 M29 14 L32 11" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M3 34 H37" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>',
+ cup:'<path d="M8 14 h19 l-2 18 h-15z" fill="#b45309"/><path d="M27 18 q9 3 -1 10" stroke="#b45309" stroke-width="3" fill="none"/><path d="M13 10 q3 -3 0 -6 M21 10 q3 -3 0 -6" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round"/>',
+ bus:'<rect x="3" y="7" width="34" height="23" rx="4" fill="#0f766e"/><rect x="6" y="11" width="7" height="8" rx="1" fill="#dbeafe"/><rect x="16" y="11" width="7" height="8" rx="1" fill="#dbeafe"/><rect x="26" y="11" width="8" height="8" rx="1" fill="#dbeafe"/><circle cx="12" cy="31" r="4.5" fill="#15171c" stroke="#94a3b8"/><circle cx="28" cy="31" r="4.5" fill="#15171c" stroke="#94a3b8"/>',
+ lap:laptop(20,34,.9),
+ food:'<circle cx="20" cy="20" r="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><circle cx="20" cy="20" r="6.5" fill="#65a30d"/><path d="M4 7 V33 M36 7 V33" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>',
+ clock:'<circle cx="20" cy="20" r="15" fill="#fff" stroke="#2b3240" stroke-width="3"/><path d="M20 20 V9 M20 20 L27 24" stroke="#2b3240" stroke-width="3" stroke-linecap="round"/>',
+ book:'<path d="M20 11 q-8 -5 -17 -3 v22 q9 -2 17 3 q8 -5 17 -3 v-22 q-9 -2 -17 3z" fill="#2563eb"/><path d="M20 11 V33" stroke="#fff" stroke-width="2"/>',
+ tv:'<rect x="3" y="6" width="34" height="23" rx="3" fill="#1f2937" stroke="#94a3b8"/><rect x="6" y="9" width="28" height="17" fill="#7cc4f2"/><path d="M12 34 h16" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>',
+ moon:'<path d="M25 5 a15.5 15.5 0 1 0 10 22 a13 13 0 0 1 -10 -22z" fill="#6366f1"/>'};
+const ico6=k=>`<svg class="ico" viewBox="0 0 40 40" aria-hidden="true">${ICO6[k]}</svg>`;
+const put6=(k,x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})">${ICO6[k]}</g>`;
+const P6_READ=picBox('امرأة بجانب كتاب مفتوح',person(66,108,.98,LINA)+put6('book',104,40,1.5));
+const P6_TWO=picBox('شخصان، ومع كل واحد حاسوب',person(38,108,.9,ADAM)+laptop(76,106,1)+person(126,108,.9,MONA)+laptop(164,106,1));
+const P6_BUS=picBox('رجل بجانب حافلة',person(36,108,.9,KARIM)+put6('bus',72,20,2.4));
+const P6_COFFEE=picBox('رجل وبجانبه فنجان قهوة كبير',person(66,108,.98,KARIM)+put6('cup',108,38,1.6));
+const TESTDAY6=`<svg viewBox="0 0 600 176" role="img" aria-label="يوم سارة في أربع صور: الشمس تشرق الساعة 6:30 صباحًا، حافلة الساعة 7:30 صباحًا، حاسوب الساعة 9:00 صباحًا، وكتاب الساعة 9:00 مساءً"><rect width="600" height="176" fill="#e7edf5"/>${person(52,148,1.2,HUDA)}<text x="52" y="168" text-anchor="middle" font-size="15" font-weight="800" fill="#15171c" font-family="Baloo Bhaijaan 2, sans-serif">Sara</text>
+${[['sun','6:30 am'],['bus','7:30 am'],['lap','9:00 am'],['book','9:00 pm']].map(([k,t],i)=>`<rect x="${106+i*122}" y="14" width="114" height="148" rx="12" fill="#fff" stroke="#c6d0dd" stroke-width="2"/>${put6(k,123+i*122,24,2)}<text x="${163+i*122}" y="144" text-anchor="middle" direction="ltr" font-size="20" font-weight="800" fill="#15171c" font-family="Baloo Bhaijaan 2, sans-serif">${t}</text>`).join('')}</svg>`;
+const LOOK6=(()=>{const F='font-family="Baloo Bhaijaan 2, sans-serif"',box=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="50" rx="11" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x+w/2}" y="${y+33}" text-anchor="middle" font-size="24" font-weight="800" fill="${c}" ${F}>${t}</text>`,ball=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="21" fill="${c}"/><text x="${x}" y="${y+8}" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" ${F}>s</text>`;
+ return `<svg viewBox="0 0 560 230" role="img" aria-label="السطر الأول: The student works، والـ s على الفعل. السطر الثاني: The students work، والـ s على الاسم"><rect width="560" height="230" rx="16" fill="#e7edf5"/>
+ ${box(20,28,172,'The student','#2563eb')}${box(240,28,86,'work','#dc2626')}${ball(346,53,'#dc2626')}
+ ${box(20,146,172,'The student','#2563eb')}${ball(210,171,'#2563eb')}${box(240,146,86,'work','#dc2626')}
+ <path d="M340 80 Q314 118 228 142" stroke="#596070" stroke-width="3.5" fill="none" stroke-dasharray="7 6"/><path d="M241 129 L225 144 L246 148" stroke="#596070" stroke-width="3.5" fill="none"/>
+ <text x="456" y="50" text-anchor="middle" direction="rtl" font-size="17" font-weight="700" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif">طالب واحد:</text><text x="456" y="74" text-anchor="middle" direction="rtl" font-size="16" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif">الـ s على الفعل</text>
+ <text x="456" y="168" text-anchor="middle" direction="rtl" font-size="17" font-weight="700" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif">أكثر من طالب:</text><text x="456" y="192" text-anchor="middle" direction="rtl" font-size="16" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif">الـ s على الاسم</text></svg>`})();
 function stairsSVG(){
  const W=640,B=312;let s='';
  LEVELS.forEach((L,i)=>{const w=95,x=W-30-(i+1)*w,h=58+i*36,y=B-h,cur=i===0;
@@ -1436,7 +1692,7 @@ const UNITS=[
  {id:'articles',ar:'أدوات التنكير والتعريف: a / an / the',ex:"She^s is^v an engineer."},
  {id:'poss',ar:'الملكية: my / your / his / her',ex:"This^s is^v Sara +'s^fx laptop."},
  {id:'there',ar:'يوجد: There is / There are',ex:"There^fx is^v a_bug^s in^prep the code."},
- {id:'pres',ar:'المضارع البسيط: I work / she works',ex:"She^s works^v in^prep a bank."},
+ {id:'pres',ar:'المضارع البسيط: I work / she works',ex:"She^s work^v +s^sx in^prep a bank."},
  {id:'do',ar:'السؤال والنفي: do / does',ex:"Do^aux you^s speak^v English^o?"},
  {id:'prep',ar:'حروف الجر: in / on / at',ex:"The_meeting^s is^v on^prep Monday."},
  {id:'can',ar:'القدرة: can',ex:"I^s can^aux swim^v."},
@@ -1451,7 +1707,7 @@ const TAGS={
  'question-form':{n:'ترتيب السؤال',c:'في العربية نسأل دون تغيير الترتيب، أما في الإنجليزية فيأتي am / is / are قبل الفاعل، وكلمة السؤال قبلهما.'},
  'word-order':{n:'ترتيب الكلمات',c:'الترتيب الإنجليزي ثابت: الفاعل، ثم الفعل، ثم not إن وُجدت، ثم المعلومة.'},
  'wh-word':{n:'اختيار كلمة السؤال',c:'كل كلمة سؤال تطلب نوع جواب: What لاسم أو شيء، Where لمكان، How لحال، How old لعمر، Who لشخص.'},
- 'drop-it':{n:'حذف الفاعل it',c:'العربية تقول «جيد» وحدها، والإنجليزية تحتاج فاعلًا دائمًا: It is fine.'},
+ 'drop-it':{n:'حذف الفاعل',c:'العربية تقول «جيد» أو «أعمل» بلا فاعل ظاهر، والإنجليزية تحتاج فاعلًا دائمًا: It is fine. I work.'},
  'contraction':{n:'الاختصار في غير مكانه',c:'لا نختصر في آخر الجملة (Yes, I am)، ولا توجد كلمة amn\'t.'},
  'capitals':{n:'الحروف الكبيرة',c:'العربية بلا حروف كبيرة، لكن في الإنجليزية يبدأ بحرف كبير: I، وأسماء الأشخاص والبلدان والجنسيات.'},
  'nationality':{n:'البلد مكان الجنسية',c:'البلد يحتاج from: I am from Egypt. أو استخدم الجنسية: I am Egyptian. ولا نقول I am Egypt.'},
@@ -1485,6 +1741,13 @@ const TAGS={
  'some-any':{n:'some أم any',c:'some في الإثبات (There are some chairs)، و any في النفي والسؤال (There aren\'t any chairs. Are there any chairs?).'},
  'there-answer':{n:'الجواب القصير',c:"نجيب بالكلمتين نفسيهما: Is there ...? — Yes, there is. / No, there isn't. لا نقول Yes, it is، ولا نختصر في الآخر (Yes, there's)."},
  'there-the':{n:'the بعد There is',c:'There is تقدّم شيئًا جديدًا لا يعرفه السامع، فنستخدم a أو an أو some، لا the: There is a printer in the office.'},
+ 'third-s':{n:'نسيان s مع he / she / it',c:'إذا كان الفاعل he أو she أو it، أو اسمًا مفردًا مثل Sara و my brother و the office، يأخذ الفعل s: She works. The office opens at nine.'},
+ 'extra-s':{n:'s في غير مكانها',c:'الفعل بلا s مع I و you و we و they وكل جمع: I work. My parents live in Basra. الـ s في parents للجمع، وليست للفعل.'},
+ 'third-spell':{n:'كتابة s الغائب',c:'بعد s و sh و ch و x و o نضيف es (watches, goes). وإذا انتهى الفعل بحرف ساكن + y نكتب ies (studies). وبعد حرف متحرك + y نضيف s فقط (plays).'},
+ 'has-have':{n:'have أم has',c:'مع he / she / it أو اسم مفرد نقول has: She has a car. ومع I / you / we / they نقول have. ولا توجد كلمة haves.'},
+ 'freq-pos':{n:'مكان always و never',c:'كلمات التكرار تأتي قبل الفعل العادي (I always drink tea)، وبعد am / is / are (She is always late).'},
+ 'pres-ing':{n:'ing- مع العادة',c:'«أعمل» بالعربية تصلح للعادة وللآن. في الإنجليزية العادة بالفعل البسيط: I work every day. أما I am working فتعني «أعمل الآن».'},
+ 'verb-first':{n:'الفعل قبل الفاعل',c:'العربية تبدأ كثيرًا بالفعل: «تعمل أختي». الجملة الإنجليزية تبدأ بالفاعل: My sister works.'},
  'spelling':{n:'الإملاء',c:'راجع كتابة الكلمة حرفًا حرفًا.'},
  'other':{n:'أخطاء أخرى',c:'قارن جملتك بالجملة الصحيحة كلمة بكلمة.'}
 };
@@ -2139,6 +2402,237 @@ const TEST5=[
  {t:'free',scene:TESTROOM5,ar:'صف صورة المكتب في 4 جمل: ماذا يوجد فيه، وماذا لا يوجد؟ استخدم There is و There are، وجملة نفي واحدة على الأقل.',task:"Describe the office picture in 4 sentences: what is there and what isn't there. Use there is, there are and at least one negative. The picture: an office with two windows, a long desk with two laptops on it, three chairs, one plant, a clock on the wall, and a small empty table with no printer.",extra:"ok is true only if there are at least 4 sentences, there is/there are agree with the noun after them (is + singular or uncountable, are + plural), plural nouns have -s after numbers, there is at least one correct negative (there isn't / there aren't any / there is no), and no sentence uses have or it instead of there to say something exists.",local:a=>localThere(a,true,4),model:"There^fx are^v two_windows^s in^prep the office. There^fx is^v a_long_desk^s with^prep two_laptops^s. There^fx are^v three_chairs^s and a_plant^s. There^fx is^v +n't^adv a_printer^s.",k:'كتابة'}
 ];
 
+/* ============ LESSON 6 DATA ============ */
+const STEPS6=['الهدف','الفكرة','بالصور','القاعدة','الكتابة والنطق','كم مرة؟','أمثلة','أخطاء شائعة','تمارين','محادثة','تذكّر','تدريب إضافي','اختبار'];
+const WARM6=[FIX5[1],MC5[5],FIX4[0],MC3[2],{t:'mc',q:'I ___ with you.',o:['am agree','agree','is agree'],a:1,tag:'be-plus-verb',why:'agree فعل عادي، فلا يحتاج am.'}],WARM6U=['there','there','poss','articles','be'];
+const CONJ6=[['أنا','أعمل','I',0],['أنتَ / أنتِ / أنتم','تعمل / تعملين / تعملون','You',0],['هو','يعمل','He',1],['هي','تعمل','She',1],['هو / هي (لشيء)','يعمل / تعمل','It',1],['نحن','نعمل','We',0],['هم / هنّ','يعملون / يعملن','They',0]];
+const TX6=[
+ {ar:'تعمل أختي في مستشفى.',s:'أختي',v:'تعمل',r:'في مستشفى',who:'she',vb:'works',en:'My_sister^s work^v +s^sx in^prep a hospital.'},
+ {ar:'يشرب والداي الشاي.',s:'والداي',v:'يشربان',r:'الشاي',who:'they',vb:'drink',en:'My_parents^s drink^v tea^o.'},
+ {ar:'يفتح المكتب الساعة التاسعة.',s:'المكتب',v:'يفتح',r:'الساعة التاسعة',who:'it',vb:'opens',en:'The_office^s open^v +s^sx at^prep nine.'},
+ {ar:'أعمل من البيت.',s:'أنا',v:'أعمل',r:'من البيت',who:'I',vb:'work',en:'I^s work^v from^prep home.'},
+ {ar:'يدرس أخي كل ليلة.',s:'أخي',v:'يدرس',r:'كل ليلة',who:'he',vb:'studies',en:'My_brother^s stud^v +ies^sx every_night^adv.'},
+ {ar:'أبوي يشتغل بالبنك.',s:'أبوي',v:'يشتغل',r:'بالبنك',who:'he',vb:'works',en:'My_father^s work^v +s^sx in^prep a bank.'}
+];
+const USE6=[['عادة أو روتين','I^s drink^v coffee^o every_morning^adv.','أشرب القهوة كل صباح.'],['وضع دائم أو حقيقة','She^s live^v +s^sx in^prep Basra. The_sun^s rise^v +s^sx in^prep the east.','تسكن في البصرة. الشمس تشرق من الشرق.'],['موعد ثابت','The_bus^s leave^v +s^sx at^prep 7:30.','تغادر الحافلة الساعة 7:30.']];
+const SUBJ6=[
+ {k:'I',t:0,f:[YOU],n:'I ← الفعل كما هو.'},
+ {k:'You',t:0,f:[{shirt:'#9333ea',skin:'#c98d68'}],n:'You ← بلا s، حتى لو كان المخاطَب شخصًا واحدًا.'},
+ {k:'He',t:1,f:[ADAM],n:'He = واحد غائب ← أضف s.'},
+ {k:'She',t:1,f:[LINA],n:'She = واحدة غائبة ← أضف s.'},
+ {k:'We',t:0,f:[YOU,LINA],n:'We ← الفعل كما هو.'},
+ {k:'They',t:0,f:[ADAM,KARIM],n:'They ← الفعل كما هو.'},
+ {k:'Sara',t:1,f:[HUDA],n:'Sara = she ← أضف s.'},
+ {k:'My parents',t:0,f:[KARIM,MONA],n:'My parents = they ← بلا s. الـ s في parents للجمع.'}
+];
+const ROUT6=[
+ {t:'6:30',i:'sun',a:'الاستيقاظ',v:'wake',r:'up^adv at^prep 6:30.'},
+ {t:'7:00',i:'cup',a:'الفطور',v:'have',r:'breakfast^o.'},
+ {t:'7:30',i:'bus',a:'إلى العمل',v:'go',r:'to^prep work by^prep bus.'},
+ {t:'8:00',i:'lap',a:'بداية العمل',v:'start',r:'work^o at^prep 8:00.'},
+ {t:'12:30',i:'food',a:'الغداء',v:'eat',r:'lunch^o.'},
+ {t:'4:00',i:'clock',a:'نهاية العمل',v:'finish',r:'work^o at^prep 4:00.'},
+ {t:'6:00',i:'book',a:'الدراسة',v:'study',r:'English^o.'},
+ {t:'8:30',i:'tv',a:'التلفاز',v:'watch',r:'TV^o.'},
+ {t:'11:00',i:'moon',a:'النوم',v:'go',r:'to^prep bed at^prep 11:00.'}
+];
+const vm6=(v,t)=>!t?v+'^v':v==='have'?'has^v':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'^v +ies^sx':s3(v)===v+'es'?v+'^v +es^sx':v+'^v +s^sx';
+const rtSent=(S,R)=>`${S.k.replace(/ /g,'_')}^s ${vm6(R.v,S.t)} ${R.r}`;
+const PATS6=[
+ {n:'بلا s',f:[['I / You / We / They','s'],['work','v'],['الباقي','']],ex:'We^s work^v in^prep an IT company.',ar:'الفعل كما تجده في القاموس.'},
+ {n:'مع s',f:[['He / She / It','s'],['works','v'],['الباقي','']],ex:'He^s work^v +s^sx in^prep a bank.',ar:'واحد غائب ← s.'},
+ {n:'اسم مفرد',f:[['Sara / My brother / The app','s'],['works','v']],ex:'The_app^s work^v +s^sx well^adv.',ar:'أي اسم يمكن أن نضع مكانه he أو she أو it.'},
+ {n:'اسم جمع',f:[['My parents / The students','s'],['work','v']],ex:'My_parents^s work^v in^prep Mosul.',ar:'أي اسم يمكن أن نضع مكانه they.'}
+];
+const SORT6A=[
+ ['My father',1,'My father = he.','My father # in a bank.'],['My parents',0,'My parents = they، والـ s هنا للجمع.','My parents # in a bank.'],['Sara',1,'Sara = she.','Sara # from home.'],['Sara and Ali',0,'شخصان = they.','Sara and Ali # together.'],
+ ['I',0,'I بلا s دائمًا.','I # in IT.'],['You',0,'You بلا s، حتى لواحد.','You # hard.'],['The printer',1,'The printer = it.','The printer # well.'],['People',0,'People تعني «ناس»، وهي جمع = they.','People # hard here.'],
+ ['Everyone',1,'Everyone = «كل واحد»، وهي مفرد.','Everyone # hard here.'],['We',0,'We بلا s.','We # together.'],['The students',0,'جمع = they.','The students # hard.'],['My boss',1,'My boss = he أو she. الـ s هنا جزء من الكلمة.','My boss # late.']
+];
+const BINS6A=[['work^v','I · you · we · they'],['work^v +s^sx','he · she · it']];
+const TWO6=[['طالب واحد','The_student^s work^v +s^sx hard^adv.','الطالب يعمل بجد.'],['أكثر من طالب','The_students^s work^v hard^adv.','الطلاب يعملون بجد.'],['خطأ: s مرتين','','The students works hard.']];
+const BV6=[['am + اسم أو صفة','I^s am^v a teacher. I^s am^v busy^adj.','أنا معلّم. أنا مشغول.'],['فعل عادي وحده','I^s teach^v English^o.','أنا أدرّس الإنجليزية.'],['خطأ: فعلان معًا','','I am teach English.']];
+const SPELL6=[['أغلب الأفعال: أضف s','work → works · live → lives · code → codes'],['بعد s و sh و ch و x و o: أضف es','watch → watches · finish → finishes · fix → fixes · go → goes · do → does'],['قبل y حرف ساكن: احذف y واكتب ies','study → studies · try → tries · carry → carries'],['قبل y حرف متحرك: أضف s فقط','play → plays · buy → buys · pray → prays'],['شاذ واحد','have → has']];
+const sp6=(v,ok,why)=>[v,ok,why,b=>'She '+[v+'s',v+'es',v.replace(/y$/,'')+'ies'][b]];
+const SORT6B=[sp6('work',0,'لا شيء خاص في آخر work ← s.'),sp6('play',0,'قبل y حرف متحرك (a) ← s فقط.'),sp6('code',0,'code تنتهي بـ e ← s فقط.'),sp6('buy',0,'قبل y حرف متحرك (u) ← s فقط.'),sp6('watch',1,'بعد ch ← es.'),sp6('fix',1,'بعد x ← es.'),sp6('go',1,'بعد o ← es.'),sp6('finish',1,'بعد sh ← es.'),sp6('miss',1,'بعد ss ← es.'),sp6('study',2,'قبل y حرف ساكن (d) ← ies.'),sp6('try',2,'قبل y حرف ساكن (r) ← ies.'),sp6('carry',2,'قبل y حرف ساكن (r) ← ies.')];
+const BINS6B=[['work^v +s^sx','أضف s'],['watch^v +es^sx','أضف es'],['stud^v +ies^sx','احذف y واكتب ies']];
+const PRON6=[['/s/ مثل «س»','بعد p و t و k و f',['works','likes','gets','stops']],['/z/ مثل «ز»','بعد أغلب الأصوات الأخرى',['plays','lives','goes','reads']],['/ɪz/ مقطع كامل «إز»','بعد s و z و sh و ch و x',['watches','fixes','uses','finishes']]];
+const FREQ6=[['always','دائمًا',100],['usually','عادةً',80],['often','كثيرًا ما',60],['sometimes','أحيانًا',40],['rarely','نادرًا',12],['never','أبدًا (لا)',0]];
+const FREQ6A={always:['عمر يشرب الشاي دائمًا.','عمر متأخر دائمًا.'],usually:['عمر يشرب الشاي عادةً.','عمر متأخر عادةً.'],often:['عمر كثيرًا ما يشرب الشاي.','عمر كثيرًا ما يتأخر.'],sometimes:['عمر يشرب الشاي أحيانًا.','عمر متأخر أحيانًا.'],rarely:['عمر نادرًا ما يشرب الشاي.','عمر نادرًا ما يتأخر.'],never:['عمر لا يشرب الشاي أبدًا.','عمر لا يتأخر أبدًا.']};
+const POS6=[['قبل الفعل العادي','I^s always^adv drink^v tea^o.','أشرب الشاي دائمًا.'],['بعد am / is / are','She^s is^v always^adv late^adj.','هي متأخرة دائمًا.'],['كلمة الوقت في الآخر','I^s drink^v tea^o every_day^adv.','أشرب الشاي كل يوم.']];
+const SLOT6=[
+ {adv:'always',w:['I^s','drink^v','tea^o','in_the_morning'],p:1,ar:'أشرب الشاي دائمًا في الصباح.',why:'always قبل الفعل drink.',hint:'أين الفعل العادي؟ always تأتي قبله مباشرة.'},
+ {adv:'never',w:['My_father^s','watch^v +es^sx','TV^o'],p:1,ar:'أبي لا يشاهد التلفاز أبدًا.',why:'never قبل الفعل، والـ s تبقى: never watches.',hint:'never تأتي قبل الفعل العادي مباشرة.'},
+ {adv:'always',w:['She^s','is^v','late^adj'],p:2,ar:'هي متأخرة دائمًا.',why:'مع is تأتي always بعدها.',hint:'الفعل هنا is. مع am / is / are تأتي always بعد الفعل.'},
+ {adv:'never',w:['They^s','are^v','at_home'],p:2,ar:'هم ليسوا في البيت أبدًا.',why:'مع are تأتي never بعدها.',hint:'الفعل هنا are، فتأتي never بعده.'},
+ {adv:'always',w:['The_bank^s','close^v +s^sx','at_two'],p:1,ar:'يغلق المصرف دائمًا الساعة الثانية.',why:'always قبل الفعل closes.',hint:'ابحث عن الفعل العادي closes، وضع always قبله.'},
+ {adv:'never',w:['I^s','eat^v','breakfast^o','at_work'],p:1,ar:'لا آكل الفطور في العمل أبدًا.',why:'never قبل الفعل eat.',hint:'never تأتي قبل الفعل العادي مباشرة.'}
+];
+const TIME6=[['every day','كل يوم'],['every morning','كل صباح'],['on Fridays','أيام الجمعة'],['in the evening','في المساء'],['at night','في الليل'],['once a week','مرة في الأسبوع'],['twice a day','مرتين في اليوم'],['after work','بعد العمل']];
+const CTX6=[
+ {h:'البيت والعائلة',l:[['I^s wake^v up^adv at^prep six.','أستيقظ الساعة السادسة.'],['My_mother^s make^v +s^sx breakfast^o every_day^adv.','تُعدّ أمي الفطور كل يوم.'],['My_parents^s drink^v tea^o after^prep lunch.','يشرب والداي الشاي بعد الغداء.'],['My_brother^s always^adv wash^v +es^sx the_dishes^o.','أخي يغسل الصحون دائمًا.'],['We^s eat^v dinner^o together^adv.','نتناول العشاء معًا.'],['My_sister^s play^v +s^sx with^prep the cat.','تلعب أختي مع القطة.'],['The_baby^s sleep^v +s^sx a lot.','ينام الطفل كثيرًا.'],['My_grandparents^s live^v near^prep us.','يسكن جدّي وجدّتي قربنا.']]},
+ {h:'العمل والتقنية',l:[['Omar^s write^v +s^sx code^o every_day^adv.','يكتب عمر الكود كل يوم.'],['She^s fix^v +es^sx bugs^o.','هي تصلح الأخطاء البرمجية.'],['I^s work^v from^prep home on^prep Mondays.','أعمل من البيت أيام الاثنين.'],['We^s have^v a_meeting^o at^prep nine.','لدينا اجتماع الساعة التاسعة.'],['The_app^s need^v +s^sx an_update^o.','يحتاج التطبيق إلى تحديث.'],['My_manager^s never^adv send^v +s^sx emails^o at^prep night.','مديري لا يرسل رسائل في الليل أبدًا.'],['They^s use^v AI_tools^o at^prep work.','يستخدمون أدوات الذكاء الاصطناعي في العمل.'],['He^s usually^adv test^v +s^sx the_code^o on^prep Thursdays.','يختبر الكود عادةً أيام الخميس.']]},
+ {h:'الدراسة',l:[['Sara^s stud^v +ies^sx computer_science^o.','تدرس سارة علوم الحاسوب.'],['The_students^s study^v in^prep the library.','يدرس الطلاب في المكتبة.'],['Our_teacher^s speak^v +s^sx slowly^adv.','يتكلم معلّمنا ببطء.'],['I^s read^v English_articles^o at^prep night.','أقرأ مقالات إنجليزية في الليل.'],['He^s often^adv ask^v +s^sx questions^o.','كثيرًا ما يسأل أسئلة.'],['The_lecture^s start^v +s^sx at^prep ten.','تبدأ المحاضرة الساعة العاشرة.'],['We^s learn^v new_words^o every_day^adv.','نتعلم كلمات جديدة كل يوم.'],['My_friend^s teach^v +es^sx math^o.','صديقي يدرّس الرياضيات.']]},
+ {h:'المدينة والحقائق',l:[['The_sun^s rise^v +s^sx in^prep the east.','تشرق الشمس من الشرق.'],['Water^s boil^v +s^sx at^prep 100 degrees.','يغلي الماء عند 100 درجة.'],['The_bus^s leave^v +s^sx at^prep 7:30.','تغادر الحافلة الساعة 7:30.'],['The_shops^s open^v at^prep nine.','تفتح المحلات الساعة التاسعة.'],['The_bank^s close^v +s^sx at^prep two.','يغلق المصرف الساعة الثانية.'],['It^s rain^v +s^sx a lot in^prep winter.','تمطر كثيرًا في الشتاء.'],['Many_people^s walk^v in^prep the park on^prep Fridays.','يمشي ناس كثيرون في الحديقة أيام الجمعة.'],['Baghdad^s has^v many_bridges^o.','في بغداد جسور كثيرة.']]}
+];
+const LR6=[
+ {t:'She works in a bank.',syl:[['She',1],['works',2],['in',0],['a',0],['bank',2]],tip:'works تنتهي بصوتين متتاليين /ks/. لا تحذف الـ s، ولا تضع حركة بين الصوتين.'},
+ {t:'He watches the news every night.',syl:[['He',0],['watch',2],['es',0],['the',0],['news',2],['ev',1],['ery',0],['night',2]],tip:'watches مقطعان: WATCH-iz. بعد ch و sh و s و x تصير es مقطعًا كاملًا.'},
+ {t:'My father always drinks tea.',syl:[['My',0],['fa',2],['ther',0],['al',2],['ways',0],['drinks',1],['tea',2]],tip:'اسمع /ks/ في آخر drinks. و always نبرها في أولها: AL-ways.'},
+ {t:'They usually go to work by bus.',syl:[['They',0],['u',2],['sually',0],['go',1],['to',0],['work',2],['by',0],['bus',2]],tip:'usually: /ˈjuːʒuəli/، والحرف s فيها مثل الجيم الشامية. و to خفيفة وسريعة.'}
+];
+const ERRS6=[
+ {bad:'She work in a bank.',good:'She^s work^v +s^sx in^prep a bank.',why:'She واحدة غائبة ← works. هذا أكثر خطأ في هذا الدرس، حتى عند المتقدمين.'},
+ {bad:'I am work in a company.',good:'I^s work^v in^prep a company.',why:'«أنا أعمل» = I work. الفعل العادي لا يحتاج am.'},
+ {bad:'My brother he works in Dubai.',good:'My_brother^s work^v +s^sx in^prep Dubai.',why:'«أخي هو يعمل»: في الإنجليزية نذكر الفاعل مرة واحدة.'},
+ {bad:'My parents lives in Basra.',good:'My_parents^s live^v in^prep Basra.',why:'My parents = they ← live. الـ s في parents للجمع.'},
+ {bad:'He have two children.',good:'He^s has^v two_children^o.',why:'have مع he / she / it تصير has.'},
+ {bad:'She watchs TV and studys English.',good:'She^s watch^v +es^sx TV^o and stud^v +ies^sx English^o.',why:'بعد ch نضيف es: watches. وبعد حرف ساكن + y نكتب ies: studies.'},
+ {bad:'Works my sister in a hospital.',good:'My_sister^s work^v +s^sx in^prep a hospital.',why:'«تعمل أختي»: العربية تبدأ بالفعل، والإنجليزية بالفاعل.'},
+ {bad:'I go always to work by bus.',good:'I^s always^adv go^v to^prep work by^prep bus.',why:'always تأتي قبل الفعل العادي.'},
+ {bad:'He always is busy.',good:'He^s is^v always^adv busy^adj.',why:'مع am / is / are تأتي always بعدها.'},
+ {bad:'I am working every day from eight to four.',good:'I^s work^v every_day^adv from^prep eight to^prep four.',why:'هذه عادة ← I work. أما I am working فتعني «أعمل الآن».'}
+];
+const HUNT6=[
+ {t:'hunt',ar:'رسالة عن زميل جديد.',text:"Our new colleague Sami {{come=>comes::third-s::Sami = he ← comes.}} from Mosul. He {{is=>::be-plus-verb::works فعل عادي، فلا نضع is قبله: He works.}} works in the QA team. He {{have=>has::has-have::have مع he تصير has.}} two children. His children {{goes=>go::extra-s::children = they ← go بلا s.}} to school near the office. Every morning he {{watchs=>watches::third-spell::بعد ch نضيف es.}} the news on his phone."},
+ {t:'hunt',ar:'رسالة من صديق عن يومه.',text:"My day is simple. I {{wakes=>wake::extra-s::I ← wake بلا s.}} up at six. My wife {{make=>makes::third-s::My wife = she ← makes.}} coffee, and we have breakfast together. She {{studys=>studies::third-spell::حرف ساكن + y ← ies.}} at the university. I {{am=>::be-plus-verb::go فعل عادي، فلا نضع am قبله: I go.}} go to work by bus. My brother {{he=>::resumptive::My brother هو الفاعل، فلا نكرره بـ he.}} drives me home on Thursdays."}
+];
+const MC6=[
+ {t:'mc',img:P6_READ,q:'She ___ a book every night.',o:['read','reads','is read'],a:1,tag:'third-s',ot:['third-s',,'be-plus-verb'],why:'She ← reads.'},
+ {t:'mc',img:P6_TWO,q:'They ___ in an IT company.',o:['work','works','are work'],a:0,tag:'extra-s',ot:[,'extra-s','be-plus-verb'],why:'They ← work بلا s.'},
+ {t:'mc',img:P6_BUS,q:'My father ___ to work by bus.',o:['go','gos','goes'],a:2,tag:'third-s',ot:['third-s','third-spell'],why:'My father = he، وبعد o نضيف es ← goes.'},
+ {t:'mc',q:'I ___ in Baghdad.',o:['live','lives','am live'],a:0,tag:'be-plus-verb',ot:[,'extra-s','be-plus-verb'],why:'I ← live، بلا s وبلا am.'},
+ {t:'mc',q:'My sister ___ a new job.',o:['have','has','haves'],a:1,tag:'has-have',why:'My sister = she ← has.'},
+ {t:'mc',q:'The students ___ English on Sundays.',o:['study','studies','studys'],a:0,tag:'extra-s',why:'The students = they ← study.'},
+ {t:'mc',q:'The bank ___ at two.',o:['close','closes','is close'],a:1,tag:'third-s',ot:['third-s',,'be-plus-verb'],why:'The bank = it ← closes.'},
+ {t:'mc',q:'Ali ___ hard before the exam.',o:['studys','study','studies'],a:2,tag:'third-spell',ot:['third-spell','third-s'],why:'حرف ساكن + y ← studies.'},
+ {t:'mc',q:'Which sentence is correct?',o:['I drink always tea.','I always drink tea.','I always drinks tea.'],a:1,tag:'freq-pos',ot:['freq-pos',,'extra-s'],why:'always قبل الفعل، و I بلا s.'},
+ {t:'mc',q:'Which sentence is correct?',o:['She always is late.','She is always late.','She always late.'],a:1,tag:'freq-pos',ot:['freq-pos',,'drop-be'],why:'مع is تأتي always بعدها.'}
+];
+const QC6A=[
+ {t:'mc',q:'My brother ___ in Dubai.',o:['work','works','is work'],a:1,tag:'third-s',ot:['third-s',,'be-plus-verb'],why:'My brother = he ← works.'},
+ {t:'mc',q:'My brothers ___ in Dubai.',o:['work','works'],a:0,tag:'extra-s',why:'My brothers = they. الـ s على الاسم، فلا s على الفعل.'},
+ {t:'mc',q:'The app ___ an update.',o:['is need','need','needs'],a:2,tag:'third-s',ot:['be-plus-verb','third-s'],why:'The app = it ← needs.'},
+ {t:'mc',q:'I ___ English every day.',o:['am study','study','studies'],a:1,tag:'be-plus-verb',ot:['be-plus-verb',,'extra-s'],why:'I ← study، بلا am وبلا s.'}
+];
+const QC6B=[
+ {t:'mc',q:'She ___ TV at night.',o:['watchs','watches','watch'],a:1,tag:'third-spell',ot:['third-spell',,'third-s'],why:'بعد ch ← es.'},
+ {t:'mc',q:'Ali ___ to the gym on Fridays.',o:['goes','gos','go'],a:0,tag:'third-spell',ot:[,'third-spell','third-s'],why:'بعد o ← es.'},
+ {t:'mc',q:'He ___ football with his friends.',o:['plaies','play','plays'],a:2,tag:'third-spell',ot:['third-spell','third-s'],why:'قبل y حرف متحرك (a) ← s فقط.'},
+ {t:'mc',q:'Sara ___ a new phone.',o:['haves','has','have'],a:1,tag:'has-have',why:'have ← has.'}
+];
+const QC6C=[
+ {t:'mc',q:'I ___ coffee at night.',o:['drink never','never drinks','never drink'],a:2,tag:'freq-pos',ot:['freq-pos','extra-s'],why:'never قبل الفعل، و I بلا s.'},
+ {t:'mc',q:'My manager ___ busy.',o:['is usually','usually is','usually'],a:0,tag:'freq-pos',ot:[,'freq-pos','drop-be'],why:'مع is تأتي usually بعدها.'},
+ {t:'mc',q:'This is my job. I ___ in a bank.',o:['am working every day','work','am work'],a:1,tag:'pres-ing',ot:['pres-ing',,'be-plus-verb'],why:'وظيفة دائمة ← المضارع البسيط: I work.'},
+ {t:'mc',q:'He goes to the gym every ___.',o:['days','day','a day'],a:1,tag:'other',why:'بعد every يأتي المفرد ← every day.'}
+];
+const NEED6='اختر كلمة لكل فراغ.',ASK6='اسأل نفسك: من الفاعل؟ هل هو he أو she أو it؟ وكيف نكتب s هنا؟';
+const CLOZE6=[
+ {t:'cloze',need:NEED6,ask:ASK6,say:'Sara works for an IT company. She gets up at six and has breakfast with her parents. Her parents live near the office, so Sara walks to work. She is always early. In the evening, Sara and her brother study English together.',
+  parts:['Sara ',{a:'works',o:['work','works','is work'],r:'Sara = she ← works.',tag:'third-s'},' for an IT company. She ',{a:'gets',o:['get','gets'],r:'She ← gets.',tag:'third-s'},' up at six and ',{a:'has',o:['have','has','haves'],r:'الفاعل ما زال She ← has.',tag:'has-have'},' breakfast with her parents. Her parents ',{a:'live',o:['live','lives'],r:'Her parents = they ← live.',tag:'extra-s'},' near the office, so Sara ',{a:'walks',o:['walk','walks'],r:'Sara = she ← walks.',tag:'third-s'},' to work. She ',{a:'is always',o:['always is','is always','always'],r:'مع is تأتي always بعدها.',tag:'freq-pos'},' early. In the evening, Sara and her brother ',{a:'study',o:['study','studies','studys'],r:'شخصان = they ← study.',tag:'extra-s'},' English together.']},
+ {t:'cloze',need:NEED6,ask:ASK6,say:'My name is Ali and I live in Basra. I work from home three days a week. My brother studies at the university, and he goes there by bus. He never drinks coffee, but I drink three cups every day! On Fridays we watch football, and my mother makes a big lunch.',
+  parts:['My name is Ali and I ',{a:'live',o:['live','lives','am live'],r:'I ← live، بلا am.',tag:'be-plus-verb'},' in Basra. I ',{a:'work',o:['work','works','am work'],r:'I ← work، بلا am.',tag:'be-plus-verb'},' from home three days a week. My brother ',{a:'studies',o:['study','studys','studies'],r:'حرف ساكن + y ← studies.',tag:'third-spell'},' at the university, and he ',{a:'goes',o:['go','gos','goes'],r:'بعد o نضيف es ← goes.',tag:'third-spell'},' there by bus. He ',{a:'never drinks',o:['never drinks','drinks never','never drink'],r:'never قبل الفعل، والـ s تبقى.',tag:'freq-pos'},' coffee, but I ',{a:'drink',o:['drink','drinks'],r:'I ← drink.',tag:'extra-s'},' three cups every day! On Fridays we ',{a:'watch',o:['watch','watches'],r:'We ← watch.',tag:'extra-s'},' football, and my mother ',{a:'makes',o:['make','makes'],r:'My mother = she ← makes.',tag:'third-s'},' a big lunch.']}
+];
+const MATCH6=[
+ {t:'match',tag:'third-s',tip:'تذكّر: الاسم المفرد يحتاج فعلًا فيه s، والجمع بلا s.',wrong:'ليس هذا. هل الفاعل مفرد أم جمع؟ ابحث عن s في الفعل، ثم عن المعنى.',pairs:[['My sister','teaches Arabic at a school.'],['My parents','live in a small house.'],['The sun','rises in the east.'],['The shops','open at nine.'],['I','am always busy.']]},
+ {t:'match',tag:'third-s',tip:'تذكّر: كلمة العامية تتغير، لكن الجملة الإنجليزية تبدأ دائمًا بالفاعل.',wrong:'ليس هذا. ابحث عن الفاعل أولًا: من يفعل الشيء؟',pairs:[['أبوي يشتغل بالبنك.','My father works in a bank.'],['أهلي ساكنين بالبصرة.','My parents live in Basra.'],['أختي تدرس طب.','My sister studies medicine.'],['دايمًا أشرب شاي.','I always drink tea.'],['هو دايمًا يتأخر.','He is always late.']]}
+];
+const BUILD6=[
+ {t:'build',ar:'تعمل أختي في مستشفى.',w:['My','sister^s','works^v','in^prep','a','hospital'],x:['is'],xt:'be-plus-verb',end:'.',tag:'verb-first'},
+ {t:'build',ar:'أشرب القهوة دائمًا في الصباح.',w:['I^s','always^adv','drink^v','coffee^o','in^prep','the','morning'],x:['drinks'],xt:'extra-s',end:'.',tag:'freq-pos'},
+ {t:'build',ar:'يذهب أخي إلى العمل كل يوم.',w:['My','brother^s','goes^v','to^prep','work','every','day'],x:['go'],xt:'third-s',end:'.',tag:'verb-first'},
+ {t:'build',ar:'هي مشغولة دائمًا.',w:['She^s','is^v','always^adv','busy^adj'],x:['are'],xt:'agreement',end:'.',tag:'freq-pos'},
+ {t:'build',ar:'يدرس والداي الإنجليزية في المساء.',w:['My','parents^s','study^v','English^o','in^prep','the','evening'],x:['studies'],xt:'extra-s',end:'.',tag:'verb-first'}
+];
+const FIX6=[
+ {t:'fix',bad:'He work in a bank.',ok:['he works in a bank','he works at a bank'],d:'He^s work^v +s^sx in^prep a bank.',tag:'third-s'},
+ {t:'fix',bad:'I am live in Mosul.',ok:['i live in mosul'],d:'I^s live^v in^prep Mosul.',tag:'be-plus-verb'},
+ {t:'fix',bad:'My sister she teaches English.',ok:['my sister teaches english'],d:'My_sister^s teach^v +es^sx English^o.',tag:'resumptive'},
+ {t:'fix',bad:'She watchs TV every night.',ok:['she watches tv every night'],d:'She^s watch^v +es^sx TV^o every_night^adv.',tag:'third-spell'},
+ {t:'fix',bad:'My parents lives in Basra.',ok:['my parents live in basra'],d:'My_parents^s live^v in^prep Basra.',tag:'extra-s'},
+ {t:'fix',bad:'He drinks always tea.',ok:['he always drinks tea'],d:'He^s always^adv drink^v +s^sx tea^o.',tag:'freq-pos'}
+];
+const XF6=[
+ ['غيّر الفاعل إلى She:','I work from home.',['she works from home'],'She^s work^v +s^sx from^prep home.','third-s','Change the subject to "She"'],
+ ['غيّر الفاعل إلى My brother:','I study at night.',['my brother studies at night'],'My_brother^s stud^v +ies^sx at^prep night.','third-spell','Change the subject to "My brother"'],
+ ['غيّر الفاعل إلى They:','He watches TV every day.',['they watch tv every day'],'They^s watch^v TV^o every_day^adv.','extra-s','Change the subject to "They"'],
+ ['غيّر الفاعل إلى Sara:','I have a meeting at ten.',['sara has a meeting at ten','sara has a meeting at 10'],'Sara^s has^v a_meeting^o at^prep ten.','has-have','Change the subject to "Sara"'],
+ ['أضف always:','He drinks tea.',['he always drinks tea'],'He^s always^adv drink^v +s^sx tea^o.','freq-pos','Add "always"'],
+ ['أضف never:','She is late.',['she is never late'],'She^s is^v never^adv late^adj.','freq-pos','Add "never"']
+].map(x=>({t:'fix',lab:x[0],bad:x[1],ok:x[2],d:x[3],tag:x[4],task:`${x[5]}: "${x[1]}"`}));
+const LISTEN6=[
+ {t:'listen',en:'She works in a hospital.',ok:['she works in a hospital'],ar:'تعمل في مستشفى.',d:'She^s work^v +s^sx in^prep a hospital.',tag:'third-s'},
+ {t:'listen',en:'My parents work in a hospital.',ok:['my parents work in a hospital'],ar:'يعمل والداي في مستشفى.',d:'My_parents^s work^v in^prep a hospital.',note:'انتبه: هل الـ s على الاسم أم على الفعل؟',tag:'extra-s'},
+ {t:'listen',en:'He watches the news every morning.',ok:['he watches the news every morning'],ar:'يشاهد الأخبار كل صباح.',d:'He^s watch^v +es^sx the_news^o every_morning^adv.',tag:'third-spell'},
+ {t:'listen',en:'I never drink coffee at night.',ok:['i never drink coffee at night'],ar:'لا أشرب القهوة في الليل أبدًا.',d:'I^s never^adv drink^v coffee^o at^prep night.',tag:'freq-pos'},
+ {t:'listen',en:'The office opens at eight and closes at four.',ok:['the office opens at eight and closes at four','the office opens at 8 and closes at 4'],ar:'يفتح المكتب الساعة الثامنة ويغلق الرابعة.',d:'The_office^s open^v +s^sx at^prep eight and close^v +s^sx at^prep four.',note:'في الجملة فعلان، ولكل واحد منهما s.',tag:'third-s'}
+];
+const TR6=[
+ {t:'tr',ar:'أعمل في شركة برمجيات.',ok:['i work in a software company','i work at a software company','i work for a software company'],d:'I^s work^v in^prep a software company.',tag:'be-plus-verb'},
+ {t:'tr',ar:'يعمل أخي في مستشفى.',ok:['my brother works in a hospital','my brother works at a hospital'],d:'My_brother^s work^v +s^sx in^prep a hospital.',tag:'third-s'},
+ {t:'tr',ar:'يسكن والداي في أربيل.',ok:['my parents live in erbil','my parents live in arbil'],d:'My_parents^s live^v in^prep Erbil.',tag:'extra-s'},
+ {t:'tr',ar:'تدرس سارة الإنجليزية كل يوم.',ok:['sara studies english every day','sarah studies english every day','every day sara studies english','sara learns english every day'],d:'Sara^s stud^v +ies^sx English^o every_day^adv.',tag:'third-spell'},
+ {t:'tr',ar:'لديه سيارة جديدة.',ok:['he has a new car'],d:'He^s has^v a_new_car^o.',tag:'has-have'},
+ {t:'tr',ar:'نذهب إلى العمل بالحافلة.',ok:['we go to work by bus','we go to work on the bus','we take the bus to work','we take a bus to work'],d:'We^s go^v to^prep work by^prep bus.',tag:'other'},
+ {t:'tr',ar:'هي مشغولة دائمًا.',ok:['she is always busy'],d:'She^s is^v always^adv busy^adj.',tag:'freq-pos'},
+ {t:'tr',ar:'يفتح المصرف الساعة التاسعة.',ok:['the bank opens at nine','the bank opens at 9',"the bank opens at nine o'clock","the bank opens at 9 o'clock"],d:'The_bank^s open^v +s^sx at^prep nine.',tag:'verb-first'}
+];
+const TREN6=[
+ {t:'tren',en:'My father works in a bank, and my mother teaches Arabic.',model:'يعمل أبي في مصرف، وتدرّس أمي اللغة العربية.'},
+ {t:'tren',en:'He usually goes to bed at eleven.',model:'ينام عادةً الساعة الحادية عشرة.',note:'لاحظ: كلمة usually تأتي قبل الفعل في الإنجليزية.'},
+ {t:'tren',en:'The shops open at nine and never close before ten at night.',model:'تفتح المحلات الساعة التاسعة، ولا تغلق أبدًا قبل العاشرة ليلًا.'}
+];
+const EX6A=[
+ {t:'mc',q:'Water ___ at 100 degrees.',o:['boil','boils'],a:1,tag:'third-s',why:'Water = it ← boils.'},
+ {t:'mc',q:'Everyone in my team ___ English.',o:['speak','speaks'],a:1,tag:'third-s',why:'Everyone مفرد في القواعد ← speaks.'},
+ {t:'mc',q:'People ___ a lot of tea in Iraq.',o:['drink','drinks'],a:0,tag:'extra-s',why:'People جمع ← drink.'},
+ {t:'mc',q:'Sara and Ali ___ together.',o:['study','studies'],a:0,tag:'extra-s',why:'شخصان = they ← study.'},
+ {t:'mc',q:'He ___ his homework at night.',o:['do','dos','does'],a:2,tag:'third-spell',ot:['third-s','third-spell'],why:'do ← does.'},
+ {t:'mc',q:'The baby ___ at night.',o:['crys','cries','cry'],a:1,tag:'third-spell',ot:['third-spell',,'third-s'],why:'حرف ساكن + y ← cries.'}
+];
+const EX6B=[
+ {t:'fix',bad:'He have a meeting at nine.',ok:['he has a meeting at nine','he has a meeting at 9'],d:'He^s has^v a_meeting^o at^prep nine.',tag:'has-have'},
+ {t:'fix',bad:'Works my father in a school.',ok:['my father works in a school','my father works at a school'],d:'My_father^s work^v +s^sx in^prep a school.',tag:'verb-first'},
+ {t:'fix',bad:'She is always drink tea.',ok:['she always drinks tea'],d:'She^s always^adv drink^v +s^sx tea^o.',tag:'be-plus-verb'},
+ {t:'fix',bad:'I am working every day from eight to four.',ok:['i work every day from eight to four','i work from eight to four every day','every day i work from eight to four'],d:'I^s work^v every_day^adv from^prep eight to^prep four.',tag:'pres-ing'},
+ {t:'build',ar:'أبي لا يشاهد التلفاز أبدًا.',w:['My','father^s','never^adv','watches^v','TV^o'],x:['is'],xt:'be-plus-verb',end:'.',tag:'freq-pos'}
+];
+const EX6C=[
+ {t:'tr',ar:'أبوي يشتغل بالبنك. (بالعامية)',ok:['my father works in a bank','my dad works in a bank','my father works at a bank','my dad works at a bank','my father works in the bank','my dad works in the bank','my father works at the bank','my dad works at the bank'],d:'My_father^s work^v +s^sx in^prep a bank.',tag:'third-s'},
+ {t:'tr',ar:'أختي تدرس طب. (بالعامية)',ok:['my sister studies medicine'],d:'My_sister^s stud^v +ies^sx medicine^o.',tag:'third-spell'},
+ {t:'tr',ar:'دايمًا أشرب شاي الصبح. (بالعامية)',ok:['i always drink tea in the morning','i always drink tea in the mornings'],d:'I^s always^adv drink^v tea^o in^prep the morning.',tag:'freq-pos'},
+ {t:'tren',en:'She usually works from home on Thursdays.',model:'تعمل من البيت عادةً أيام الخميس.'}
+];
+const BANK6=[...MC6.map(it=>({it,lv:1})),...QC6A.map(it=>({it,lv:1})),...QC6B.map(it=>({it,lv:1})),...QC6C.map(it=>({it,lv:1})),...EX6A.map(it=>({it,lv:1})),...MATCH6.map(it=>({it,lv:1})),
+ ...BUILD6.map(it=>({it,lv:2})),...FIX6.map(it=>({it,lv:2})),...XF6.map(it=>({it,lv:2})),...LISTEN6.map(it=>({it,lv:2})),...EX6B.map(it=>({it,lv:2})),...CLOZE6.map(it=>({it,lv:2})),
+ ...TR6.map(it=>({it,lv:3})),...HUNT6.map(it=>({it,lv:3})),...TREN6.map(it=>({it,lv:3})),...EX6C.map(it=>({it,lv:3}))];
+const CONVO6=()=>[
+ {l:'Coffee time! You look tired. What time do you get up?',ar:'وقت القهوة! تبدو متعبًا. متى تستيقظ؟',cue:'أجب: أستيقظ الساعة السادسة.',o:[['I am get up at six.',0,'be-plus-verb','get up فعل عادي، فلا نضع am قبله: I get up at six.'],['I get up at six.',1],['I gets up at six.',0,'extra-s','I بلا s: I get up at six.']]},
+ {l:'Wow, that is early! How do you go to work?',ar:'هذا مبكر! كيف تذهب إلى العمل؟',cue:'أجب: أذهب عادةً بالحافلة.',o:[['I usually go by bus.',1],['I go usually by bus.',0,'freq-pos','usually تأتي قبل الفعل: I usually go by bus.'],['I usually goes by bus.',0,'extra-s','I بلا s، حتى مع usually: I usually go.']]},
+ {l:'Me too. What does your brother do?',ar:'وأنا كذلك. ماذا يعمل أخوك؟',cue:'أجب: يعمل أخي في مستشفى.',o:[['My brother he works in a hospital.',0,'resumptive','نذكر الفاعل مرة واحدة: My brother works in a hospital.'],['My brother work in a hospital.',0,'third-s','My brother = he ← works.'],['My brother works in a hospital.',1]]},
+ {l:'Nice! And your sister? Does she work too?',ar:'جميل! وأختك؟ هل تعمل أيضًا؟',cue:'أجب: لا، هي تدرس علوم الحاسوب.',o:[['No, she studies computer science.',1],['No, she studys computer science.',0,'third-spell','حرف ساكن + y ← ies: studies.'],['No, she study computer science.',0,'third-s','She ← studies.']]},
+ {l:'Cool! Is she busy?',ar:'رائع! هل هي مشغولة؟',cue:'أجب: نعم، هي مشغولة دائمًا.',o:[['Yes, she always is busy.',0,'freq-pos','مع is تأتي always بعدها: She is always busy.'],['Yes, she is always busy.',1],['Yes, she always busy.',0,'drop-be','busy صفة، فنحتاج is: She is always busy.']]},
+ {l:'Now tell me about a friend or someone in your family. What does he or she do every day? Three or four sentences, please.',ar:'والآن أخبرني عن صديق أو شخص من عائلتك: ماذا يفعل كل يوم؟ ثلاث أو أربع جمل من فضلك.',free:{task:'Describe the daily routine of a friend or family member (he or she) in 3 or 4 sentences, using the present simple.',extra:'ok is true only if there are at least 3 sentences, every verb with he/she/it or a singular noun has the correct -s form (has, goes, studies, watches), there is no am/is/are before an ordinary verb, and the subject is not repeated with a pronoun.',end:['Thanks! That is a busy day. See you after work!','شكرًا! هذا يوم مزدحم. أراك بعد العمل!'],local:a=>localPres(a,3,2,false),ph:'My brother gets up at … He … He always …'}}
+];
+const CHEAT6=[['من يأخذ s؟','he / she / it وكل اسم مفرد','She works. The office opens at nine.'],['من لا يأخذها؟','I / you / we / they وكل جمع','My parents live in Basra.'],['الكتابة','بعد s و sh و ch و x و o نضيف es، وحرف ساكن + y يصير ies','watches · goes · studies · plays'],['الشاذ','have تصير has','He has a car.'],['فعل واحد فقط','لا am / is / are قبل الفعل العادي','I work in a bank.'],['الفاعل أولًا، ومرة واحدة','ليس الفعل أولًا، ولا ضمير زائد','My brother works here.'],['always و never','قبل الفعل العادي، وبعد am / is / are','He always works. He is always busy.'],['متى؟','عادة، أو حقيقة، أو موعد ثابت','The bus leaves at 7:30.']];
+const VOC6=[['wake up','يستيقظ','I wake up at six.'],['have breakfast','يتناول الفطور','We have breakfast at seven.'],['go to work','يذهب إلى العمل','She goes to work by bus.'],['start','يبدأ','The meeting starts at nine.'],['finish','ينهي / ينتهي','He finishes work at four.'],['study','يدرس','Sara studies English.'],['watch TV','يشاهد التلفاز','My father watches TV at night.'],['go to bed','يذهب إلى النوم','I go to bed at eleven.'],['always','دائمًا','I always drink tea.'],['usually','عادةً','He usually works from home.'],['often','كثيرًا ما','We often eat together.'],['sometimes','أحيانًا','Sometimes I cook.'],['never','أبدًا (لا)','She is never late.'],['every day','كل يوم','I learn new words every day.']];
+const TEST6=[
+ {t:'mc',img:P6_COFFEE,q:'He ___ coffee every morning.',o:['drink','drinks','is drink'],a:1,tag:'third-s',ot:['third-s',,'be-plus-verb'],why:'He ← drinks.',k:'اختيار'},
+ {t:'mc',q:'My parents ___ in a small town.',o:['lives','are live','live'],a:2,tag:'extra-s',ot:['extra-s','be-plus-verb'],why:'My parents = they ← live.',k:'اختيار'},
+ {t:'mc',q:'My manager ___ three phones.',o:['has','have','haves'],a:0,tag:'has-have',why:'My manager = he أو she ← has.',k:'اختيار'},
+ {t:'mc',q:'Which sentence is correct?',o:['I go always to the gym.','I always goes to the gym.','I always go to the gym.'],a:2,tag:'freq-pos',ot:['freq-pos','extra-s'],why:'always قبل الفعل، و I بلا s.',k:'اختيار'},
+ {t:'mc',q:'She ___ to fix the bug.',o:['trys','tries','try'],a:1,tag:'third-spell',ot:['third-spell',,'third-s'],why:'حرف ساكن + y ← tries.',k:'اختيار'},
+ {t:'build',ar:'يعمل أخي من البيت.',w:['My','brother^s','works^v','from^prep','home'],x:['is'],xt:'be-plus-verb',end:'.',tag:'verb-first',k:'ترتيب'},
+ {t:'build',ar:'القطار متأخر دائمًا.',w:['The','train^s','is^v','always^adv','late^adj'],x:['are'],xt:'agreement',end:'.',tag:'freq-pos',k:'ترتيب'},
+ {t:'fix',bad:'My uncle work in a hospital.',ok:['my uncle works in a hospital','my uncle works at a hospital'],d:'My_uncle^s work^v +s^sx in^prep a hospital.',tag:'third-s',k:'تصحيح'},
+ {t:'fix',bad:'I am study English every day.',ok:['i study english every day','every day i study english'],d:'I^s study^v English^o every_day^adv.',tag:'be-plus-verb',k:'تصحيح'},
+ {t:'fix',lab:'غيّر الفاعل إلى He:',bad:'I fix computers and teach math.',ok:['he fixes computers and teaches math'],d:'He^s fix^v +es^sx computers^o and teach^v +es^sx math^o.',tag:'third-spell',task:'Change the subject to "He": "I fix computers and teach math."',k:'تصحيح'},
+ {t:'tr',ar:'تسكن أختي في البصرة.',ok:['my sister lives in basra','my sister lives in basrah'],d:'My_sister^s live^v +s^sx in^prep Basra.',tag:'third-s',k:'ترجمة'},
+ {t:'tr',ar:'نشرب الشاي دائمًا بعد الغداء.',ok:['we always drink tea after lunch'],d:'We^s always^adv drink^v tea^o after^prep lunch.',tag:'freq-pos',k:'ترجمة'},
+ {t:'free',scene:TESTDAY6,ar:'هذا يوم سارة. اكتب 4 جمل عن يومها بالمضارع البسيط: ماذا تفعل، ومتى؟ استخدم Sara و She.',task:"Look at the pictures of Sara's day and write 4 sentences about her routine in the present simple. The pictures: sunrise at 6:30 am (she wakes up), a bus at 7:30 am (she goes to work by bus), a laptop at 9:00 am (she starts work), a book at 9:00 pm (she reads or studies).",extra:'ok is true only if there are at least 4 sentences, every verb with Sara or she has the correct -s form (wakes, goes, starts, reads, studies, has), there is no am/is/are before an ordinary verb, and the meaning fits the pictures.',local:a=>localPres(a,4,3,false),model:'Sara^s wake^v +s^sx up^adv at^prep 6:30. She^s go^v +es^sx to^prep work by^prep bus at^prep 7:30. She^s start^v +s^sx work^o at^prep 9:00. In the evening, she^s read^v +s^sx a_book^o.',k:'كتابة'}
+];
+
 /* ---------- lessons registry ---------- */
 const LESSONS={
  be:{n:1,name:'الدرس 1: am / is / are',test:TEST,pool:()=>({mc:MC.concat(TEST.filter(t=>t.t==='mc')),build:BUILD.concat(TEST.filter(t=>t.t==='build')),fix:FIX.concat(TEST.filter(t=>t.t==='fix')),tr:TR.concat(TEST.filter(t=>t.t==='tr'))}),
@@ -2159,8 +2653,12 @@ const LESSONS={
   desc:'The current lesson is possessives: my/your/his/her/its/our/their before a noun (the owner decides: his for a man, her for a woman, its for things and unknown animals, their for groups), \'s for people (Sara\'s laptop, my brother\'s car) instead of "the car of my brother", plural owners (my parents\' car), Whose ...? and mine/yours/his/hers/ours/theirs without a noun, no the with possessives, its vs it\'s, their/there/they\'re, whose/who\'s, and no repeated subject (My brother is a doctor, not My brother he is). Lessons 1 to 3 are known. Ignore capital letters.'},
  there:{n:5,name:'الدرس 5: There is / There are',steps:STEPS5,convoStep:8,test:TEST5,pool:()=>({mc:MC5.concat(QC5A,QC5B,EX5A),build:BUILD5,fix:FIX5.concat(XF5),tr:TR5}),
   tintro:'<p>13 سؤالًا: 12 تُصحَّح فورًا، والأخير تصف فيه صورة مكتب: ماذا يوجد فيه، وماذا لا يوجد. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 80% على الأقل (10 من 12)، ونجاحًا في مهمة الكتابة.</p>',
-  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 6، المضارع البسيط I work / she works. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
-  desc:'The current lesson is there is / there are: There + is + a singular or uncountable noun, There + are + a plural noun (the verb agrees with the noun after it), plural -s after every number above one (twenty students, unlike Arabic), the thing first and the place last (There is a printer in the office), negatives (There isn\'t a / There aren\'t any / There is no), questions and short answers (Is there ...? Yes, there is. / No, there isn\'t.), How many ... are there?, some in positive sentences and any in negatives and questions, a/an (not the) for something new, There is to introduce something and It to refer back to it, and never have or it alone to say that something exists (not "In the office have a printer", not "It is a bank near my house"). Lessons 1 to 4 are known. Ignore capital letters.'}
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الدرس 6، المضارع البسيط I work / she works.</p><a class="btn" href="#lesson-pres">افتح الدرس 6</a>',
+  desc:'The current lesson is there is / there are: There + is + a singular or uncountable noun, There + are + a plural noun (the verb agrees with the noun after it), plural -s after every number above one (twenty students, unlike Arabic), the thing first and the place last (There is a printer in the office), negatives (There isn\'t a / There aren\'t any / There is no), questions and short answers (Is there ...? Yes, there is. / No, there isn\'t.), How many ... are there?, some in positive sentences and any in negatives and questions, a/an (not the) for something new, There is to introduce something and It to refer back to it, and never have or it alone to say that something exists (not "In the office have a printer", not "It is a bank near my house"). Lessons 1 to 4 are known. Ignore capital letters.'},
+ pres:{n:6,name:'الدرس 6: المضارع البسيط',steps:STEPS6,convoStep:9,test:TEST6,pool:()=>({mc:MC6.concat(QC6A,QC6B,QC6C,EX6A),build:BUILD6,fix:FIX6.concat(XF6),tr:TR6}),
+  tintro:'<p>13 سؤالًا: 12 تُصحَّح فورًا، والأخير تصف فيه يوم سارة من أربع صور. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 80% على الأقل (10 من 12)، ونجاحًا في مهمة الكتابة.</p>',
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 7، السؤال والنفي do / does. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
+  desc:'The current lesson is the present simple in positive sentences: the base verb with I/you/we/they and plural nouns (My parents live in Basra), verb + -s with he/she/it, singular nouns and everyone (She works. The office opens at nine.), spelling (-es after s, sh, ch, x, o: watches, goes, does; consonant + y becomes -ies: studies; vowel + y takes -s: plays), have becomes has, no am/is/are before an ordinary verb (not "I am work"), the subject before the verb (not "Works my sister"), no repeated subject (not "My brother he works"), habits, facts and timetables in the present simple (not "I am working every day"), and always/usually/often/sometimes/rarely/never before the main verb but after am/is/are (I always drink tea. She is always late.). Questions and negatives with do/does come in the next lesson, so correct them gently if they appear. Lessons 1 to 5 are known. Ignore capital letters.'}
 };
 
 /* ---------- progress state ---------- */
@@ -2234,6 +2732,28 @@ function renderAI(out,r){const parts=Array.isArray(r.parts)&&r.parts.length?r.pa
  ${r.why_ar?`<p class="lab">السبب</p><p>${esc(r.why_ar)}</p>`:''}${r.alt?`<p class="lab">طريقة أخرى</p><p class="en">${esc(r.alt)}</p>`:''}</div>`}
 function aiErr(out,e){out.hidden=false;const c=e&&e.code;out.innerHTML=`<p class="fb info">${c==='rate_limited'?'طلبات كثيرة الآن. حاول بعد دقيقة.':c==='not_granted'?'لم تُمنح صلاحية Claude لهذه الصفحة.':'تعذّر الوصول إلى Claude الآن.'}</p>`;if(c==='not_granted'){sample=null;document.body.classList.remove('ai')}}
 const BE=['am','is','are'],WH=['what','where','how','who','when','why'];
+const VB6=['work','live','study','go','get','start','finish','drink','eat','watch','play','read','write','speak','like','love','have','take','leave','open','close','teach','fix','check','meet','help','use','need','want','know','sleep','wake','cook','visit','walk','drive','code','test','send','listen','come','do','wash','miss','try','carry','buy','pray','run','arrive','talk','make','learn','call','rise','boil','rain','cost','stop','fly','cry','say','brush','relax','think','feel','give','see','begin','clean','travel','stay','agree','spend','pay','tell','ask','answer'];
+const s3=v=>v==='have'?'has':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':/(s|sh|ch|x|z|o)$/.test(v)?v+'es':v+'s';
+const S3=new Map(VB6.map(v=>[s3(v),v])),BAD3=new Map();
+VB6.forEach(v=>[v+'s',v+'es',v.replace(/y$/,'ies'),v.replace(/y$/,'yes')].forEach(x=>{if(x!==v&&!S3.has(x))BAD3.set(x,v)}));
+const FRQ=['always','usually','often','sometimes','rarely','never'];
+function diagPres(a,e){
+ const isB=w=>BE.includes(w),vb=w=>VB6.includes(w)||S3.has(w)||BAD3.has(w),root=w=>VB6.includes(w)?w:(S3.get(w)||BAD3.get(w)),cnt=(x,f)=>x.filter(f).length,PR=['he','she','it','they'];
+ const ev=e.filter(w=>VB6.includes(w)||S3.has(w));
+ if(ev.length){
+  if(cnt(a,isB)>cnt(e,isB)){
+   if(a.some((w,i)=>/ing$/.test(w)&&!e.includes(w)&&(isB(a[i-1])||isB(a[i-2]))))return 'pres-ing';
+   const E=' '+e.join(' ')+' ';if(a.some((w,i)=>isB(w)&&!E.includes(` ${w} ${a[i+1]} `)&&(vb(a[i+1])||(FRQ.includes(a[i+1])&&vb(a[i+2])))))return 'be-plus-verb'}
+  if(a[0]===e[0]&&cnt(a,w=>PR.includes(w))>cnt(e,w=>PR.includes(w))&&a.some((w,i)=>i>0&&PR.includes(w)&&!e.includes(w)&&(vb(a[i+1])||FRQ.includes(a[i+1]))))return 'resumptive';
+  if(vb(a[0])&&!vb(e[0])&&!isB(e[0])&&!WH.includes(e[0])&&root(a[0])===root(ev[0])){if(a.includes(e[0]))return 'verb-first';if(['i','he','she','it','we','they','you'].includes(e[0]))return 'drop-it'}
+  if((e.includes('has')&&!a.includes('has')&&(a.includes('have')||a.includes('haves')))||(e.includes('have')&&!a.includes('have')&&(a.includes('has')||a.includes('haves'))))return 'has-have';
+  for(const w of ev){if(a.includes(w)||w==='has'||w==='have')continue;const r=root(w);
+   if(S3.has(w)){if(a.includes(r))return 'third-s';if(a.some(x=>BAD3.get(x)===r))return 'third-spell'}
+   else if(a.some(x=>S3.get(x)===w||BAD3.get(x)===w))return 'extra-s';
+   if(a.some(x=>/ing$/.test(x)&&!e.includes(x)&&x.slice(0,3)===r.slice(0,3)))return 'pres-ing'}}
+ const nf=x=>x.filter(w=>!FRQ.includes(w)).join(' ');
+ if(e.some(w=>FRQ.includes(w)&&a.includes(w))&&nf(a)===nf(e)&&a.join(' ')!==e.join(' '))return 'freq-pos';
+ return null}
 function diag(ans,ok,hint){const n=norm(ans),a=n.split(' '),e=norm(ok[0]).split(' ');
  {const E=e.join(' '),A=a.join(' ');
   if(E.includes('they are')&&!A.includes('they are')&&(a.includes('their')||a.includes('there')))return 'homophone';
@@ -2261,6 +2781,7 @@ function diag(ans,ok,hint){const n=norm(ans),a=n.split(' '),e=norm(ok[0]).split(
    if(a.slice().sort().join()===e.slice().sort().join())return (BE.includes(e[0])||e[0]==='how')?'question-form':'there-order';
    const ms=e.filter(w=>!a.includes(w)),ex=a.filter(w=>!e.includes(w));
    if(ms.length===1&&ex.length===1&&ms[0][0]===ex[0][0])return 'spelling'}}
+ {const t6=diagPres(a,e);if(t6)return t6}
  if(/\bhave\b/.test(n)&&(/\d/.test(n)||/\byears?\b/.test(n))&&!/\bhave\b/.test(e.join(' ')))return 'age';
  const ea=e.filter(x=>BE.includes(x)),aa=a.filter(x=>BE.includes(x));
  if(ea.length&&!aa.length)return 'drop-be';
@@ -2344,6 +2865,29 @@ function localThere(ans,needNeg,minS){minS=minS||3;const ss=sents(ans),t=String(
  const ck=[[minS+' جمل على الأقل',ss.length>=minS],['There is أو There are',has],['is للمفرد، are للجمع',agree],['جمع بعد الأعداد',!pl.length],['بلا have للوجود',!have],['There في أول الجملة',!dropT],[needNeg?'جملة نفي':'جملة نفي (اختياري)',neg]];
  return {ok,tag:have?'there-have':(dropT||!has)?'drop-there':!agree?'there-agree':pl.length?'plural-s':(needNeg&&!neg)?'there-neg':'other',
   msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')+(pl.length?' · راجع الجمع: <span class="en">'+pl.map(m=>esc(m[0])).join(', ')+'</span>':'')}}
+function localPres(ans,minS,n3,needF){minS=minS||3;n3=n3||0;const t=String(ans).replace(/[’‘]/g,"'"),ss=sents(t);
+ const FQ='(?:(?:always|usually|often|sometimes|rarely|never|also)\\s+)?',V0=VB6.join('|'),V3=[...S3.keys()].join('|'),VX=[...BAD3.keys()].join('|');
+ const ONE='my (?:mother|father|mom|mum|dad|brother|sister|friend|best friend|boss|manager|wife|husband|son|daughter|colleague|uncle|aunt|cousin|teacher|grandmother|grandfather)';
+ const MANY='my (?:parents|friends|brothers|sisters|children|colleagues)|people';
+ const STOP=['i','you','we','they','he','she','it','then','and','but','people','every','after','before','first','next','finally','later','usually','always','sometimes','often','never','rarely','also','english','arabic','children','please','let','to','today','so','because','when','at','in','on','this','that','thanks','both','many','all','my','your','his','her','our','their','its','the','a','an','some','no'];
+ const third=[],extra=[],bev=[],ing=[],fq=[],sp=[];let good=0;const at=(x,re,f='gi')=>[...x.matchAll(new RegExp(re,f))],after=(x,m)=>/\band\s+$/i.test(x.slice(0,m.index));
+ const VB=VB6.filter(v=>!['open','close','clean','like','love','test','code'].includes(v)).join('|'),ADJ=['interesting','boring','amazing','relaxing','tiring','morning','evening','exciting'];
+ ss.forEach(x=>{
+  if(!/\b(does|did|can|will|doesn't|don't|didn't)\b|\bdo (you|we|they|i|not)\b/i.test(x)){
+   at(x,'\\b(he|she|it|'+ONE+')\\s+'+FQ+'('+V0+')\\b').forEach(m=>{if(!after(x,m))third.push(m[0])});
+   at(x,'\\b([A-Z][a-z]+)\\s+'+FQ+'('+V0+')\\b','g').forEach(m=>{const w=m[1].toLowerCase();if(!STOP.includes(w)&&!/s$/.test(w)&&!after(x,m))third.push(m[0])})}
+  const ex=at(x,'\\b(i|you|we|they|'+MANY+')\\s+'+FQ+'('+V3+')\\b');ex.forEach(m=>extra.push(m[0]));
+  good+=at(x,'\\b('+V3+')\\b').length-ex.length;
+  at(x,"\\b(?:am|is|are|i'm|he's|she's|it's|we're|you're|they're)\\s+"+FQ+'('+VB+'|'+V3+')\\b').forEach(m=>bev.push(m[0]));
+  if(/\b(every|always|usually|often|sometimes|never)\b/i.test(x))at(x,"\\b(?:am|is|are|i'm|he's|she's|we're|they're)\\s+"+FQ+'(\\w+ing)\\b').forEach(m=>{if(!ADJ.includes(m[1].toLowerCase()))ing.push(m[0])});
+  at(x,'\\b('+VX+')\\b').forEach(m=>sp.push(m[0]));
+  at(x,'\\b(?:'+V0+'|'+V3+')\\s+(?:always|usually|never)\\b(?!\\s+(?:'+V0+'|'+V3+'|is|are|am)\\b)').forEach(m=>fq.push(m[0]));
+  at(x,'\\b(?:always|usually|often|never)\\s+(?:am|is|are)\\b').forEach(m=>fq.push(m[0]))});
+ const hasF=new RegExp('\\b('+FRQ.join('|')+'|every)\\b','i').test(t),bad=[...third,...bev,...ing,...extra,...sp,...fq];
+ const ok=ss.length>=minS&&!bad.length&&good>=n3&&(!needF||hasF);
+ const ck=[[minS+' جمل على الأقل',ss.length>=minS],...(n3?[['فعل صحيح مع he / she'+(n3>1?' ('+n3+' على الأقل)':''),good>=n3&&!third.length]]:[]),['بلا s مع I / you / we / they',!extra.length],['بلا am / is / are قبل الفعل',!bev.length&&!ing.length],['كتابة s صحيحة',!sp.length],['always و never في مكانها',!fq.length],[needF?'كلمة تكرار':'كلمة تكرار (اختياري)',hasF]];
+ return {ok,tag:third.length?(/\bhave$/i.test(third[0])?'has-have':'third-s'):bev.length?'be-plus-verb':ing.length?'pres-ing':extra.length?(/\bhas$/i.test(extra[0])?'has-have':'extra-s'):sp.length?(/^haves$/i.test(sp[0])?'has-have':'third-spell'):fq.length?'freq-pos':good<n3?'third-s':(needF&&!hasF)?'freq-pos':'other',
+  msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')+(bad.length?' · راجع: <span class="en">'+[...new Set(bad)].map(esc).join(' / ')+'</span>':'')}}
 /* ---------- generic exercise engine ---------- */
 const blank=q=>esc(q).replace('___','<span class="blank">___</span>');
 function show(el,cls,html){el.className='fb '+cls;el.innerHTML=html}
@@ -2355,10 +2899,10 @@ function mountItem(box,it,mode,done,u){
  if(it.t==='mc'){
   box.innerHTML=`${it.img?`<div class="scene" style="max-width:320px">${it.img}</div>`:''}<p class="q en">${blank(it.q)}</p><div class="opts">${it.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
   const fb=$('.fb',box);
-  $$('.opt',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a;b.classList.add(ok?'right':'wrong');fin(ok,it.tag,it.o[i]);
+  $$('.opt',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a,tg=(it.ot&&it.ot[i])||it.tag;b.classList.add(ok?'right':'wrong');fin(ok,tg,it.o[i]);
    if(ok){$$('.opt',box).forEach(x=>x.disabled=true);show(fb,'ok','صحيح. '+esc(it.why||WHY_BE[it.o[it.a]]||''))}
-   else if(mode==='test'){$$('.opt',box).forEach(x=>x.disabled=true);$(`[data-i="${it.a}"]`,box).classList.add('right');show(fb,'bad',`<b>${TAGS[it.tag].n}.</b> ${TAGS[it.tag].c}`)}
-   else{b.disabled=true;show(fb,'bad','ليس هذا. '+TAGS[it.tag].c+' جرّب مرة أخرى.')}});
+   else if(mode==='test'){$$('.opt',box).forEach(x=>x.disabled=true);$(`[data-i="${it.a}"]`,box).classList.add('right');show(fb,'bad',`<b>${TAGS[tg].n}.</b> ${TAGS[tg].c}`)}
+   else{b.disabled=true;show(fb,'bad','ليس هذا. '+TAGS[tg].c+' جرّب مرة أخرى.')}});
  }
  else if(it.t==='match'){
   const L=it.pairs.map((p,i)=>({t:p[0],i})),R=shuffle(it.pairs.map((p,i)=>({t:p[1],i})));
@@ -2401,7 +2945,7 @@ function mountItem(box,it,mode,done,u){
  }
  else if(it.t==='cloze'){
   const B=it.parts.filter(p=>typeof p!=='string');let n=0;
-  box.innerHTML=`<div class="cloze en">${it.parts.map(p=>typeof p==='string'?esc(p).replace(/\n/g,'<br>'):`<select class="cz" data-n="${n}" aria-label="الفراغ ${++n}"><option value=""></option>${(it.opts||['a','an','the','—']).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button></div><div class="fb" aria-live="polite"></div>`;
+  box.innerHTML=`<div class="cloze en">${it.parts.map(p=>typeof p==='string'?esc(p).replace(/\n/g,'<br>'):`<select class="cz" data-n="${n}" aria-label="الفراغ ${++n}"><option value=""></option>${(p.o||it.opts||['a','an','the','—']).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button></div><div class="fb" aria-live="polite"></div>`;
   const fb=$('.fb',box),sels=$$('.cz',box);let locked=false;
   $('.chk',box).onclick=()=>{if(locked)return;if(sels.some(x=>!x.value)){show(fb,'info',it.need||'اختر لكل فراغ: a أو an أو the أو — (لا شيء).');return}
    const wrong=[];sels.forEach((x,i)=>{const ok=x.value===B[i].a;x.classList.toggle('right',ok);x.classList.toggle('wrong',!ok);if(!ok)wrong.push(i)});
@@ -2436,16 +2980,16 @@ function mountItem(box,it,mode,done,u){
   const task=it.task||(isTr?`Translate into English: "${it.ar}"`:`Correct this sentence: "${it.bad}"`),extra=`A model answer is "${plain(it.d)}". Accept other correct, natural answers.`;
   const good=()=>{done2=true;inp.disabled=true;$('.chk',box).disabled=true;rev.hidden=true;ask.hidden=true;show(fb,'ok','صحيح! '+answerHTML()+' '+spkBtn(plain(it.d)))};
   const lockTest=()=>{done2=true;inp.disabled=true;$('.chk',box).disabled=true;fb.insertAdjacentHTML('beforeend',`<br>الصحيح: ${answerHTML()}`)};
-  const check=async()=>{const ans=inp.value.trim();if(!ans||done2)return;
+  const check=async()=>{const ans=inp.value.trim();if(!ans||done2)return;let now=null;
    if(it.ok.some(o=>norm(o)===norm(ans))){const mc=capsMissing(it,ans);
-    if(mc.length){fin(false,'capitals',ans);tagged='capitals';show(fb,'bad',`<b>${TAGS.capitals.n}.</b> الكلمات صحيحة، لكن اكتب بحرف كبير: <span class="en">${mc.map(esc).join('، ')}</span>.${mode==='test'?'':' حاول مرة أخرى.'}`);if(mode==='test')lockTest();return}
+    if(mc.length){fin(false,'capitals',ans);tagged=tagged||'capitals';show(fb,'bad',`<b>${TAGS.capitals.n}.</b> الكلمات صحيحة، لكن اكتب بحرف كبير: <span class="en">${mc.map(esc).join('، ')}</span>.${mode==='test'?'':' حاول مرة أخرى.'}`);if(mode==='test')lockTest();return}
     fin(true,'',ans);good();return}
    if(isTr&&sample){show(fb,'info','لم تطابق الإجابة النموذجية. Claude يتحقق إن كانت صحيحة بصيغة أخرى…');
     try{const r=await askJSON(teacherPrompt(task,ans,extra,u));out.hidden=false;renderAI(out,r);
      if(r.ok===true){fin(true,'',ans);good();return}
-     const tg=TAGS[tagOf(r)]&&tagOf(r)!=='other'?tagOf(r):diag(ans,it.ok,it.tag);fin(false,tg,ans);tagged=tg}
+     const tg=TAGS[tagOf(r)]&&tagOf(r)!=='other'?tagOf(r):diag(ans,it.ok,it.tag);fin(false,tg,ans);tagged=tagged||tg;now=tg}
     catch(e){aiErr(out,e)}}
-   const tag=tagged||diag(ans,it.ok,it.tag);fin(false,tag,ans);tagged=tag;
+   const tag=now||diag(ans,it.ok,it.tag);fin(false,tag,ans);tagged=tagged||tag;
    show(fb,'bad',`<b>${TAGS[tag].n}.</b> ${TAGS[tag].c}${mode==='test'?'':' حاول مرة أخرى.'}`);
    if(mode==='test')lockTest();else rev.hidden=false;
    ask.hidden=!!(isTr&&out.innerHTML)};
@@ -2511,15 +3055,25 @@ function mountGen(el,u,bank){let round=0,lv=0;
   $('.genBox',el).innerHTML=`<div class="items" id="${id}" style="margin-top:12px"></div>`;msg.className='fb genMsg';msg.textContent='';let n=0,ok=0;
   list('#'+id,pick,'practice',u,r=>{n++;if(r.ok)ok++;if(n===pick.length)show(msg,ok>=6?'ok':'bad',`أجبت ${ok} من ${pick.length} من أول محاولة. `+(ok>=7?'ممتاز، جرّب مستوى أصعب.':ok>=5?'جيد، جولة أخرى بنفس المستوى ستثبّت القاعدة.':'جرّب مستوى أسهل، أو ارجع إلى خطوة «القاعدة».'))});
   $('#'+id).scrollIntoView({block:'start'})}}
-function mountSort(el,items,bins,u,tag){const miss=new Set();let sel=null;
- el.innerHTML=`<div class="bins2">${bins.map((b,i)=>`<div><button type="button" class="dbtn" data-bin="${i}"><span class="en">${g(b[0])}</span><span class="dl">${b[1]}</span></button><div class="placed" data-pl="${i}"></div></div>`).join('')}</div><div class="pool">${shuffle(items.map((_,i)=>i)).map(i=>`<button type="button" class="chip s pick" data-i="${i}">${esc(items[i][0])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;
+function mountSort(el,items,bins,u,tag,cls){const miss=new Set();let sel=null;
+ el.innerHTML=`<div class="bins2${bins.length===3?' bins3':''}">${bins.map((b,i)=>`<div><button type="button" class="dbtn" data-bin="${i}"><span class="en">${g(b[0])}</span><span class="dl">${b[1]}</span></button><div class="placed" data-pl="${i}"></div></div>`).join('')}</div><div class="pool">${shuffle(items.map((_,i)=>i)).map(i=>`<button type="button" class="chip ${cls||'s'} pick" data-i="${i}">${esc(items[i][0])}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;
  const fb=$('.fb',el);
  el.onclick=e=>{const c=e.target.closest('.pick');if(c){$$('.pick.sel',el).forEach(x=>x.classList.remove('sel'));sel=c;c.classList.add('sel');show(fb,'info',`اخترت <span class="en">${esc(items[c.dataset.i][0])}</span>. الآن اضغط الصندوق المناسب.`);return}
   const d=e.target.closest('[data-bin]');if(!d)return;if(!sel){show(fb,'info','اختر عبارة من الأسفل أولًا، ثم اضغط الصندوق.');return}
-  const it=items[sel.dataset.i],b=+d.dataset.bin,full=plain(bins[b][0])+' '+it[0];
+  const it=items[sel.dataset.i],b=+d.dataset.bin,full=typeof it[3]==='function'?it[3](b):it[3]?it[3].replace('#',plain(bins[b][0])):plain(bins[b][0])+' '+it[0];
   if(it[1]===b){sel.classList.remove('sel','pick');sel.disabled=true;$(`[data-pl="${b}"]`,el).append(sel);sel=null;const left=$$('.pick',el).length;
    show(fb,'ok',left?`صحيح: <span class="en">${esc(full)}</span>. ${esc(it[2])} بقي ${left}.`:'ممتاز! فرزت كل العبارات.');say(full)}
   else{if(!miss.has(it[0])){miss.add(it[0]);record(false,tag,full,{q:'sort'},u)}show(fb,'bad',`ليس هذا الصندوق. ${esc(it[2])}`)}}}
+function mountSlot(el,items,u,tag){let i=0;const miss=new Set();
+ el.innerHTML='<p class="hint bigh slAr"></p><div class="row" style="margin-bottom:10px"><span>أين تضع</span><span class="chip adv slAdv"></span><span>؟ اضغط + في المكان المناسب.</span></div><div class="sent slS"></div><div class="fb" aria-live="polite"></div><div class="row" style="margin-top:10px"><button type="button" class="slN">الجملة التالية</button><span class="note slC" style="margin:0"></span></div>';
+ const fb=$('.fb',el),nx=$('.slN',el),full=x=>x.w.slice(0,x.p).concat(x.adv,x.w.slice(x.p)).map(plain).join(' ')+'.';
+ const draw=done=>{const x=items[i];$('.slAr',el).textContent=x.ar;$('.slAdv',el).textContent=x.adv;$('.slC',el).textContent=`${i+1} من ${items.length}`;
+  const slot=k=>done?(k===x.p?`<span class="chip adv ${reduce?'':'pop'}">${esc(x.adv)}</span>`:''):`<button type="button" class="slotb" data-p="${k}" aria-label="ضع ${esc(x.adv)} في المكان ${k+1}">+</button>`;
+  $('.slS',el).innerHTML=slot(0)+x.w.map((w,k)=>chips(w)+slot(k+1)).join('')+'<span class="punct">.</span>';nx.disabled=!done;nx.textContent=i===items.length-1?'من البداية':'الجملة التالية'};
+ $('.slS',el).onclick=e=>{const b=e.target.closest('.slotb');if(!b||b.disabled)return;const x=items[i];
+  if(+b.dataset.p===x.p){draw(true);show(fb,'ok',`صحيح! ${esc(x.why)} ${spkBtn(full(x))}`);say(full(x))}
+  else{b.disabled=true;b.classList.add('no');if(!miss.has(i)){miss.add(i);record(false,tag,x.adv+' @'+b.dataset.p,{q:full(x)},u)}show(fb,'bad',`ليس هنا. ${esc(x.hint)}`)}};
+ nx.onclick=()=>{i=(i+1)%items.length;fb.className='fb';fb.innerHTML='';draw(false)};draw(false)}
 const CARDSETS=[];
 function mountCards(el,data){CARDSETS.push({el,data});
  el.innerHTML=data.map((v,i)=>`<div class="fc" data-i="${i}"><div class="fci" role="button" tabindex="0" aria-label="بطاقة ${esc(v[0])}، اضغط لقلبها" data-fc="1"><div class="face front"><span class="w en">${esc(v[0])}</span><span class="x en">${esc(v[2])}</span></div><div class="face back"><span class="w">${esc(v[1])}</span><span class="x en">${esc(v[2])}</span></div></div><div class="fcb">${spkBtn(v[2])}<button type="button" class="ghost" data-know="${i}">أعرفها</button></div></div>`).join('');
@@ -2756,8 +3310,57 @@ function buildThere(){const R5=$('#v-lesson-there');
  mountGen($('#th-gen'),'there',BANK5);
 }
 
+/* ---------- lesson 6 build ---------- */
+function buildPres(){const cmp=(id,d)=>{$(id).innerHTML=d.map(c=>`<div class="card"><p class="lab">${esc(c[0])}</p>${c[1]?`<p class="en" style="font-size:20px;margin:0 0 4px">${g(c[1])}</p><p class="note" style="margin:0">${esc(c[2])}</p><div>${spkBtn(plain(c[1]))}</div>`:`<p class="en strike" style="font-size:20px;margin:0">${esc(c[2])}</p>`}</div>`).join('')};
+ $('#pr-pic').innerHTML=`<svg viewBox="0 0 240 210" role="img" aria-label="عمر وأخته واقفان، وعمر يشير إلى نفسه">${person(70,200,1.6,Object.assign({pose:'self'},YOU))}${person(168,200,1.6,HUDA)}</svg><div class="bubble"><p class="who">Omar</p><div class="sent">${chips('I^s work^v.')}</div><div class="sent">${chips('She^s work^v +s^sx.')}</div>${spkBtn('I work. She works.')}</div>`;
+ warmUp('#pr-warm','#pr-warmMsg',WARM6,WARM6U);
+ $('#pr-conj').innerHTML=CONJ6.map(c=>`<div class="cj ${c[3]?'on':''}"><span><span class="note" style="margin:0">${c[0]}:</span> <b>${c[1]}</b></span><span class="sent">${chips(`${c[2]}^s work^v`+(c[3]?' +s^sx':''))}</span></div>`).join('');
+ // transformer
+ let ti=0,ts=0;const tx=()=>{const x=TX6[ti],p=reduce?'':'pop',third=['he','she','it'].includes(x.who);
+  $('#pr-tx').innerHTML=`<div class="xrow"><span class="lab">العربية</span><span class="chip" style="direction:rtl">${x.ar}</span></div>`+(ts>=1?`<div class="xrow ${p}"><span class="lab">الفاعل أولًا</span><span class="chip s" style="direction:rtl">${x.s}</span><span class="chip v" style="direction:rtl">${x.v}</span><span class="chip" style="direction:rtl">${x.r}</span></div>`:'')+(ts>=2?`<div class="xrow ${p}"><span class="lab">بالإنجليزية</span><span class="sent" style="min-height:0">${chips(x.en)}</span></div>`:'');
+  $('#pr-txNote').textContent=ts===0?'أين الفاعل؟ في العربية قد يأتي بعد الفعل، أو يختبئ داخله («أعمل» = أنا). اضغط «حوّل».':ts===1?'الإنجليزية تبدأ بالفاعل. والآن اسأل: أي ضمير يناسبه؟':`الفاعل = ${x.who} ← ${third?'أضف s':'بلا s'}: ${x.vb}.`;
+  $('#pr-txSay').dataset.say=plain(x.en);$('#pr-txGo').disabled=ts>=2};
+ $('#pr-txGo').onclick=()=>{ts=Math.min(2,ts+1);tx();if(ts===2)say(plain(TX6[ti].en))};$('#pr-txNext').onclick=()=>{ti=(ti+1)%TX6.length;ts=0;tx()};tx();
+ cmp('#pr-use',USE6);
+ // daily routine
+ let si=3;const day=()=>{const S=SUBJ6[si],two=S.f.length>1;
+  $('#pr-subj').innerHTML=SUBJ6.map((x,i)=>`<button type="button" class="sm en ${i===si?'':'ghost'}" data-sj="${i}" aria-pressed="${i===si}">${x.k}</button>`).join('');
+  $('#pr-fig').innerHTML=`<svg viewBox="0 0 130 140" aria-hidden="true">${S.f.map((o,i)=>person(two?38+i*54:65,134,two?1.05:1.25,o)).join('')}</svg><div><p class="en" style="font-size:22px;font-weight:800;margin:6px 0 0">${S.k}</p><p style="margin:0;font-size:15px">${esc(S.n)}</p></div>`;
+  $('#pr-rows').innerHTML=ROUT6.map(r=>{const t=rtSent(S,r);return `<div class="rtrow">${ico6(r.i)}<span class="tm"><b class="en">${r.t}</b><span class="note" style="margin:0">${r.a}</span></span><div class="sent">${chips(t)}</div>${spkBtn(plain(t))}</div>`}).join('');
+  if(!reduce)$$('#pr-rows .chip.v').forEach(c=>c.classList.add('pop'))};
+ $('#pr-subj').onclick=e=>{const b=e.target.closest('[data-sj]');if(!b)return;si=+b.dataset.sj;day();$(`[data-sj="${si}"]`,$('#pr-subj')).focus();say(plain(rtSent(SUBJ6[si],ROUT6[0])))};
+ $('#pr-all').innerHTML=ICON.spk+' اسمع اليوم كله';$('#pr-all').onclick=()=>sayAll(ROUT6.map(r=>plain(rtSent(SUBJ6[si],r))));day();
+ // rules, spelling, sounds
+ mountPats($('#pr-pats'),PATS6);
+ mountSort($('#pr-sortA'),SORT6A,BINS6A,'pres','third-s');
+ cmp('#pr-two',TWO6);cmp('#pr-bv',BV6);
+ list('#pr-qc1',QC6A,'practice','pres');
+ $('#pr-spell').innerHTML=SPELL6.map(c=>`<div class="card"><p class="lab">${esc(c[0])}</p>${c[1].split(' · ').map(x=>{const [a,b]=x.split(' → ');return `<p class="en" style="font-size:19px;margin:0">${esc(a)} → <b>${esc(b)}</b></p>`}).join('')}</div>`).join('');
+ mountSort($('#pr-sortB'),SORT6B,BINS6B,'pres','third-spell','v');
+ $('#pr-pron').innerHTML=PRON6.map(c=>`<div class="card"><p class="lab">${esc(c[0])}</p><p style="margin:0 0 6px">${esc(c[1])}</p>${c[2].map(w=>`<div class="line">${spkBtn(w)}<span class="en" style="font-size:19px">${w}</span></div>`).join('')}</div>`).join('');
+ list('#pr-qc2',QC6B,'practice','pres');
+ // frequency
+ let fi=0;const fr=()=>{const [w,ar]=FREQ6[fi],A=FREQ6A[w],l=[`Omar^s ${w}^adv drink^v +s^sx tea^o.`,`Omar^s is^v ${w}^adv late^adj.`];
+  $('#pr-freq').innerHTML=FREQ6.map((f,i)=>`<button type="button" class="fqb" data-f="${i}" aria-pressed="${i===fi}"><b class="en">${f[0]}</b><span class="fbar"><i style="width:${f[2]}%"></i></span><span class="arw">${f[1]}</span></button>`).join('');
+  $('#pr-freqEx').innerHTML=l.map((t,i)=>`<div class="line">${spkBtn(plain(t))}<div><span class="en">${g(t)}</span><span class="tr">${A[i]}</span></div></div>`).join('')};
+ $('#pr-freq').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fi=+b.dataset.f;fr();$(`[data-f="${fi}"]`,$('#pr-freq')).focus();say(`Omar ${FREQ6[fi][0]} drinks tea.`)};fr();
+ cmp('#pr-pos',POS6);
+ mountSlot($('#pr-slot'),SLOT6,'pres','freq-pos');
+ $('#pr-time').innerHTML=TIME6.map(t=>`<div class="card"><span class="chip adv">${t[0]}</span><span class="ar2">${t[1]}</span></div>`).join('');
+ list('#pr-qc3',QC6C,'practice','pres');
+ // examples, errors, practice
+ mountExplorer($('#pr-ex'),CTX6);mountLR($('#pr-lr'),LR6);mountErrs($('#pr-errs'),ERRS6);
+ list('#pr-hunt',HUNT6,'practice','pres');
+ list('#pr-mc',MC6,'practice','pres');list('#pr-cloze',CLOZE6,'practice','pres');list('#pr-match',MATCH6,'practice','pres');list('#pr-build',BUILD6,'practice','pres');list('#pr-fix',FIX6,'practice','pres');list('#pr-xf',XF6,'practice','pres');list('#pr-listen',LISTEN6,'practice','pres');list('#pr-tr',TR6.concat(EX6C.filter(i=>i.t==='tr')),'practice','pres');list('#pr-trar',TREN6,'practice','pres');
+ mountConvo($('#pr-convo'),CONVO6,ADAM,'pres');
+ $('#pr-look').innerHTML=LOOK6;
+ $('#pr-cheat').innerHTML=CHEAT6.map(c=>`<div class="card"><p class="lab">${c[0]}</p><p style="margin:0 0 4px">${esc(c[1])}</p><p class="en" style="margin:0">${esc(c[2])}</p></div>`).join('');
+ mountCards($('#pr-cards'),VOC6);
+ mountGen($('#pr-gen'),'pres',BANK6);
+}
+
 /* ---------- lesson navigation and tests ---------- */
-const LS={be:{step:0},intro:{step:0},articles:{step:0},poss:{step:0},there:{step:0}};
+const LS={be:{step:0},intro:{step:0},articles:{step:0},poss:{step:0},there:{step:0},pres:{step:0}};
 const lroot=l=>$('#v-lesson-'+l);
 const stepsOf=l=>(LESSONS[l]&&LESSONS[l].steps)||STEPS;
 function renderStepper(l){const r=lroot(l),seen=P.steps[l]||[],st=LS[l].step;
@@ -2918,9 +3521,9 @@ $('#resetYes').onclick=()=>{P=fresh();save();$('#resetAsk').hidden=true;restoreV
 let pendingStep=null;
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&s.dataset.say)say(s.dataset.say,+(s.dataset.rate||1));
  const a=e.target.closest('a[data-step]');if(a)pendingStep=a.dataset.step==='test'?'test':+a.dataset.step});
-const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','lesson-poss','lesson-there','progress','review'];let checkStarted=false;
+const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','lesson-poss','lesson-there','lesson-pres','progress','review'];let checkStarted=false;
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='roadmap';
- VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));
+ VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));{const t=$('.tabs a[aria-current=page]');if(t)t.scrollIntoView({block:'nearest',inline:'center'})}
  if(h==='a1-check'&&!checkStarted){checkStarted=true;startCheck()}
  if(h==='progress')renderProgress();
  if(h==='review')startReview();
@@ -2936,7 +3539,7 @@ function start(d){
  $('#keyEx').insertAdjacentHTML('afterend','<p class="note">في الدرسين 1 و2 تكون am / is / are فعلًا رئيسيًا (أحمر). عندما تساعد فعلًا آخر، مثل is working، تصبح فعلًا مساعدًا (أصفر). ستراه في A2.</p>');
  $$('[data-g]').forEach(el=>el.innerHTML=g(el.dataset.g));
  $$('.spk').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ICON.spk)});
- audioUI();buildBe();buildIntro();buildArticles();buildPoss();buildThere();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
+ audioUI();buildBe();buildIntro();buildArticles();buildPoss();buildThere();buildPres();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
   $('.stepper',r).onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(l,+b.dataset.go)};
   $('.prev',r).onclick=()=>go(l,LS[l].step-1);$('.next',r).onclick=()=>{if(LS[l].step===stepsOf(l).length-1)location.hash='progress';else go(l,LS[l].step+1)}});
  renderMeta();
