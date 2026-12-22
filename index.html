@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visual English path</title>
-<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, and the articles a, an and the, with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
+<meta name="claude:search" content="An interactive, illustrated English course for Arabic speakers that starts at CEFR level A1. Learners see a roadmap of the six CEFR levels, take a quick A1 check, and work through visual lessons on am, is and are, introducing yourself, the articles a, an and the, and possessives (my, your, 's, whose), with colour-coded sentences, animations, a question builder, a personal ID card, a comic strip, a decision tree, an error hunt, listen-and-type and an endless practice generator, drag-and-drop sentence building, translation, chat role-plays and scored quizzes. Progress, recurring mistakes and spaced review dates are tracked. Like a grammar workbook crossed with a language-learning app, in Arabic and English.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -158,6 +158,7 @@ input.en,textarea.en{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:18px}
 .ctr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ctr div{border:2px solid var(--ln);border-radius:12px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;direction:ltr;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:17px}
 .ctr b{color:var(--v-t)}
+.ctr.plain b{color:inherit;text-decoration:underline 2px}
 .ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
 .ctx .card h3{margin-top:0}
 .line{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--ln)}
@@ -310,6 +311,38 @@ pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:1
 .alr{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
 .alr .en{font-size:18px}.arr{font-weight:800;color:var(--mute)}
 @media(max-width:600px){.almap{grid-template-columns:minmax(0,1fr)}.al{width:80px;height:80px;font-size:44px}.alr{grid-template-columns:auto minmax(0,1fr)}.alr .arr{display:none}.tq{grid-template-columns:minmax(0,1fr)}}
+/* lesson 4 and stronger lessons */
+details.deep{border:2px dashed var(--ln);border-radius:16px;padding:12px 16px;margin:14px 0}
+details.deep summary{cursor:pointer;font-weight:700;min-height:32px}
+details.deep[open] summary{margin-bottom:8px}
+.qc{border-inline-start:4px solid var(--ink);padding-inline-start:14px;margin:18px 0}
+.qc h3{margin-top:0}
+.xtabs{margin-bottom:10px}
+.hunt{font-size:19px;line-height:2.3;text-align:left}
+.hw{all:unset;cursor:pointer;padding:0 4px;border-radius:6px;border-bottom:2px dotted var(--ln)}
+.hw:focus-visible{outline:3px solid var(--s)}
+.hw.sel{background:var(--hi);border-bottom-color:var(--ink)}
+.hw.ok{background:var(--ok);color:var(--okI);text-decoration:line-through}
+.hw.miss{background:var(--bad);color:var(--badI);text-decoration:underline wavy}
+.hw.extra{outline:2px dashed var(--badI)}
+.map12{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.map12 .card{padding:12px;display:grid;gap:4px;text-align:center}
+.map12 .ar2{font-size:18px;color:var(--mute)}
+.map12 .chip{justify-self:center;font-size:22px}
+.xform{display:grid;gap:10px}
+.xrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:52px}
+.xrow .lab{min-width:7em;margin:0}
+.owner{display:grid;gap:8px}
+.orow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
+.orow .sent{min-height:0;gap:6px}.orow .chip{font-size:17px}
+.order2{display:grid;gap:10px}
+.order2 .xrow{border:2px solid var(--ln);border-radius:14px;padding:8px 12px}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.cheat .card{padding:12px 14px}
+.cheat .en{font-size:18px}
+.sbins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sbins .card{text-align:center;display:grid;gap:4px}
+@media(max-width:600px){.orow{grid-template-columns:minmax(0,1fr)}.sbins{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.hgrid,.two,.idgrid{grid-template-columns:minmax(0,1fr)}.stairs{order:-1}}
 @media(max-width:600px){.doors,.mn{grid-template-columns:minmax(0,1fr)}.dbtn{flex-direction:row;justify-content:flex-start;text-align:right}.dbtn svg{width:110px;flex:none}.unit{grid-template-columns:40px minmax(0,1fr)}.unit .act{grid-column:2}.brow{grid-template-columns:minmax(0,1fr) 3em}.brow .btrack{grid-column:1/-1;grid-row:2}.ladder .rung{font-size:15px}.pic{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}.lrow{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -324,6 +357,7 @@ pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:1
    <a href="#lesson-be" data-v="lesson-be">الدرس 1</a>
    <a href="#lesson-intro" data-v="lesson-intro">الدرس 2</a>
    <a href="#lesson-articles" data-v="lesson-articles">الدرس 3</a>
+   <a href="#lesson-poss" data-v="lesson-poss">الدرس 4</a>
    <a href="#progress" data-v="progress">تقدّمي <span class="due" id="dueDot" hidden title="مراجعة مستحقة"></span></a>
   </nav>
  </div>
@@ -807,6 +841,182 @@ pre{background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:1
  </div>
 </section>
 
+<!-- ============ LESSON 4 ============ -->
+<section id="v-lesson-poss" class="view lesson" data-l="poss" hidden>
+ <div class="band board lhead">
+  <div class="in">
+   <p class="kick">المستوى A1 · الدرس 4</p>
+   <h1>لمن هذا؟ <span class="en">my · your · 's · whose</span></h1>
+   <div class="stepper" role="tablist" aria-label="أجزاء الدرس"></div>
+   <div class="pbar"><i class="lbar"></i></div>
+  </div>
+ </div>
+ <div class="band">
+  <div class="in">
+
+  <div class="step" data-s="0">
+   <div class="two">
+    <div>
+     <h2>بعد هذا الدرس ستستطيع:</h2>
+     <ul class="can">
+      <li>أن تقول لمن الشيء بسبع كلمات: <span class="en">my · your · his · her · its · our · their</span>.</li>
+      <li>أن تختار الكلمة حسب <b>المالك</b> لا حسب الشيء: <span class="en" data-g="Huda^s is^v here^adv. Her^fx car^s is^v red^adj."></span></li>
+      <li>أن تقول <span class="en" data-g="my^fx brother +'s^fx car"></span> بدل الترجمة الحرفية <span class="en strike">the car of my brother</span>.</li>
+      <li>أن تسأل وتجيب: <span class="en" data-g="Whose^q bag is^v this^s? — It^s +'s^v mine^fx."></span></li>
+      <li>ألّا تخلط بين <span class="en">its / it's</span> و<span class="en">their / there / they're</span> في الكتابة.</li>
+     </ul>
+     <p class="note">المدة: حوالي 45 دقيقة، ويمكنك تقسيمها. هذا الدرس أطول وأعمق من سابقيه: فيه شرح مفصّل، و32 مثالًا، وأكثر من 60 تمرينًا، وتدريب إضافي لا ينتهي. كلمات الملكية لها الإطار العريض نفسه الذي رأيته مع <span class="en">a / the</span>، لأنها مثلها تأتي قبل الاسم وتحدده.</p>
+    </div>
+    <figure class="pic" id="po-pic"></figure>
+   </div>
+   <h3>إحماء: من الدروس 1 و2 و3</h3>
+   <p class="note">خمسة أسئلة سريعة. الاسترجاع المختلط قبل الجديد يثبّت القديم.</p>
+   <div class="items" id="po-warm"></div>
+   <p class="fb" id="po-warmMsg" aria-live="polite"></p>
+  </div>
+
+  <div class="step" data-s="1" hidden>
+   <h2>في العربية الملكية ذيل، وفي الإنجليزية كلمة قبل الاسم</h2>
+   <p>في العربية نضيف الضمير إلى آخر الاسم فيصبح جزءًا منه: كتاب + ـي = «كتابي». في الإنجليزية لا نلصق شيئًا بالاسم. نضع كلمة مستقلة <b>قبله</b>: <span class="en">my book</span>.</p>
+   <p>اضغط «حوّل» وشاهد الضمير ينفصل عن الكلمة العربية، ثم يصبح كلمة إنجليزية قبل الاسم.</p>
+   <div class="board tf">
+    <div class="xform" id="po-tx"></div>
+    <div class="row" style="margin-top:12px"><button type="button" id="txGo">حوّل</button><button type="button" class="ghost" id="txNext">مثال آخر</button><button type="button" class="ghost spk" id="txSay" data-say="">استمع</button></div>
+    <p class="bnote" id="txNote" aria-live="polite"></p>
+   </div>
+   <h2>12 لاحقة عربية، و7 كلمات إنجليزية فقط</h2>
+   <p>العربية تفرّق بين المذكر والمؤنث والمثنى والجمع حتى في الضمير. الإنجليزية أبسط: سبع كلمات تكفي لكل الحالات.</p>
+   <div class="map12" id="po-map"></div>
+   <p class="why" style="margin-top:14px"><b>لماذا قبل الاسم؟</b> في الإنجليزية يأتي كل ما يحدد الاسم قبله: <span class="en">a car · the car · my car · Sara's car</span>. هذه كلها «محددات» تجيب عن سؤال: أيّ سيارة؟ لذلك لا تجتمع اثنتان منها: لا نقول <span class="en strike">the my car</span>.</p>
+   <details class="deep"><summary>تعمّق أكثر: ثلاث ملاحظات تميّز العربية عن الإنجليزية</summary>
+    <ul>
+     <li><b><span class="en">your</span> واحدة للجميع:</b> كتابكَ، كتابكِ، كتابكما، كتابكم، كتابكنّ، كلها <span class="en">your book</span>، والسياق يوضح المقصود.</li>
+     <li><b>الأشياء بلا مذكر ومؤنث:</b> «الشركة وموظفوها» و«الحاسوب وشاشته» كلاهما <span class="en">its</span>: <span class="en">the company and its employees · the laptop and its screen</span>.</li>
+     <li><b>الملكية تعرّف الاسم:</b> «حاسوبي» معرفة بنفسها في العربية، وكذلك <span class="en">my laptop</span> في الإنجليزية، فلا نضيف <span class="en">the</span>.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="2" hidden>
+   <h2>شيء واحد، وكلمات مختلفة</h2>
+   <p>هذه عائلة عمر. اختر شيئًا من الأزرار، وشاهد كيف تتغير كلمة الملكية حسب <b>من يتكلم</b> و<b>عمّن يتكلم</b>، مع أن المالك لم يتغير.</p>
+   <div class="scene" style="max-width:none" id="po-fam"></div>
+   <div class="row" id="po-objs" style="margin:10px 0"></div>
+   <div class="owner" id="po-own" aria-live="polite"></div>
+   <p class="why" style="margin-top:14px"><b>القاعدة في جملة:</b> الكلمة تتبع <b>المالك</b> (رجل، امرأة، شيء، جماعة) ومن يتكلم، ولا تتبع الشيء المملوك. حاسوب عمر هو <span class="en">his laptop</span> سواء كان الحاسوب كبيرًا أو صغيرًا.</p>
+  </div>
+
+  <div class="step" data-s="3" hidden>
+   <h2>من المالك؟ اختر الكلمة</h2>
+   <p>لكل ضمير فاعل كلمة ملكية تقابله. احفظهما معًا كأزواج:</p>
+   <div class="ctr plain" id="po-pron"></div>
+   <h2>القوالب</h2>
+   <div class="pats" id="po-pats"></div>
+   <h3><span class="en">its</span> أم <span class="en">it's</span>؟</h3>
+   <div class="compare">
+    <div class="card"><p class="lab">its = ـه / ـها للأشياء</p><p class="en" style="font-size:21px;margin:0" data-g="The_app^s is^v new^adj. Its^fx design^s is^v clean^adj."></p></div>
+    <div class="card"><p class="lab">it's = it is</p><p class="en" style="font-size:21px;margin:0" data-g="It^s +'s^v a great app."></p></div>
+    <div class="card"><p class="lab">اختبار سريع</p><p style="margin:0">ضع <span class="en">it is</span> مكانها. إذا صحّت الجملة فاكتب <span class="en">it's</span>، وإذا لم تصح فاكتب <span class="en">its</span>.</p></div>
+   </div>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على ما شرحناه للتو.</p><div class="items" id="po-qc1"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: الحيوانات الأليفة، وأجزاء الجسم</summary>
+    <ul>
+     <li><b>الحيوان الأليف المعروف:</b> أهل اللغة يقولون غالبًا <span class="en">his</span> أو <span class="en">her</span> لحيوانهم: <span class="en">Max is our dog. His ball is red.</span> أما الحيوان غير المعروف فـ <span class="en">its</span>.</li>
+     <li><b>أجزاء الجسم والأشياء الشخصية:</b> العربية تقول «ارفع اليد» و«الرأس يؤلمني». الإنجليزية تستخدم الملكية: <span class="en">Raise your hand. My head hurts.</span></li>
+     <li><b><span class="en">your</span> في الفصل والاجتماع:</b> المعلم يقول للجميع <span class="en">Open your books</span>، والمدير يقول للفريق <span class="en">Send me your reports</span>.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="4" hidden>
+   <h2>اسم المالك + <span class="en">'s</span></h2>
+   <p>عندما يكون المالك اسم شخص، نضيف <span class="en">'s</span> إلى اسمه، ثم نذكر الشيء. انتبه: الترتيب معكوس عن العربية.</p>
+   <div class="order2">
+    <div class="xrow"><span class="lab">العربية</span><span class="chip">سيارة</span><span class="plus">←</span><span class="chip fx">أخي</span><span class="note" style="margin:0">الشيء ثم المالك</span></div>
+    <div class="xrow"><span class="lab">الإنجليزية</span><span class="sent" style="min-height:0"><span class="chip fx">my brother's</span><span class="plus">→</span><span class="chip">car</span></span><span class="note" style="margin:0">المالك ثم الشيء</span></div>
+   </div>
+   <p style="margin-top:12px"><b>متى <span class="en">'s</span> ومتى <span class="en">of</span>؟</b> مع الأشخاص والحيوانات استخدم <span class="en">'s</span>: <span class="en">Sara's phone · the dog's ball</span>. مع الأشياء استخدم غالبًا <span class="en">of</span>: <span class="en">the end of the meeting · the name of the app</span>.</p>
+   <p><b>المالك جمع ينتهي بـ s:</b> نضع الفاصلة العلوية فقط: <span class="en">my parents' car · the students' books</span>.</p>
+   <h3>ثلاثة أصوات لـ <span class="en">'s</span></h3>
+   <div class="sbins" id="po-sb"></div>
+   <h2>لمن هذا؟ <span class="en">Whose ...?</span></h2>
+   <p>للسؤال عن المالك نبدأ بـ <span class="en g q">Whose</span> ومعها الاسم مباشرة. وفي الجواب، إذا لم يأتِ اسم بعد كلمة الملكية نستخدم الشكل المستقل: <span class="en">mine · yours · his · hers · ours · theirs</span>.</p>
+   <div class="ctr plain" id="po-mine"></div>
+   <div class="card" style="margin-top:12px" id="po-whose"></div>
+   <div class="qc"><h3>تحقق من فهمك</h3><p class="note">أربعة أسئلة على <span class="en">'s</span> و <span class="en">whose</span>.</p><div class="items" id="po-qc2"></div></div>
+   <details class="deep"><summary>تعمّق أكثر: whose أم who's، وجمع المالكين</summary>
+    <ul>
+     <li><span class="en">whose</span> = لمن، و<span class="en">who's</span> = <span class="en">who is</span>. لهما الصوت نفسه، فانتبه في الكتابة.</li>
+     <li>الجمع غير المنتظم يأخذ <span class="en">'s</span> كاملة: <span class="en">the children's room · the people's choice</span>.</li>
+     <li>مع الأشياء يصح أحيانًا الشكلان: <span class="en">the company's name</span> و<span class="en">the name of the company</span>. أما مع الأشخاص فـ <span class="en">of</span> تبدو غريبة: <span class="en strike">the car of Sara</span>.</li>
+    </ul>
+   </details>
+  </div>
+
+  <div class="step" data-s="5" hidden>
+   <h2>32 مثالًا من حياتك</h2>
+   <p>اختر مجالًا، واضغط زر الصوت لتسمع كل جملة، أو «اسمع الكل». لاحظ الإطار العريض حول كلمة الملكية.</p>
+   <div id="po-ex"></div>
+   <h2>اسمع، ثم قلها بصوتك</h2>
+   <p class="note"><span class="mics">عند الضغط على «قلها» يحوّل المتصفح كلامك إلى نص، ونقارن الكلمات فقط. هذا لا يقيس جودة النطق أو اللكنة.</span><span class="nomic">التعرّف على الكلام غير متاح هنا. اسمع الجملة، ثم اقرأها بصوت عالٍ 3 مرات، وسجّل نفسك بهاتفك وقارن بالتسجيل.</span></p>
+   <div class="lr" id="po-lr"></div>
+  </div>
+
+  <div class="step" data-s="6" hidden>
+   <h2>عشرة أخطاء يقع فيها العرب مع الملكية</h2>
+   <p>اقرأ الجملة الخاطئة وحاول أن تجد الخطأ بنفسك أولًا، ثم اكشف التصحيح.</p>
+   <div class="errs" id="po-errs"></div>
+   <h2>صيد الأخطاء</h2>
+   <p>الآن ابحث عن الأخطاء بنفسك داخل رسائل حقيقية.</p>
+   <div class="items" id="po-hunt"></div>
+  </div>
+
+  <div class="step" data-s="7" hidden>
+   <h2>تمارين</h2>
+   <p>لن ترى الإجابة قبل أن تحاول. التمارين مرتبة من الأسهل إلى الأصعب.</p>
+   <h3>اختر الكلمة</h3><div class="items" id="po-mc"></div>
+   <h3>صِل الترجمة الحرفية بالإنجليزية الطبيعية</h3><p class="note">اضغط العبارة في العمود الأول، ثم اضغط مقابلها.</p><div class="items" id="po-match"></div>
+   <h3>رتّب الجملة</h3><p class="note">في كل جملة كلمة زائدة.</p><div class="items" id="po-build"></div>
+   <h3>صحّح الخطأ</h3><div class="items" id="po-fix"></div>
+   <h3>أعد الكتابة بـ <span class="en">'s</span></h3><div class="items" id="po-xf"></div>
+   <h3>اسمع واكتب</h3><p class="note">تمرين للأذن: كلمات مثل their و there و they're لها الصوت نفسه، والمعنى وحده يحدد الكتابة.</p><div class="items" id="po-listen"></div>
+   <h3>ترجم إلى الإنجليزية</h3><div class="items" id="po-tr"></div>
+   <h3>ترجم إلى العربية</h3><div class="items" id="po-trar"></div>
+  </div>
+
+  <div class="step" data-s="8" hidden>
+   <h2>أغراض بعد الاجتماع</h2>
+   <p>بعد الاجتماع بقيت أغراض في الغرفة، ولينا تسأل لمن كل شيء. أجب، ثم اسألها أنت، وفي النهاية صف مكتبك.</p>
+   <div id="po-convo"></div>
+  </div>
+
+  <div class="step" data-s="9" hidden>
+   <h2>صورة تتذكرها: ذيل وقبعة</h2>
+   <div class="scene" style="max-width:640px" id="po-hat"></div>
+   <p class="why"><b>احفظها هكذا:</b> في العربية الملكية <b>ذيل</b> في آخر الكلمة (كتابي)، وفي الإنجليزية <b>قبعة</b> فوق رأسها (my book).</p>
+   <h2>ملخص القواعد</h2>
+   <div class="cheat" id="po-cheat"></div>
+   <h2>بطاقات الكلمات</h2>
+   <p>اضغط البطاقة لتقلبها. عندما تتذكر المعنى دون قلبها، اضغط «أعرفها».</p>
+   <div class="cards" id="po-cards"></div>
+  </div>
+
+  <div class="step" data-s="10" hidden>
+   <h2>تدريب إضافي لا ينتهي</h2>
+   <p>كل جولة تختار 8 أسئلة عشوائية من بنك الدرس كله. اختر المستوى، وكرّر حتى تجيب 7 من 8 من أول محاولة.</p>
+   <div id="po-gen"></div>
+  </div>
+
+  <div class="step" data-s="11" hidden>
+   <h2>اختبار الاسترجاع</h2>
+   <div class="testArea"></div>
+  </div>
+
+  <div class="nav"><button type="button" class="ghost prev">السابق</button><button type="button" class="next">التالي</button></div>
+  </div>
+ </div>
+</section>
+
 <!-- ============ PROGRESS ============ -->
 <section id="v-progress" class="view" hidden>
  <div class="band">
@@ -930,6 +1140,34 @@ ${laptop(120,140,2.6)}<path d="${star(120,90)}" fill="#ffd34d" stroke="#15171c"/
 <rect x="196" y="92" width="28" height="48" rx="5" fill="#15171c"/><rect x="199" y="97" width="22" height="36" rx="2" fill="#3b4252"/>
 <path d="M248 112 h24 l-3 28 h-18z" fill="#fff"/><path d="M272 118 q9 4 0 12" stroke="#fff" stroke-width="3" fill="none"/>
 <path d="M298 118 h26 l-4 22 h-18z" fill="#b45309"/><path d="M311 118 q-14 -20 -4 -34 q6 14 4 34Z M311 118 q14 -18 6 -32 q-8 12 -6 32Z" fill="#15803d"/></svg>`;
+const KARIM={shirt:'#0f766e',hair:'#3a2a20'},MONA={hijab:true,hj:'#334155',shirt:'#9333ea',skin:'#d9a27a'},HUDA={hijab:true,hj:'#7a3e6e',shirt:'#c2410c',skin:'#f0c39a'};
+const carSVG=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M4 -4 V-24 Q4 -32 14 -34 L34 -38 L52 -58 H102 L122 -38 L136 -34 Q142 -32 142 -24 V-4 Z" fill="#b45309"/><path d="M58 -54 H98 L114 -38 H44 Z" fill="#bfe3f5"/><path d="M78 -54 V-38" stroke="#b45309" stroke-width="3"/><path d="M4 -16 H142" stroke="#000" stroke-opacity=".15" stroke-width="3"/><circle cx="32" cy="-4" r="11" fill="#15171c"/><circle cx="114" cy="-4" r="11" fill="#15171c"/><circle cx="32" cy="-4" r="4" fill="#9aa6b6"/><circle cx="114" cy="-4" r="4" fill="#9aa6b6"/></g>`;
+const guitar=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-3" y="-70" width="6" height="50" fill="#6f4730"/><rect x="-5" y="-77" width="10" height="9" rx="2" fill="#3b2a20"/><circle cx="0" cy="-32" r="10" fill="#9a3412"/><circle cx="0" cy="-14" r="15" fill="#9a3412"/><circle cx="0" cy="-20" r="4" fill="#3b2a20"/></g>`;
+const dog=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="-14" rx="17" ry="9" fill="#a16207"/><circle cx="17" cy="-24" r="8.5" fill="#a16207"/><path d="M11 -31 q-3 -9 3 -10 q2 6 1 10z" fill="#6b4307"/><circle cx="20" cy="-26" r="1.6" fill="#15171c"/><circle cx="25.5" cy="-22" r="1.8" fill="#15171c"/><rect x="-12" y="-8" width="5" height="9" fill="#a16207"/><rect x="7" y="-8" width="5" height="9" fill="#a16207"/><path d="M-16 -16 q-10 -6 -8 -14" stroke="#a16207" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+const picBox=(lab,inner)=>`<svg viewBox="0 0 200 120" role="img" aria-label="${lab}"><rect width="200" height="120" fill="#e7edf5"/><rect y="106" width="200" height="14" fill="#c6d0dd"/>${inner}</svg>`;
+const ring4=(o,x,y,w,h)=>`<rect class="ring" data-o="${o}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="none" stroke="#15171c" stroke-width="3"/>`;
+const SCENE4=`<svg viewBox="0 0 560 240" role="img" aria-label="عائلة أمام بيتها: كريم ومنى بجانب سيارتهما، وعمر بجانب حاسوبه على طاولة، وهدى بجانب جيتارها، والكلب ماكس مع كرة حمراء، وباب البيت أزرق">
+<rect width="560" height="240" fill="#e7edf5"/><rect y="200" width="560" height="40" fill="#c6d0dd"/>
+<rect x="400" y="30" width="60" height="46" rx="4" fill="#9fd0f5" stroke="#fff" stroke-width="5"/>
+<rect x="516" y="92" width="40" height="108" rx="3" fill="#1e40af"/><circle cx="524" cy="148" r="3" fill="#ffd34d"/>
+${carSVG(10,196,1)}${person(186,200,1,KARIM)}${person(232,200,1,MONA)}${dog(292,200)}
+<circle cx="262" cy="193" r="7" fill="#dc2626"/><path d="M256 191 q6 4 12 0" stroke="#fff" stroke-width="2" fill="none"/>
+${person(340,200,1,YOU)}<rect x="370" y="160" width="58" height="6" fill="#8a5a3b"/><rect x="376" y="166" width="5" height="34" fill="#6f4730"/><rect x="417" y="166" width="5" height="34" fill="#6f4730"/>${laptop(399,160,1.1)}
+${person(468,200,.95,HUDA)}${guitar(493,196,.9)}
+${ring4('car',4,128,152,82)}${ring4('laptop',372,118,54,48)}${ring4('guitar',476,118,34,86)}${ring4('ball',249,180,26,26)}${ring4('house',510,86,48,118)}
+${[['Karim',186],['Mona',232],['Max',292],['Omar',340],['Huda',468]].map(n=>`<text x="${n[1]}" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#15171c" font-family="Baloo Bhaijaan 2, sans-serif">${n[0]}</text>`).join('')}</svg>`;
+const P_HUDA=picBox('هدى بجانب جيتارها',person(70,112,.95,HUDA)+guitar(100,108,.8));
+const P_OMAR=picBox('عمر بجانب حاسوبه على طاولة',person(60,112,.95,YOU)+'<rect x="100" y="80" width="70" height="5" fill="#8a5a3b"/><rect x="106" y="85" width="4" height="22" fill="#6f4730"/><rect x="160" y="85" width="4" height="22" fill="#6f4730"/>'+laptop(135,80,1.2));
+const P_CAR=picBox('سيارة جديدة',carSVG(28,106,.98));
+const P_PARENTS=picBox('أب وأم بجانب سيارتهما',person(36,112,.85,KARIM)+person(74,112,.85,MONA)+carSVG(104,106,.62));
+const HAT=`<svg viewBox="0 0 520 160" role="img" aria-label="في العربية الضمير ذيل في آخر كلمة كتابي، وفي الإنجليزية my قبعة قبل كلمة book"><rect width="520" height="160" rx="16" fill="#e7edf5"/>
+<path d="M38 72 h96 v-8 h-17 v-34 q0 -8 -8 -8 h-46 q-8 0 -8 8 v34 h-17z" fill="#15171c"/><text x="86" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2, sans-serif">my</text>
+<rect x="40" y="80" width="92" height="44" rx="10" fill="#fff" stroke="#15171c" stroke-width="2"/><text x="86" y="110" text-anchor="middle" font-size="22" font-weight="700" fill="#15171c" font-family="Baloo Bhaijaan 2, sans-serif">book</text>
+<text x="86" y="148" text-anchor="middle" font-size="14" fill="#596070" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">قبعة قبل الاسم</text>
+<path d="M318 100 H158" stroke="#596070" stroke-width="4"/><path d="M170 89 L157 100 L170 111" stroke="#596070" stroke-width="4" fill="none"/>
+<rect x="390" y="78" width="96" height="44" rx="10" fill="#fff" stroke="#15171c" stroke-width="2"/><text x="438" y="108" text-anchor="middle" font-size="22" font-weight="700" fill="#15171c" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">كتاب</text>
+<path d="M390 104 q-16 4 -22 18" stroke="#15171c" stroke-width="3" fill="none"/><circle cx="352" cy="124" r="17" fill="#15171c"/><text x="352" y="131" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">ـي</text>
+<text x="420" y="148" text-anchor="middle" font-size="14" fill="#596070" font-family="IBM Plex Sans Arabic, sans-serif" direction="rtl">ذيل في آخر الاسم</text></svg>`;
 function stairsSVG(){
  const W=640,B=312;let s='';
  LEVELS.forEach((L,i)=>{const w=95,x=W-30-(i+1)*w,h=58+i*36,y=B-h,cur=i===0;
@@ -974,7 +1212,7 @@ const UNITS=[
  {id:'be',ar:'الفعل المختفي: am / is / are',ex:"I^s am^v a developer."},
  {id:'intro',ar:'التعريف بنفسك: الاسم والعمل والبلد',ex:"Where^q are^v you^s from^prep?"},
  {id:'articles',ar:'أدوات التنكير والتعريف: a / an / the',ex:"She^s is^v an engineer."},
- {id:'poss',ar:'الملكية: my / your / his / her',ex:"This^s is^v my laptop."},
+ {id:'poss',ar:'الملكية: my / your / his / her',ex:"This^s is^v Sara +'s^fx laptop."},
  {id:'there',ar:'يوجد: There is / There are',ex:"There is^v a_bug^s in^prep the code."},
  {id:'pres',ar:'المضارع البسيط: I work / she works',ex:"She^s works^v in^prep a bank."},
  {id:'do',ar:'السؤال والنفي: do / does',ex:"Do^aux you^s speak^v English^o?"},
@@ -1004,6 +1242,17 @@ const TAGS={
  'plural-a':{n:'a / an مع الجمع',c:'a و an تعنيان «واحد»، فلا تأتيان مع الجمع: students، وليس a students.'},
  'uncountable':{n:'a / an مع ما لا يُعد',c:'كلمات مثل information و software و advice لا تُعد في الإنجليزية، فلا نضع قبلها a ولا نجمعها.'},
  'fixed-phrase':{n:'عبارة ثابتة بلا the',c:'بعض العبارات ثابتة بلا the: at home، at work. لكن نقول: at the office.'},
+ 'poss-of':{n:"of بدل 's مع الأشخاص",c:"في العربية نقول «سيارة أخي»: الشيء ثم المالك، فنترجمها the car of my brother. مع الأشخاص تقلب الإنجليزية الترتيب وتستخدم 's: my brother's car."},
+ 'poss-s':{n:"نسيان 's",c:"اسم المالك يحتاج 's قبل الشيء: Sara's laptop، وليس Sara laptop."},
+ 'mine':{n:'my بدل mine',c:'إذا لم يأتِ اسم بعدها نستخدم mine أو yours أو hers أو ours أو theirs: This laptop is mine.'},
+ 'its-its':{n:"its أم it's",c:"its للملكية مع الأشياء (its screen)، و it's تعني it is. إذا استطعت أن تقول it is فاكتب it's."},
+ 'homophone':{n:'كلمات لها الصوت نفسه',c:"their (ملكهم) و there (هناك) و they're (they are) لها الصوت نفسه، وكذلك whose (لمن) و who's (who is). الكتابة هي التي تفرّق بينها."},
+ 'resumptive':{n:'تكرار الفاعل',c:'في العربية نقول «أخي هو طبيب». في الإنجليزية لا نكرر الفاعل بضمير: My brother is a doctor.'},
+ 'the-poss':{n:'the مع my أو your',c:'لا نجمع the مع my أو your أو his: my laptop، وليس the my laptop.'},
+ 'its-thing':{n:'her أو his للأشياء',c:'في العربية للأشياء مذكر ومؤنث («الشركة وموظفوها»). في الإنجليزية الأشياء its: the company and its employees.'},
+ 'pron-poss':{n:'ضمير بدل كلمة الملكية',c:'he و him و me و they ضمائر وليست للملكية. قبل الاسم نستخدم كلمة الملكية: his name، my car، their house.'},
+ 'poss-choice':{n:'اختيار كلمة الملكية',c:'اختر الكلمة حسب المالك لا حسب الشيء: رجل ← his، امرأة ← her، شيء ← its، جماعة ← their، أنا ← my، أنت ← your، نحن ← our.'},
+ 'poss-order':{n:'ترتيب الملكية',c:'في العربية يلتصق الضمير بآخر الاسم (سيارتي). في الإنجليزية الكلمة منفصلة وتأتي قبل الاسم: my car.'},
  'spelling':{n:'الإملاء',c:'راجع كتابة الكلمة حرفًا حرفًا.'},
  'other':{n:'أخطاء أخرى',c:'قارن جملتك بالجملة الصحيحة كلمة بكلمة.'}
 };
@@ -1306,6 +1555,169 @@ const TEST3=[
  {t:'free',scene:SCENE3,ar:'اكتب 3 أو 4 جمل عن هاتفك أو حاسوبك: ما هو، ثم صِفه. اذكره أول مرة بـ a، ثم عُد إليه بـ the.',task:'Write 3 or 4 sentences about your phone or laptop: say what you have (first mention with a/an), then describe it using the for things already known.',extra:'ok is true only if there are at least 3 sentences, the first mention uses a/an, later mentions of the same thing use the, there is no the for general things or country names, and am/is/are is correct.',local:localArt,model:'I^s have^v a black phone^o. The_phone^s is^v new^adj. The_screen^s is^v big^adj. Phones^s are^v expensive^adj!',k:'كتابة'}
 ];
 
+/* ============ LESSON 4 DATA ============ */
+const STEPS4=['الهدف','الفكرة','بالصور','القاعدة',"'s و whose",'أمثلة','أخطاء شائعة','تمارين','محادثة','تذكّر','تدريب إضافي','اختبار'];
+const WARM4=[MC3[0],MC2[4],FIX3[1],MC[1],TR3[3]],WARM4U=['articles','intro','articles','be','articles'];
+const TX4=[{ar:'كتابي',n:'كتاب',sf:'ـي',p:'my',e:'book'},{ar:'سيارتها',n:'سيارة',sf:'ـها',p:'her',e:'car'},{ar:'بيتنا',n:'بيت',sf:'ـنا',p:'our',e:'house'},{ar:'هاتفكم',n:'هاتف',sf:'ـكم',p:'your',e:'phone'},{ar:'مكتبهم',n:'مكتب',sf:'ـهم',p:'their',e:'office'},{ar:'شاشته (الحاسوب)',n:'شاشة',sf:'ـه',p:'its',e:'screen'}];
+const MAP4=[['my','ـي','كتابي'],['your','ـكَ ـكِ ـكما ـكم ـكنّ','كتابك، كتابكم'],['his','ـه لرجل','كتابه'],['her','ـها لامرأة','كتابها'],['its','ـه أو ـها لشيء أو حيوان','شاشته، عجلاتها'],['our','ـنا','كتابنا'],['their','ـهما ـهم ـهنّ','كتابهم']];
+const FAM={
+ laptop:['حاسوب عمر',[['عمر يتكلم','This^s is^v my^fx laptop.'],['أنت تكلّم عمر','Is^v this^s your^fx laptop?'],['تتكلم عن عمر','This^s is^v his^fx laptop.'],['باسمه',"This^s is^v Omar +'s^fx laptop."]]],
+ guitar:['جيتار هدى',[['هدى تتكلم','This^s is^v my^fx guitar.'],['أنت تكلّم هدى','Is^v this^s your^fx guitar?'],['تتكلم عن هدى','This^s is^v her^fx guitar.'],['باسمها',"This^s is^v Huda +'s^fx guitar."]]],
+ car:['سيارة كريم ومنى',[['الوالدان يتكلمان','This^s is^v our^fx car.'],['أنت تكلّم الوالدين','Is^v this^s your^fx car?'],['تتكلم عنهما','This^s is^v their^fx car.'],['عمر يقول',"It^s +'s^v my^fx parents +'^fx car."]]],
+ ball:['كرة ماكس',[['باسمه',"This^s is^v Max +'s^fx ball."],['عن الكلب',"It^s +'s^v the dog +'s^fx ball."],['حيوان أليف نعرفه','His^fx ball^s is^v red^adj.'],['حيوان لا نعرفه','The_cat^s is^v hungry^adj. Its^fx bowl^s is^v empty^adj.']]],
+ house:['بيت العائلة',[['عمر وعائلته','This^s is^v our^fx house.'],['أنت تكلّم العائلة','Your^fx house^s is^v beautiful^adj!'],['تتكلم عنهم','Their^fx house^s is^v big^adj.'],['عن البيت نفسه','Its^fx door^s is^v blue^adj.']]]
+};
+const PRON4=[['I','my','book'],['you','your','phone'],['he','his','car'],['she','her','laptop'],['it','its','screen'],['we','our','office'],['they','their','house']];
+const MINE4=[['my','mine'],['your','yours'],['his','his'],['her','hers'],['our','ours'],['their','theirs']];
+const PATS4=[
+ {n:'قبل الاسم',f:[['my / your / his / her / its / our / their','fx'],['الاسم','']],ex:'My^fx laptop^s is^v new^adj.',ar:'كلمة الملكية قبل الاسم دائمًا، ولا نضع معها the.'},
+ {n:'المالك يحدد الكلمة',f:[['المالك',''],['←',''],['الكلمة','fx']],ex:'Huda^s is^v here^adv. Her^fx car^s is^v red^adj.',ar:'هدى امرأة ← her، أيًّا كان الشيء.'},
+ {n:'الأشياء',f:[['its','fx'],['الاسم','']],ex:'The_app^s is^v great^adj. Its^fx design^s is^v clean^adj.',ar:'التطبيق والشركة والحاسوب كلها its.'},
+ {n:'اسم المالك',f:[["المالك + 's",'fx'],['الشيء','']],ex:"Sara +'s^fx phone^s is^v black^adj.",ar:'مع الأشخاص: المالك أولًا، ثم الشيء.'}
+];
+const SB4=[['/s/','بعد صوت مهموس مثل k و t',["Mark's","the cat's","Jack's"]],['/z/','بعد صوت مجهور أو متحرك',["Sara's","Omar's","my brother's"]],['/ɪz/','بعد s و sh و ch و x',["Max's","the boss's","George's"]]];
+const WHOSE4=["Whose^q phone is^v this^s? — It^s +'s^v mine^fx.","Whose^q bag is^v this^s? — It^s +'s^v Huda +'s^fx.","Is^v this^s your^fx pen? — No, it^s +'s^v his^fx.","Are^v these^s your^fx keys? — Yes, they^s +'re^v ours^fx."];
+const CTX4=[
+ {h:'العائلة',l:[['My^fx father^s is^v a teacher.','أبي معلّم.'],["My^fx mother +'s^fx name^s is^v Mona.",'اسم أمي منى.'],['Her^fx brother^s is^v an engineer.','أخوها مهندس.'],['Our^fx house^s is^v small^adj but nice^adj.','بيتنا صغير لكنه جميل.'],["My^fx parents +'^fx car^s is^v new^adj.",'سيارة والديّ جديدة.'],['Is^v this^s your^fx sister?','هل هذه أختك؟'],['Their^fx children^s are^v at^prep school.','أطفالهم في المدرسة.'],["My^fx uncle +'s^fx house^s is^v in^prep Amman.",'بيت عمي في عمّان.']]},
+ {h:'العمل والتقنية',l:[['My^fx laptop^s is^v slow^adj today^adv.','حاسوبي بطيء اليوم.'],["What^q +'s^v your^fx email address?",'ما عنوان بريدك الإلكتروني؟'],["Sara +'s^fx team^s is^v in^prep Cairo.",'فريق سارة في القاهرة.'],['Our^fx server^s is^v down^adj.','خادمنا متوقف.'],['The_app^s is^v new^adj. Its^fx design^s is^v clean^adj.','التطبيق جديد. تصميمه أنيق.'],['The company and its^fx employees^s are^v happy^adj.','الشركة وموظفوها سعداء.'],["Is^v this^s Omar +'s^fx code?",'هل هذا كود عمر؟'],['Their^fx office^s is^v on^prep the second floor.','مكتبهم في الطابق الثاني.']]},
+ {h:'الجامعة',l:[['My^fx professor^s is^v very^adv kind^adj.','أستاذي لطيف جدًا.'],['Your^fx exam^s is^v on^prep Monday.','امتحانك يوم الاثنين.'],["Ali +'s^fx notebook^s is^v on^prep the table.",'دفتر علي على الطاولة.'],['Our^fx class^s is^v in^prep room 12.','صفّنا في الغرفة 12.'],['Their^fx project^s is^v great^adj.','مشروعهم رائع.'],["Whose^q pen is^v this^s? — It^s +'s^v mine^fx.",'لمن هذا القلم؟ إنه لي.'],['The university and its^fx library^s are^v old^adj.','الجامعة ومكتبتها قديمتان.'],["Is^v this^s your^fx seat? — No, it^s +'s^v Huda +'s^fx.",'هل هذا مقعدك؟ لا، إنه لهدى.']]},
+ {h:'الحياة اليومية',l:[['My^fx phone^s is^v in^prep my^fx bag.','هاتفي في حقيبتي.'],['Is^v this^s your^fx coffee?','هل هذه قهوتك؟'],['The_cat^s is^v hungry^adj. Its^fx bowl^s is^v empty^adj.','القطة جائعة. وعاؤها فارغ.'],['Our^fx neighbors^s are^v friendly^adj.','جيراننا ودودون.'],['This_seat^s is^v mine^fx.','هذا المقعد لي.'],["My^fx friend +'s^fx car^s is^v blue^adj.",'سيارة صديقي زرقاء.'],['Their^fx kids^s are^v cute^adj.','أطفالهم لطفاء.'],["Where^q are^v my^fx keys^s? — They^s +'re^v in^prep your^fx pocket.",'أين مفاتيحي؟ إنها في جيبك.']]}
+];
+const LR4=[
+ {t:"My father's car is new.",syl:[['My',0],['fa',2],["ther's",0],['car',2],['is',0],['new',2]],tip:"father's تنتهي بصوت «ز» /z/، لأن قبلها صوتًا مجهورًا: «فاذرز»."},
+ {t:'Whose bag is this?',syl:[['Whose',2],['bag',2],['is',0],['this',1]],tip:"whose تُنطق «هوز» /huːz/، تمامًا مثل who's. وفي سؤال كلمة الاستفهام ينزل الصوت في الآخر ↘",fall:true},
+ {t:"They're in their office.",syl:[["They're",1],['in',0],['their',0],['of',2],['fice',0]],tip:"they're و their و there تُنطق كلها «ذير» /ðeə/. الكتابة وحدها تفرّق بينها."},
+ {t:"It's my sister's laptop.",syl:[["It's",0],['my',1],['sis',2],["ter's",0],['lap',2],['top',0]],tip:"It's = It is. وsister's تنتهي بصوت «ز». وlaptop نبرها في أولها: LAP-top."}
+];
+const ERRS4=[
+ {bad:'The car of my brother is new.',good:"My^fx brother +'s^fx car^s is^v new^adj.",why:"«سيارة أخي» فيها الشيء ثم المالك. مع الأشخاص تقلب الإنجليزية الترتيب: المالك + 's ثم الشيء."},
+ {bad:'This is car my.',good:'This^s is^v my^fx car.',why:'في العربية «سيارتي»: الضمير في الآخر. في الإنجليزية my كلمة منفصلة قبل الاسم.'},
+ {bad:'My brother he is a doctor.',good:'My^fx brother^s is^v a doctor.',why:'«أخي هو طبيب»: «هو» في العربية للتوكيد. في الإنجليزية لا نكرر الفاعل.'},
+ {bad:'This laptop is my.',good:'This_laptop^s is^v mine^fx.',why:'بعد is وبلا اسم بعدها نقول mine. أو: This is my laptop.'},
+ {bad:'The company and her employees.',good:'The company and its^fx employees.',why:'«الشركة وموظفوها»: الشركة مؤنثة في العربية، لكنها شيء في الإنجليزية ← its.'},
+ {bad:"It's design is clean.",good:'Its^fx design^s is^v clean^adj.',why:"it's تعني it is. للملكية نكتب its بلا فاصلة علوية."},
+ {bad:'Their in the office now.',good:"They^s +'re^v in^prep the office now^adv.",why:"their للملكية، و they're = they are. لهما الصوت نفسه."},
+ {bad:'The my laptop is new.',good:'My^fx laptop^s is^v new^adj.',why:'لا نجمع the مع my. «حاسوبي» = my laptop فقط.'},
+ {bad:'Sara laptop is here.',good:"Sara +'s^fx laptop^s is^v here^adv.",why:"اسم المالك يحتاج 's: Sara's laptop."},
+ {bad:"Who's bag is this?",good:'Whose^q bag is^v this^s?',why:"who's = who is. للسؤال عن المالك نكتب whose."}
+];
+const HUNT4=[
+ {t:'hunt',ar:'رسالة عن صورة عائلية.',text:"Hi Adam! This is a photo of my family. My father {{he=>::resumptive::لا نكرر الفاعل: My father is a doctor.}} is a doctor. The car {{of=>my mother's car::poss-of::مع الأشخاص نستخدم 's: my mother's car.}} my mother is red. My sister has a cat. {{It's=>Its::its-its::للملكية its بلا فاصلة علوية.}} name is Mimi. {{Their=>They're::homophone::They're = They are.}} very happy."},
+ {t:'hunt',ar:'رسالة ترحيب في العمل.',text:"Welcome to our team! This is Sara. {{She=>Her::pron-poss::قبل الاسم نستخدم her: Her laptop is on the desk.}} laptop is on the desk. Omar is in his office. We love our new app. The app and {{her=>its::its-thing::التطبيق شيء ← its.}} users are happy. Is this phone {{your?=>yours?::mine::بلا اسم بعدها نقول yours.}}"}
+];
+const MC4=[
+ {t:'mc',img:P_HUDA,q:'This is Huda. ___ guitar is new.',o:['His','Her','Its','Their'],a:1,tag:'poss-choice',why:'هدى امرأة ← her.'},
+ {t:'mc',img:P_OMAR,q:'This is Omar. ___ laptop is fast.',o:['His','Her','Its','Their'],a:0,tag:'poss-choice',why:'عمر رجل ← his.'},
+ {t:'mc',img:P_CAR,q:'This is a new car. ___ color is red.',o:['His','Her','Its','Their'],a:2,tag:'its-thing',why:'السيارة شيء ← its، حتى لو كانت مؤنثة بالعربية.'},
+ {t:'mc',img:P_PARENTS,q:'These are my parents. ___ car is old.',o:['Our','Their','His','Its'],a:1,tag:'poss-choice',why:'والداي = هم ← their.'},
+ {t:'mc',q:'I am a student. ___ name is Ali.',o:['My','Your','His','Me'],a:0,tag:'pron-poss',why:'أنا ← my.'},
+ {t:'mc',q:'We love ___ new office.',o:['our','your','their','us'],a:0,tag:'poss-choice',why:'نحن ← our.'},
+ {t:'mc',q:'Are you ready? ___ laptop is on.',o:['Your','You','Yours',"You're"],a:0,tag:'pron-poss',why:'قبل الاسم ← your.'},
+ {t:'mc',q:"Whose phone is this? — It's ___.",o:['my','mine','me'],a:1,tag:'mine',why:'بلا اسم بعدها ← mine.'},
+ {t:'mc',q:'This is ___ office.',o:['the manager',"the manager's",'manager of the'],a:1,tag:'poss-s',why:"المالك + 's ثم الشيء."},
+ {t:'mc',q:'___ late again!',o:['Their','There',"They're"],a:2,tag:'homophone',why:"They're = They are."}
+];
+const QC1=[
+ {t:'mc',q:'This is Lina. ___ office is big.',o:['His','Her','Its'],a:1,tag:'poss-choice',why:'لينا امرأة ← her.'},
+ {t:'mc',q:'The laptop is old. ___ battery is weak.',o:['His','Her','Its'],a:2,tag:'its-thing',why:'الحاسوب شيء ← its.'},
+ {t:'mc',q:'Ali and Sara are married. ___ house is new.',o:['His','Her','Their'],a:2,tag:'poss-choice',why:'اثنان ← their.'},
+ {t:'mc',q:'Hello, students! Open ___ books.',o:['your','yours','you'],a:0,tag:'pron-poss',why:'your للجمع أيضًا.'}
+];
+const QC2=[
+ {t:'mc',q:'___ phone is on the desk.',o:['Sara',"Sara's",'Saras'],a:1,tag:'poss-s',why:"اسم المالك + 's."},
+ {t:'mc',q:"Whose bag is this? — It's ___.",o:['her','hers','she'],a:1,tag:'mine',why:'بلا اسم بعدها ← hers.'},
+ {t:'fix',lab:"أعد الكتابة بـ 's:",bad:'the house of my uncle',ok:["my uncle's house"],d:"My^fx uncle +'s^fx house",tag:'poss-s',task:"Rewrite with 's: \"the house of my uncle\""},
+ {t:'mc',q:'___ laptop is this?',o:["Who's",'Whose','Who'],a:1,tag:'homophone',why:'للسؤال عن المالك ← whose.'}
+];
+const MATCH4=[{t:'match',tag:'poss-of',tip:"تذكّر: المالك + 's ثم الشيء.",wrong:"ليس هذا. ابحث عن المالك نفسه، ثم أضف إليه 's.",pairs:[['the car of my father',"my father's car"],['the phone of Sara',"Sara's phone"],['the office of the manager',"the manager's office"],['the cat of my sister',"my sister's cat"],['the friends of Omar',"Omar's friends"]]}];
+const BUILD4=[
+ {t:'build',ar:'هذا هاتف أختي.',w:['This^s','is^v','my^fx',"sister's^fx",'phone'],x:['of'],xt:'poss-of',end:'.',tag:'poss-order'},
+ {t:'build',ar:'اسمه عمر.',w:['His^fx','name^s','is^v','Omar'],x:['He'],xt:'pron-poss',end:'.',tag:'word-order'},
+ {t:'build',ar:'أخي مهندس.',w:['My^fx','brother^s','is^v','an','engineer'],x:['he'],xt:'resumptive',end:'.',tag:'word-order'},
+ {t:'build',ar:'لمن هذه الحقيبة؟',w:['Whose^q','bag','is^v','this^s'],x:["Who's"],xt:'homophone',end:'?',tag:'question-form'},
+ {t:'build',ar:'مكتبهم في الطابق الثاني.',w:['Their^fx','office^s','is^v','on^prep','the','second','floor'],x:['There'],xt:'homophone',end:'.',tag:'word-order'}
+];
+const FIX4=[
+ {t:'fix',bad:'My sister she is a nurse.',ok:['my sister is a nurse'],d:'My^fx sister^s is^v a nurse.',tag:'resumptive'},
+ {t:'fix',bad:'This phone is your.',ok:['this phone is yours','this is your phone'],d:'This_phone^s is^v yours^fx.',tag:'mine'},
+ {t:'fix',bad:'The my office is big.',ok:['my office is big'],d:'My^fx office^s is^v big^adj.',tag:'the-poss'},
+ {t:'fix',bad:'The app and her users.',ok:['the app and its users'],d:'The app and its^fx users.',tag:'its-thing'},
+ {t:'fix',bad:"It's screen is big.",ok:['its screen is big'],d:'Its^fx screen^s is^v big^adj.',tag:'its-its'},
+ {t:'fix',bad:'This is book my.',ok:['this is my book'],d:'This^s is^v my^fx book.',tag:'poss-order'}
+];
+const XF4=[['the laptop of Sara',"sara's laptop","Sara +'s^fx laptop"],['the office of the manager',"the manager's office","the manager +'s^fx office"],['the phone of my brother',"my brother's phone","my^fx brother +'s^fx phone"],['the name of my teacher',"my teacher's name","my^fx teacher +'s^fx name"],['the car of my parents',"my parents' car","my^fx parents +'^fx car"]].map(x=>({t:'fix',lab:"أعد الكتابة بـ 's:",bad:x[0],ok:[x[1]],d:x[2],tag:'poss-s',task:`Rewrite with 's: "${x[0]}"`}));
+const LISTEN4=[
+ {t:'listen',en:'Their house is big.',ok:['their house is big'],ar:'بيتهم كبير.',d:'Their^fx house^s is^v big^adj.',note:"انتبه: their أم there أم they're؟",tag:'homophone'},
+ {t:'listen',en:"It's my brother's phone.",ok:["it is my brother's phone"],ar:'إنه هاتف أخي.',d:"It^s +'s^v my^fx brother +'s^fx phone.",tag:'poss-s'},
+ {t:'listen',en:'Whose pen is this?',ok:['whose pen is this'],ar:'لمن هذا القلم؟',d:'Whose^q pen is^v this^s?',tag:'homophone'},
+ {t:'listen',en:'Its screen is very big.',ok:['its screen is very big'],ar:'شاشته كبيرة جدًا.',d:'Its^fx screen^s is^v very^adv big^adj.',tag:'its-its'},
+ {t:'listen',en:"They're in their office.",ok:['they are in their office'],ar:'هم في مكتبهم.',d:"They^s +'re^v in^prep their^fx office.",tag:'homophone'}
+];
+const TR4=[
+ {t:'tr',ar:'هاتفي في حقيبتي.',ok:['my phone is in my bag'],d:'My^fx phone^s is^v in^prep my^fx bag.',tag:'poss-choice'},
+ {t:'tr',ar:'هذه سيارة أبي.',ok:["this is my father's car","this is my dad's car"],d:"This^s is^v my^fx father +'s^fx car.",tag:'poss-of'},
+ {t:'tr',ar:'اسمها سارة.',ok:['her name is sara'],d:'Her^fx name^s is^v Sara.',tag:'pron-poss'},
+ {t:'tr',ar:'هذا مكتبنا.',ok:['this is our office'],d:'This^s is^v our^fx office.',tag:'poss-choice'},
+ {t:'tr',ar:'أين حاسوبك؟',ok:['where is your laptop','where is your computer'],d:'Where^q is^v your^fx laptop^s?',tag:'pron-poss'},
+ {t:'tr',ar:'لمن هذا الكوب؟',ok:['whose cup is this','whose mug is this','whose cup is it','whose mug is it'],d:'Whose^q cup is^v this^s?',tag:'homophone'},
+ {t:'tr',ar:'هذا الحاسوب لي.',ok:['this laptop is mine','this computer is mine','this is my laptop','this is my computer'],d:'This_laptop^s is^v mine^fx.',tag:'mine'},
+ {t:'tr',ar:'الشركة وموظفوها سعداء.',ok:['the company and its employees are happy','the company and its staff are happy'],d:'The company and its^fx employees^s are^v happy^adj.',tag:'its-thing'}
+];
+const TREN4=[
+ {t:'tren',en:"My brother's car is new.",model:'سيارة أخي جديدة.',note:"لاحظ الترتيب المعكوس: brother's car = سيارة أخي."},
+ {t:'tren',en:'Whose laptop is this?',model:'لمن هذا الحاسوب؟'},
+ {t:'tren',en:'The app and its users are happy.',model:'التطبيق ومستخدموه سعداء.'}
+];
+const EX4A=[
+ {t:'mc',q:'___ name is Ali. He is my friend.',o:['His','Her','Their'],a:0,tag:'poss-choice',why:'علي رجل ← his.'},
+ {t:'mc',q:'They are students. ___ university is big.',o:['Their','There',"They're"],a:0,tag:'homophone',why:'ملكية ← their.'},
+ {t:'mc',q:'Is this ___ phone, Sara?',o:['your','yours','you'],a:0,tag:'pron-poss',why:'قبل الاسم ← your.'},
+ {t:'mc',q:"This pen isn't mine. It's ___.",o:['Ali',"Ali's",'of Ali'],a:1,tag:'poss-s',why:"بلا اسم بعدها: Ali's."},
+ {t:'mc',q:'The cat is hungry. ___ bowl is empty.',o:["It's",'Its','His'],a:1,tag:'its-its',why:"its للملكية، و it's = it is."},
+ {t:'mc',q:'My sister and ___ husband are doctors.',o:['his','her','their'],a:1,tag:'poss-choice',why:'زوج أختي ← her husband.'}
+];
+const EX4B=[
+ {t:'fix',bad:"Who's bag is this?",ok:['whose bag is this'],d:'Whose^q bag is^v this^s?',tag:'homophone'},
+ {t:'fix',bad:'The name of my friend is Ali.',ok:["my friend's name is ali"],d:"My^fx friend +'s^fx name^s is^v Ali.",tag:'poss-of'},
+ {t:'fix',bad:'Is this book your?',ok:['is this book yours','is this your book'],d:'Is^v this_book^s yours^fx?',tag:'mine'},
+ {t:'fix',bad:'Their late again!',ok:['they are late again'],d:"They^s +'re^v late^adj again^adv!",tag:'homophone'},
+ {t:'build',ar:'زميلتي مصمّمة.',w:['My^fx','colleague^s','is^v','a','designer'],x:['she'],xt:'resumptive',end:'.',tag:'word-order'}
+];
+const EX4C=[
+ {t:'tr',ar:'لمن هذا الحاسوب؟ إنه لي.',ok:['whose laptop is this it is mine','whose computer is this it is mine'],d:"Whose^q laptop is^v this^s? It^s +'s^v mine^fx.",tag:'mine'},
+ {t:'tr',ar:'اسم الشركة جديد.',ok:["the company's name is new",'the name of the company is new'],d:"The company +'s^fx name^s is^v new^adj.",tag:'poss-of'},
+ {t:'tr',ar:'أطفالهم في المدرسة.',ok:['their children are at school','their kids are at school','their children are in school','their kids are in school'],d:'Their^fx children^s are^v at^prep school.',tag:'homophone'},
+ {t:'tren',en:"Her brother's car is new.",model:'سيارة أخيها جديدة.'}
+];
+const BANK4=[...MC4.map(it=>({it,lv:1})),...QC1.map(it=>({it,lv:1})),...QC2.filter(i=>i.t==='mc').map(it=>({it,lv:1})),...EX4A.map(it=>({it,lv:1})),...MATCH4.map(it=>({it,lv:1})),
+ ...BUILD4.map(it=>({it,lv:2})),...FIX4.map(it=>({it,lv:2})),...XF4.map(it=>({it,lv:2})),...LISTEN4.map(it=>({it,lv:2})),...EX4B.map(it=>({it,lv:2})),
+ ...TR4.map(it=>({it,lv:3})),...HUNT4.map(it=>({it,lv:3})),...TREN4.map(it=>({it,lv:3})),...EX4C.map(it=>({it,lv:3}))];
+const CONVO4=()=>[
+ {l:'Hi! The meeting room is a mess. Is this your laptop?',ar:'مرحبًا! غرفة الاجتماعات في فوضى. هل هذا حاسوبك؟',cue:'الحاسوب ليس لك، إنه لعمر.',o:[["No, it isn't my. It's Omar laptop.",0,'mine',"بلا اسم بعدها نقول mine، واسم المالك يحتاج 's: It's Omar's."],["No, it isn't mine. It's Omar's.",1],["No, it isn't mine. It's of Omar.",0,'poss-of',"لا نستخدم of مع اسم المالك هنا. قل: It's Omar's."]]},
+ {l:"OK. And whose phone is this? It's pink.",ar:'حسنًا. ولمن هذا الهاتف؟ إنه وردي.',cue:'الهاتف لسارة.',o:[["It's Sara's phone.",1],["It's Sara phone.",0,'poss-s',"اسم المالك يحتاج 's: Sara's phone."],["It's the phone of Sara.",0,'poss-of',"مع الأشخاص نستخدم 's: Sara's phone."]]},
+ {l:"And these keys? Are they Adam's?",ar:'وهذه المفاتيح؟ هل هي لآدم؟',cue:'نعم، إنها مفاتيحه.',o:[["Yes, they're his keys.",1],["Yes, they're him keys.",0,'pron-poss','him ضمير بعد الفعل. قبل الاسم نقول his: his keys.'],['Yes, there his keys.',0,'homophone',"there تعني «هناك». هنا نحتاج they're = they are."]]},
+ {cue:'اسألها: لمن هذه الحقيبة؟',o:[["Who's bag is this?",0,'homophone',"who's = who is. للسؤال عن المالك: Whose bag is this?"],['Whose bag is this?',1],['Bag whose is this?',0,'word-order','whose تأتي أولًا ومعها الاسم: Whose bag ...?']]},
+ {l:"I think it's Huda's bag. Her name is on it. And the black mug? Is it yours?",ar:'أظن أنها حقيبة هدى، اسمها عليها. والكوب الأسود؟ هل هو لك؟',cue:'نعم، الكوب لك.',o:[["Yes, it's mine. Thanks!",1],["Yes, it's my. Thanks!",0,'mine','بلا اسم بعدها: mine.'],["Yes, it's me mug. Thanks!",0,'pron-poss','me ضمير. قبل الاسم: my mug.']]},
+ {l:'You are welcome! Now, what is on your desk? Tell me in three or four sentences.',ar:'عفوًا! والآن، ماذا يوجد على مكتبك؟ أخبرني في ثلاث أو أربع جمل.',free:{task:"Tell your team lead what is on your desk in 3 or 4 sentences. Use my, and 's for a colleague's thing, at least once each.",extra:"ok is true only if there are at least 3 sentences, possessives are correct (my before a noun, mine alone, 's for people, its for things), and am/is/are is correct.",end:['Great! Your desk is very organized.','رائع! مكتبك مرتّب جدًا.'],local:localPoss,ph:"My laptop is … My phone is … Sara's mug is …"}}
+];
+const CHEAT4=[['قبل الاسم','my / your / his / her / its / our / their',"my laptop"],['المالك يحدد الكلمة','رجل ← his، امرأة ← her، جماعة ← their','Huda → her car'],['الأشياء','its، حتى لو كانت مؤنثة بالعربية','the app and its users'],["الأشخاص: 's","المالك + 's ثم الشيء","my brother's car"],['بلا اسم بعدها','mine / yours / hers / ours / theirs',"It's mine."],['لا the مع my','الملكية تعرّف الاسم بنفسها','my car'],['انتبه للكتابة',"its ≠ it's · their ≠ there ≠ they're · whose ≠ who's",'Its screen is big.'],['لا تكرر الفاعل','بلا «هو» بعد الاسم','My brother is a doctor.']];
+const VOC4=[['my','ـي (لي)','My name is Ali.'],['your','ـكَ / ـكِ / ـكم','Is this your phone?'],['his','ـه (لرجل)','His car is red.'],['her','ـها (لامرأة)','Her laptop is new.'],['its','ـه / ـها (لشيء)','The app and its users.'],['our','ـنا','Our office is big.'],['their','ـهم / ـهما','Their house is near.'],["'s",'ملكية الاسم',"Sara's phone"],['whose','لمن؟','Whose bag is this?'],['mine','لي (بلا اسم بعدها)','This pen is mine.'],['yours','لك','Is this yours?'],['hers','لها','The phone is hers.'],['family','عائلة','This is my family.'],['colleague','زميل','My colleague is Adam.']];
+const TEST4=[
+ {t:'mc',img:P_HUDA,q:'This is Huda. ___ guitar is new.',o:['His','Her','Its','Their'],a:1,tag:'poss-choice',k:'اختيار'},
+ {t:'mc',q:'The app is great. ___ design is clean.',o:["It's",'Its','His','Her'],a:1,tag:'its-its',k:'اختيار'},
+ {t:'mc',q:'Which sentence is correct?',o:['The car of my brother is new.',"My brother's car is new.",'My brother car is new.'],a:1,tag:'poss-of',k:'اختيار'},
+ {t:'mc',q:"Whose laptop is this? — It's ___.",o:['my','mine','me'],a:1,tag:'mine',k:'اختيار'},
+ {t:'mc',q:'___ in the office now. (= They are)',o:['Their','There',"They're"],a:2,tag:'homophone',k:'اختيار'},
+ {t:'build',ar:'هذا هاتف أختي.',w:['This^s','is^v','my^fx',"sister's^fx",'phone'],x:['of'],xt:'poss-of',end:'.',tag:'poss-order',k:'ترتيب'},
+ {t:'build',ar:'اسمه عمر.',w:['His^fx','name^s','is^v','Omar'],x:['He'],xt:'pron-poss',end:'.',tag:'word-order',k:'ترتيب'},
+ {t:'fix',bad:'My father he is an engineer.',ok:['my father is an engineer'],d:'My^fx father^s is^v an engineer.',tag:'resumptive',k:'تصحيح'},
+ {t:'fix',bad:'This is the my laptop.',ok:['this is my laptop'],d:'This^s is^v my^fx laptop.',tag:'the-poss',k:'تصحيح'},
+ {t:'fix',lab:"أعد الكتابة بـ 's:",bad:'the office of the manager',ok:["the manager's office"],d:"The manager +'s^fx office",tag:'poss-s',task:"Rewrite with 's: \"the office of the manager\"",k:'تصحيح'},
+ {t:'tr',ar:'سيارتهم جديدة.',ok:['their car is new'],d:'Their^fx car^s is^v new^adj.',tag:'homophone',k:'ترجمة'},
+ {t:'tr',ar:'لمن هذا الكوب؟',ok:['whose cup is this','whose mug is this','whose cup is it','whose mug is it'],d:'Whose^q cup is^v this^s?',tag:'homophone',k:'ترجمة'},
+ {t:'free',scene:SCENE4,ar:"صف صورة العائلة في 4 جمل: لمن كل شيء؟ استخدم his أو her أو its أو their، واستخدم 's مرة واحدة على الأقل.",task:"Describe the family picture in 4 sentences: who owns what. Use his/her/its/their and 's at least once. The picture: Karim and Mona (the parents) next to their car, their son Omar with his laptop on a table, their daughter Huda with her guitar, and their dog Max with a red ball, in front of the family house with a blue door.",extra:"ok is true only if there are at least 4 sentences, possessives match the owner (his for a man, her for a woman, its for things, their for groups), 's is used correctly at least once, and there is no \"the car of ...\" pattern for people.",local:localPoss,model:"Huda^s is^v Omar +'s^fx sister. Her^fx guitar^s is^v new^adj. Karim and Mona are^v next to their^fx car. Max +'s^fx ball^s is^v red^adj.",k:'كتابة'}
+];
+
 /* ---------- lessons registry ---------- */
 const LESSONS={
  be:{n:1,name:'الدرس 1: am / is / are',test:TEST,pool:()=>({mc:MC.concat(TEST.filter(t=>t.t==='mc')),build:BUILD.concat(TEST.filter(t=>t.t==='build')),fix:FIX.concat(TEST.filter(t=>t.t==='fix')),tr:TR.concat(TEST.filter(t=>t.t==='tr'))}),
@@ -1318,8 +1730,12 @@ const LESSONS={
   desc:'The current lesson is introducing yourself: My name is ..., I am from + country or I am + nationality, I am a/an + job (a/an chosen by sound, e.g. an IT specialist, a university student), I work at / I study at, Nice to meet you, and questions with a question word: What / Where / How / How old / Who + am/is/are + subject (Where are you from?). Lesson 1 (am/is/are) is already known. Mention missing capital letters for I, names, countries and nationalities in why_ar, but capitals alone never make ok false.'},
  articles:{n:3,name:'الدرس 3: a / an / the',test:TEST3,pool:()=>({mc:MC3.concat(TEST3.filter(t=>t.t==='mc')),build:BUILD3.concat(TEST3.filter(t=>t.t==='build')),fix:FIX3.concat(TEST3.filter(t=>t.t==='fix')),tr:TR3.concat(TEST3.filter(t=>t.t==='tr'))}),
   tintro:'<p>11 سؤالًا: عشرة تُصحَّح فورًا، والأخير تكتب فيه عن هاتفك أو حاسوبك. لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 8 من 10 على الأقل، ونجاحًا في مهمة الكتابة.</p>',
-  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 4، الملكية my / your / his / her. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
-  desc:'The current lesson is articles: a/an for one countable thing mentioned for the first time and for jobs (chosen by sound), the for things the listener knows (mentioned before, unique like the sun or the internet, or clear from the place like the office), and no article for general plurals and uncountables (Computers are expensive. Information is important.), names, languages, most countries (Iraq, Jordan; but the UAE, the USA, the UK) and fixed phrases (at home, at work). Lessons 1 and 2 are known. Ignore capital letters.'}
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الدرس 4، الملكية.</p><a class="btn" href="#lesson-poss">افتح الدرس 4</a>',
+  desc:'The current lesson is articles: a/an for one countable thing mentioned for the first time and for jobs (chosen by sound), the for things the listener knows (mentioned before, unique like the sun or the internet, or clear from the place like the office), and no article for general plurals and uncountables (Computers are expensive. Information is important.), names, languages, most countries (Iraq, Jordan; but the UAE, the USA, the UK) and fixed phrases (at home, at work). Lessons 1 and 2 are known. Ignore capital letters.'},
+ poss:{n:4,name:'الدرس 4: الملكية',steps:STEPS4,convoStep:8,test:TEST4,pool:()=>({mc:MC4.concat(QC1,EX4A),build:BUILD4,fix:FIX4.concat(XF4),tr:TR4}),
+  tintro:'<p>13 سؤالًا: 12 تُصحَّح فورًا، والأخير تصف فيه صورة عائلة: لمن كل شيء؟ لن ترى أي إجابة قبل أن تحاول، ولا توجد محاولة ثانية داخل الاختبار.</p><p class="note">للإتقان تحتاج 80% على الأقل (10 من 12)، ونجاحًا في مهمة الكتابة.</p>',
+  next:'<p class="why" style="margin-top:8px">الخطوة التالية في خطتك: الوحدة 5، There is / There are. اطلب من Claude بناءها، وسيقرأ سجلّك ليركّز على أخطائك.</p>',
+  desc:'The current lesson is possessives: my/your/his/her/its/our/their before a noun (the owner decides: his for a man, her for a woman, its for things and unknown animals, their for groups), \'s for people (Sara\'s laptop, my brother\'s car) instead of "the car of my brother", plural owners (my parents\' car), Whose ...? and mine/yours/his/hers/ours/theirs without a noun, no the with possessives, its vs it\'s, their/there/they\'re, whose/who\'s, and no repeated subject (My brother is a doctor, not My brother he is). Lessons 1 to 3 are known. Ignore capital letters.'}
 };
 
 /* ---------- progress state ---------- */
@@ -1398,6 +1814,22 @@ function diag(ans,ok,hint){const n=norm(ans),a=n.split(' '),e=norm(ok[0]).split(
  const ea=e.filter(x=>BE.includes(x)),aa=a.filter(x=>BE.includes(x));
  if(ea.length&&!aa.length)return 'drop-be';
  if(ea.length&&aa.length&&aa[0]!==ea[0])return 'agreement';
+ {const POS=['my','your','his','her','its','our','their'],PRO=['mine','yours','hers','ours','theirs'],PRN=['he','she','it','they','i','we','you','him','me','them','us'],A=a.join(' '),E=e.join(' ');
+  if(a.some((w,i)=>w==='the'&&POS.includes(a[i+1])))return 'the-poss';
+  if((E.includes('they are')&&(a.includes('their')||a.includes('there')))||(e.includes('their')&&(a.includes('there')||A.includes('they are')))||(e.includes('whose')&&A.includes('who is')))return 'homophone';
+  if(e.includes('its')&&A.includes('it is')&&!E.includes('it is'))return 'its-its';
+  if(E.includes('it is')&&a.includes('its')&&!e.includes('its'))return 'its-its';
+  const sw=e.filter(w=>/'s?$/.test(w)&&w.length>2);
+  if(sw.length&&a.includes('of')&&!e.includes('of'))return 'poss-of';
+  if(sw.some(w=>a.includes(w.replace(/'s?$/,''))&&!a.includes(w)))return 'poss-s';
+  if(PRO.some(w=>e.includes(w))&&POS.some(w=>a.includes(w)&&!e.includes(w)))return 'mine';
+  if(e.includes('its')&&(a.includes('her')||a.includes('his'))&&!e.includes('her')&&!e.includes('his'))return 'its-thing';
+  const pe=e.filter(w=>POS.includes(w)),pa=a.filter(w=>POS.includes(w));
+  if(pe.length&&pa.length<pe.length&&a.some(w=>PRN.includes(w)&&!e.includes(w)))return 'pron-poss';
+  if(pe.length&&a.slice().sort().join()===e.slice().sort().join()&&a.join()!==e.join()&&!BE.includes(e[0])&&!WH.includes(e[0]))return 'poss-order';
+  if(pe.length&&pa.length&&pa.join()!==pe.join())return 'poss-choice';
+  const xp=a.filter(w=>['he','she','it','they'].includes(w)).length>e.filter(w=>['he','she','it','they'].includes(w)).length;
+  if(xp&&a.filter(w=>!(['he','she','it','they'].includes(w)&&!e.includes(w))).join(' ')===E)return 'resumptive';}
  const CN=COUNTRIES.map(c=>c[0].toLowerCase().replace(/^the /,''));
  if(a.some((w,i)=>BE.includes(w)&&CN.includes(a[i+1]))&&!a.includes('from'))return 'nationality';
  const CN2=COUNTRIES.filter(c=>!/^the /.test(c[0])).map(c=>c[0].toLowerCase());
@@ -1441,6 +1873,13 @@ function localArt(ans){const ss=sents(ans),t=String(ans);
  const ck=[['3 جمل',ss.length>=3],['a / an أول مرة',hasA],['the للشيء المعروف',hasThe],['a أم an بالصوت',!badAA.length],['بلا the مع البلد والكلام العام',!theCountry&&!genThe],['بلا a مع الجمع وما لا يُعد',!plA&&!unc]];
  return {ok,tag:theCountry?'country-the':genThe?'general-the':unc?'uncountable':plA?'plural-a':(badAA.length||!hasA)?'article':!hasThe?'second-mention':'other',
   msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')+(badAA.length?' · راجع: <span class="en">'+badAA.map(m=>esc(m[0])).join(', ')+'</span>':'')}}
+function localPoss(ans){const ss=sents(ans),t=String(ans);
+ const hasPos=/\b(my|your|his|her|its|our|their)\s+[A-Za-z]+/i.test(t),hasS=/\b[A-Za-z]+'s?\s+[A-Za-z]+/i.test(t.replace(/\b(it|he|she|that|what|who|there|where|here|let)'s\b/gi,'').replace(/\b[A-Za-z]+'(m|re|ve|ll|d|t)\b/gi,''));
+ const theP=/\bthe\s+(my|your|his|her|its|our|their)\b/i.test(t),ofP=/\bthe\s+[A-Za-z]+\s+of\s+(my|your|his|her|our|their|[A-Z][a-z]+)\b/.test(t);
+ const itsErr=/\bit's\s+(name|color|colour|screen|design|price|size|battery|door|ball|bowl|users|keyboard)\b/i.test(t),res=/\b(my|your|his|her|our|their)\s+[A-Za-z]+\s+(he|she|they)\s+(is|are)\b/i.test(t),mineErr=/\b(is|are|'s)\s+(my|your|her|our|their)\s*[.!?]/i.test(t);
+ const ok=ss.length>=3&&hasPos&&hasS&&!theP&&!ofP&&!itsErr&&!res&&!mineErr;
+ const ck=[['3 جمل على الأقل',ss.length>=3],['كلمة ملكية قبل الاسم',hasPos],["'s مرة واحدة",hasS],['بلا the مع my',!theP],["'s بدل of مع الأشخاص",!ofP],['its بلا فاصلة علوية',!itsErr],['بلا تكرار الفاعل',!res],['mine إذا لم يأتِ اسم',!mineErr]];
+ return {ok,tag:theP?'the-poss':ofP?'poss-of':itsErr?'its-its':res?'resumptive':mineErr?'mine':!hasS?'poss-s':'poss-choice',msg:'تحقق محلي مبسّط (لا يرى المعنى): '+ck.map(c=>(c[1]?'✓ ':'✗ ')+c[0]).join(' · ')}}
 /* ---------- generic exercise engine ---------- */
 const blank=q=>esc(q).replace('___','<span class="blank">___</span>');
 function show(el,cls,html){el.className='fb '+cls;el.innerHTML=html}
@@ -1450,7 +1889,7 @@ function mountItem(box,it,mode,done,u){
  const fin=(ok,tag,ans)=>{if(!first)return;first=false;record(ok,tag,ans,it,u);done&&done({ok,tag,ans,k:it.k})};
  const answerHTML=()=>`<span class="en">${g(it.d)}</span>`;
  if(it.t==='mc'){
-  box.innerHTML=`<p class="q en">${blank(it.q)}</p><div class="opts">${it.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  box.innerHTML=`${it.img?`<div class="scene" style="max-width:320px">${it.img}</div>`:''}<p class="q en">${blank(it.q)}</p><div class="opts">${it.o.map((o,i)=>`<button type="button" class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
   const fb=$('.fb',box);
   $$('.opt',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===it.a;b.classList.add(ok?'right':'wrong');fin(ok,it.tag,it.o[i]);
    if(ok){$$('.opt',box).forEach(x=>x.disabled=true);show(fb,'ok','صحيح. '+esc(it.why||WHY_BE[it.o[it.a]]||''))}
@@ -1465,9 +1904,36 @@ function mountItem(box,it,mode,done,u){
    if(b.classList.contains('ml')){$$('.ml',box).forEach(x=>x.classList.remove('sel'));sel=b;b.classList.add('sel');return}
    if(!sel){show(fb,'info','اضغط سؤالًا من العمود الأول أولًا.');return}
    if(b.dataset.m===sel.dataset.m){[sel,b].forEach(x=>{x.disabled=true;x.classList.remove('sel');x.classList.add('right')});sel=null;
-    if(!$$('.ml:not(:disabled)',box).length){if(first){first=false;done&&done({ok:errs===0,tag:'wh-word'})}show(fb,errs?'info':'ok',errs?`أكملت التوصيل مع ${errs} ${errs===1?'خطأ':'أخطاء'}. راجع معنى كلمات السؤال.`:'ممتاز! وصلت كل الأسئلة بأجوبتها.')}
+    if(!$$('.ml:not(:disabled)',box).length){if(first){first=false;done&&done({ok:errs===0,tag:it.tag||'wh-word'})}show(fb,errs?'info':'ok',errs?`أكملت التوصيل مع ${errs} ${errs===1?'خطأ':'أخطاء'}. ${it.tip||'راجع معنى كلمات السؤال.'}`:'ممتاز! وصلت كل الأسئلة بأجوبتها.')}
     else show(fb,'ok','صحيح.')}
-   else{errs++;const q=sel.dataset.m;if(!miss.has(q)){miss.add(q);record(false,'wh-word',b.textContent,{q:sel.textContent},u)}b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);show(fb,'bad','ليس جواب هذا السؤال. انظر إلى كلمة السؤال: ماذا تطلب؟')}};
+   else{errs++;const q=sel.dataset.m;if(!miss.has(q)){miss.add(q);record(false,it.tag||'wh-word',b.textContent,{q:sel.textContent},u)}b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);show(fb,'bad',it.wrong||'ليس جواب هذا السؤال. انظر إلى كلمة السؤال: ماذا تطلب؟')}};
+ }
+ else if(it.t==='listen'){
+  if(!(tts||hasSS)){mountItem(box,Object.assign({},it,{t:'tr'}),mode,done,u);return}
+  box.innerHTML=`<p class="hint">اسمع الجملة، ثم اكتبها كما تسمعها.${it.note?' '+esc(it.note):''}</p><div class="row">${spkBtn(it.en,' استمع')}<button type="button" class="ghost spk" data-say="${esc(it.en)}" data-rate=".7">${ICON.spk} ببطء</button></div>
+  <div class="row" style="margin-top:8px"><input type="text" class="en" id="${id}-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ما سمعته" placeholder="Type what you hear…" style="flex:1 1 240px"><button type="button" class="chk">تحقق</button></div><p class="heard"></p><div class="fb" aria-live="polite"></div>`;
+  const inp=$('input',box),fb=$('.fb',box),hd=$('.heard',box);let over=false;
+  const check=()=>{const ans=inp.value.trim();if(!ans||over)return;
+   if(it.ok.some(o=>norm(o)===norm(ans))){fin(true,'',ans);over=true;inp.disabled=true;$('.chk',box).disabled=true;show(fb,'ok','صحيح! سمعت الجملة وكتبتها كما هي.');return}
+   const tag=diag(ans,it.ok,it.tag);fin(false,tag,ans);const got=new Set(norm(ans).split(' '));
+   hd.innerHTML=norm(it.ok[0]).split(' ').map(w=>`<span class="${got.has(w)?'hit':'miss'}">${esc(w)}</span>`).join(' ');
+   show(fb,'bad',`<b>${TAGS[tag].n}.</b> ${TAGS[tag].c}${mode==='test'?'':' استمع مرة أخرى وجرّب.'}`);
+   if(mode==='test'){over=true;inp.disabled=true;$('.chk',box).disabled=true;fb.insertAdjacentHTML('beforeend',`<br>الجملة: <span class="en">${esc(it.en)}</span>`)}};
+  $('.chk',box).onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+ }
+ else if(it.t==='hunt'){
+  const W2=[];it.text.split(/(\{\{.+?\}\})/).forEach(seg=>{const m=seg.match(/^\{\{(.+?)=>(.*?)::(.+?)::(.+?)\}\}$/);if(m)W2.push({w:m[1],fix:m[2],tag:m[3],r:m[4],err:1});else seg.split(/\s+/).filter(Boolean).forEach(w=>W2.push({w}))});
+  const nE=W2.filter(w=>w.err).length;
+  box.innerHTML=`<p class="hint">${esc(it.ar||'')} اضغط كل كلمة تراها خاطئة، ثم اضغط «تحقق». <b>في الفقرة ${nE} أخطاء.</b></p><div class="hunt en">${W2.map((w,i)=>`<button type="button" class="hw" data-i="${i}">${esc(w.w)}</button>`).join(' ')}</div><div class="row" style="margin-top:10px"><button type="button" class="chk">تحقق</button></div><div class="fb" aria-live="polite"></div>`;
+  const fb=$('.fb',box);let over=false;
+  $('.hunt',box).onclick=e=>{const b=e.target.closest('.hw');if(!b||over)return;b.classList.toggle('sel')};
+  $('.chk',box).onclick=()=>{if(over)return;const sel=new Set($$('.hw.sel',box).map(b=>+b.dataset.i));if(!sel.size){show(fb,'info','اضغط الكلمات الخاطئة أولًا.');return}
+   over=true;let found=0,extra=0;const missed=[];
+   $$('.hw',box).forEach(b=>{const i=+b.dataset.i,w=W2[i];b.disabled=true;if(w.err&&sel.has(i)){found++;b.classList.add('ok')}else if(w.err){missed.push(w);b.classList.add('miss')}else if(sel.has(i)){extra++;b.classList.add('extra')}});
+   missed.forEach(w=>record(false,w.tag,w.w,{q:'hunt'},u));
+   if(first){first=false;done&&done({ok:!missed.length&&!extra,tag:missed.length?missed[0].tag:'other',k:it.k})}
+   const lst=`<ul>${W2.filter(w=>w.err).map(w=>`<li><span class="en strike">${esc(w.w)}</span> ← ${w.fix?`<b class="en">${esc(w.fix)}</b>`:'احذفها'}: ${esc(w.r)}</li>`).join('')}</ul>`;
+   show(fb,!missed.length&&!extra?'ok':'bad',`وجدت ${found} من ${nE}${extra?`، واخترت ${extra} ${extra===1?'كلمة صحيحة':'كلمات صحيحة'} بالخطأ`:''}.${lst}`)};
  }
  else if(it.t==='cloze'){
   const B=it.parts.filter(p=>typeof p!=='string');let n=0;
@@ -1499,11 +1965,11 @@ function mountItem(box,it,mode,done,u){
  }
  else if(it.t==='fix'||it.t==='tr'){
   const isTr=it.t==='tr';
-  box.innerHTML=`${isTr?`<p class="hint bigh">${esc(it.ar)}</p>`:`<p class="q"><span class="lab">صحّح الجملة:</span> <span class="en strike" style="font-size:21px">${esc(it.bad)}</span></p>`}
+  box.innerHTML=`${isTr?`<p class="hint bigh">${esc(it.ar)}</p>`:`<p class="q"><span class="lab">${it.lab||'صحّح الجملة:'}</span> <span class="en ${it.lab?'':'strike'}" style="font-size:21px">${esc(it.bad)}</span></p>`}
   <div class="row"><input type="text" class="en" id="${id}-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${isTr?'ترجمتك بالإنجليزية':'الجملة الصحيحة'}" placeholder="${isTr?'Write in English…':'Write the correct sentence…'}" style="flex:1 1 240px"><button type="button" class="chk">تحقق</button></div>
   <div class="fb" aria-live="polite"></div><div class="row" style="margin-top:8px"><button type="button" class="ghost reveal" hidden>أظهر الإجابة</button><button type="button" class="ghost needai ask" hidden>اسأل Claude عن إجابتي</button></div><div class="ai-out" hidden></div>`;
   const inp=$('input',box),fb=$('.fb',box),out=$('.ai-out',box),rev=$('.reveal',box),ask=$('.ask',box);let tagged=null,done2=false;
-  const task=isTr?`Translate into English: "${it.ar}"`:`Correct this sentence: "${it.bad}"`,extra=`A model answer is "${plain(it.d)}". Accept other correct, natural answers.`;
+  const task=it.task||(isTr?`Translate into English: "${it.ar}"`:`Correct this sentence: "${it.bad}"`),extra=`A model answer is "${plain(it.d)}". Accept other correct, natural answers.`;
   const good=()=>{done2=true;inp.disabled=true;$('.chk',box).disabled=true;rev.hidden=true;ask.hidden=true;show(fb,'ok','صحيح! '+answerHTML()+' '+spkBtn(plain(it.d)))};
   const lockTest=()=>{done2=true;inp.disabled=true;$('.chk',box).disabled=true;fb.insertAdjacentHTML('beforeend',`<br>الصحيح: ${answerHTML()}`)};
   const check=async()=>{const ans=inp.value.trim();if(!ans||done2)return;
@@ -1567,6 +2033,20 @@ function mountLR(el,data){const p=el.id;
   dict.start().catch(err=>{const r=$('#'+p+'-r'+i);dT=null;if(err&&err.code==='not_granted')document.body.classList.remove('mic');r.textContent='لم يبدأ الاستماع. يمكنك المحاولة لاحقًا أو التدرّب بصوت عالٍ دون تسجيل.'})})}
 function mountCtx(el,data){el.innerHTML=data.map(c=>`<div class="card"><h3>${c.h}</h3>${c.l.map(l=>`<div class="line">${spkBtn(plain(l[0]))}<div><span class="en">${g(l[0])}</span><span class="tr">${esc(l[1])}</span></div></div>`).join('')}</div>`).join('')}
 function mountPats(el,data){el.innerHTML=data.map(p=>`<div class="pat"><span class="pl">${p.n}</span><div class="sent">${p.f.map((f,i)=>(i?'<span class="plus">+</span>':'')+`<span class="chip ${f[1]}">${esc(f[0])}</span>`).join('')}</div><p class="ex en">${g(p.ex)} ${spkBtn(plain(p.ex))}</p><p class="note" style="margin:0">${p.ar}</p></div>`).join('')}
+function sayAll(texts){if(tts){tts.speak(texts.map(t=>({text:t,language:'en'}))).catch(()=>{});return}
+ if(hasSS){try{speechSynthesis.cancel();texts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)})}catch(e){}}}
+function mountExplorer(el,data){let cur=0;
+ el.innerHTML=`<div class="row xtabs">${data.map((c,i)=>`<button type="button" class="sm ${i?'ghost':''}" data-x="${i}">${c.h} <span class="note" style="color:inherit">(${c.l.length})</span></button>`).join('')}<button type="button" class="ghost sm spk xall">${ICON.spk} اسمع الكل</button></div><div class="card xbody"></div>`;
+ const draw=()=>{const c=data[cur];$('.xbody',el).innerHTML=(c.n?`<p class="note">${c.n}</p>`:'')+c.l.map(l=>`<div class="line">${spkBtn(plain(l[0]))}<div><span class="en">${g(l[0])}</span><span class="tr">${esc(l[1])}</span></div></div>`).join('');$$('[data-x]',el).forEach(b=>b.classList.toggle('ghost',+b.dataset.x!==cur))};
+ el.onclick=e=>{const b=e.target.closest('[data-x]');if(b){cur=+b.dataset.x;draw();return}if(e.target.closest('.xall'))sayAll(data[cur].l.map(l=>plain(l[0])))};draw()}
+function mountGen(el,u,bank){let round=0,lv=0;
+ el.innerHTML=`<div class="row"><span class="lab" style="margin:0">المستوى:</span>${['مختلط','سهل','متوسط','صعب'].map((n,i)=>`<button type="button" class="sm ${i?'ghost':''}" data-lv="${i}">${n}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button type="button" class="big genGo">جولة جديدة: 8 أسئلة</button><span class="note genInfo"></span></div><div class="genBox"></div><p class="fb genMsg" aria-live="polite"></p>`;
+ el.onclick=e=>{const b=e.target.closest('[data-lv]');if(b){lv=+b.dataset.lv;$$('[data-lv]',el).forEach(x=>x.classList.toggle('ghost',x!==b))}};
+ $('.genInfo',el).textContent=`في بنك الأسئلة ${bank.length} سؤالًا، وكل جولة تختار 8 منها عشوائيًا.`;
+ const msg=$('.genMsg',el);$('.genGo',el).onclick=()=>{round++;const pool=bank.filter(b=>!lv||b.lv===lv),pick=shuffle(pool).slice(0,8).map(b=>b.it),id=el.id+'-r'+round;
+  $('.genBox',el).innerHTML=`<div class="items" id="${id}" style="margin-top:12px"></div>`;msg.className='fb genMsg';msg.textContent='';let n=0,ok=0;
+  list('#'+id,pick,'practice',u,r=>{n++;if(r.ok)ok++;if(n===pick.length)show(msg,ok>=6?'ok':'bad',`أجبت ${ok} من ${pick.length} من أول محاولة. `+(ok>=7?'ممتاز، جرّب مستوى أصعب.':ok>=5?'جيد، جولة أخرى بنفس المستوى ستثبّت القاعدة.':'جرّب مستوى أسهل، أو ارجع إلى خطوة «القاعدة».'))});
+  $('#'+id).scrollIntoView({block:'start'})}}
 const CARDSETS=[];
 function mountCards(el,data){CARDSETS.push({el,data});
  el.innerHTML=data.map((v,i)=>`<div class="fc" data-i="${i}"><div class="fci" role="button" tabindex="0" aria-label="بطاقة ${esc(v[0])}، اضغط لقلبها" data-fc="1"><div class="face front"><span class="w en">${esc(v[0])}</span><span class="x en">${esc(v[2])}</span></div><div class="face back"><span class="w">${esc(v[1])}</span><span class="x en">${esc(v[2])}</span></div></div><div class="fcb">${spkBtn(v[2])}<button type="button" class="ghost" data-know="${i}">أعرفها</button></div></div>`).join('');
@@ -1727,16 +2207,53 @@ function buildArticles(){
  mountCards($('#ar-cards'),VOC3);
 }
 
+/* ---------- lesson 4 build ---------- */
+function buildPoss(){
+ $('#po-pic').innerHTML=`<svg viewBox="0 0 240 210" role="img" aria-label="هدى بجانب جيتارها">${person(80,200,1.6,HUDA)}${guitar(150,196,1.5)}</svg><div class="bubble"><p class="who">Omar</p><div class="sent">${chips('This^s is^v my^fx sister.')}</div><div class="sent">${chips("Huda +'s^fx guitar^s is^v new^adj.")}</div><div class="sent">${chips('Her^fx guitar^s is^v red^adj.')}</div>${spkBtn("This is my sister. Huda's guitar is new. Her guitar is red.")}</div>`;
+ warmUp('#po-warm','#po-warmMsg',WARM4,WARM4U);
+ // transformer
+ let ti=0,ts=0;const tx=()=>{const x=TX4[ti];
+  $('#po-tx').innerHTML=`<div class="xrow"><span class="lab">العربية</span><span class="chip" style="direction:rtl">${x.ar}</span></div>`+(ts>=1?`<div class="xrow ${reduce?'':'pop'}"><span class="lab">نفصل الضمير</span><span class="chip" style="direction:rtl">${x.n}</span><span class="plus">+</span><span class="chip fx" style="direction:rtl">${x.sf}</span></div>`:'')+(ts>=2?`<div class="xrow ${reduce?'':'pop'}"><span class="lab">بالإنجليزية</span><span class="sent" style="min-height:0"><span class="chip fx">${x.p}</span><span class="chip">${x.e}</span></span></div>`:'');
+  $('#txNote').textContent=ts===0?'في العربية الملكية جزء من الكلمة نفسها. اضغط «حوّل».':ts===1?`الضمير «${x.sf}» ذيل ملتصق بآخر الاسم.`:`«${x.sf}» صار ${x.p}: كلمة مستقلة تأتي قبل الاسم.`;
+  $('#txSay').dataset.say=x.p+' '+x.e;$('#txGo').disabled=ts>=2};
+ $('#txGo').onclick=()=>{ts=Math.min(2,ts+1);tx();if(ts===2)say(TX4[ti].p+' '+TX4[ti].e)};$('#txNext').onclick=()=>{ti=(ti+1)%TX4.length;ts=0;tx()};tx();
+ $('#po-map').innerHTML=MAP4.map(m=>`<div class="card"><span class="chip fx">${m[0]}</span><span class="ar2">${m[1]}</span><span class="note" style="margin:0">${m[2]}</span></div>`).join('');
+ // family scene
+ $('#po-fam').innerHTML=SCENE4;
+ $('#po-objs').innerHTML=Object.entries(FAM).map(([k,v])=>`<button type="button" class="sm ghost" data-ob="${k}">${v[0]}</button>`).join('');
+ const own=k=>{$$('#po-fam .ring').forEach(r=>r.setAttribute('class','ring'+(r.getAttribute('data-o')===k?' on':'')));$$('#po-objs [data-ob]').forEach(b=>b.classList.toggle('ghost',b.dataset.ob!==k));
+  $('#po-own').innerHTML=FAM[k][1].map(r=>`<div class="orow"><span class="lab" style="margin:0">${r[0]}</span><div class="sent">${chips(r[1])}</div>${spkBtn(plain(r[1]))}</div>`).join('')};
+ $('#po-objs').onclick=e=>{const b=e.target.closest('[data-ob]');if(b)own(b.dataset.ob)};own('laptop');
+ // rules
+ $('#po-pron').innerHTML=PRON4.map(x=>`<div><span>${x[0]} → <b>${x[1]}</b> ${x[2]}</span>${spkBtn(x[1]+' '+x[2])}</div>`).join('');
+ mountPats($('#po-pats'),PATS4);
+ list('#po-qc1',QC1,'practice','poss');
+ $('#po-sb').innerHTML=SB4.map(b=>`<div class="card"><b class="en" style="font-size:22px">${b[0]}</b><span class="note" style="margin:0">${b[1]}</span><span class="en">${b[2].map(esc).join(' · ')}</span><div>${spkBtn(b[2].join(', '))}</div></div>`).join('');
+ $('#po-mine').innerHTML=MINE4.map(x=>`<div><span>${x[0]} → <b>${x[1]}</b></span>${spkBtn(`It's ${x[1]}.`)}</div>`).join('');
+ $('#po-whose').innerHTML=WHOSE4.map(l=>`<div class="line">${spkBtn(plain(l))}<div><span class="en">${g(l)}</span></div></div>`).join('');
+ list('#po-qc2',QC2,'practice','poss');
+ // examples, errors, practice
+ mountExplorer($('#po-ex'),CTX4);mountLR($('#po-lr'),LR4);mountErrs($('#po-errs'),ERRS4);
+ list('#po-hunt',HUNT4,'practice','poss');
+ list('#po-mc',MC4,'practice','poss');list('#po-match',MATCH4,'practice','poss');list('#po-build',BUILD4,'practice','poss');list('#po-fix',FIX4,'practice','poss');list('#po-xf',XF4,'practice','poss');list('#po-listen',LISTEN4,'practice','poss');list('#po-tr',TR4,'practice','poss');list('#po-trar',TREN4,'practice','poss');
+ mountConvo($('#po-convo'),CONVO4,LINA,'poss');
+ $('#po-hat').innerHTML=HAT;
+ $('#po-cheat').innerHTML=CHEAT4.map(c=>`<div class="card"><p class="lab">${c[0]}</p><p style="margin:0 0 4px">${esc(c[1])}</p><p class="en" style="margin:0">${esc(c[2])}</p></div>`).join('');
+ mountCards($('#po-cards'),VOC4);
+ mountGen($('#po-gen'),'poss',BANK4);
+}
+
 /* ---------- lesson navigation and tests ---------- */
-const LS={be:{step:0},intro:{step:0},articles:{step:0}};
+const LS={be:{step:0},intro:{step:0},articles:{step:0},poss:{step:0}};
 const lroot=l=>$('#v-lesson-'+l);
+const stepsOf=l=>(LESSONS[l]&&LESSONS[l].steps)||STEPS;
 function renderStepper(l){const r=lroot(l),seen=P.steps[l]||[],st=LS[l].step;
- $('.stepper',r).innerHTML=STEPS.map((n,i)=>`<button type="button" role="tab" aria-selected="${i===st}" class="${seen[i]?'seen':''}" data-go="${i}">${n}</button>`).join('');
- $('.lbar',r).style.width=(seen.filter(Boolean).length*10)+'%'}
-function go(l,i,scroll=true){const r=lroot(l),s=LS[l];s.step=Math.max(0,Math.min(9,i));$$('.step',r).forEach(x=>x.hidden=+x.dataset.s!==s.step);
+ $('.stepper',r).innerHTML=stepsOf(l).map((n,i)=>`<button type="button" role="tab" aria-selected="${i===st}" class="${seen[i]?'seen':''}" data-go="${i}">${n}</button>`).join('');
+ $('.lbar',r).style.width=(seen.filter(Boolean).length/stepsOf(l).length*100)+'%'}
+function go(l,i,scroll=true){const r=lroot(l),s=LS[l];const N=stepsOf(l).length;s.step=Math.max(0,Math.min(N-1,i));$$('.step',r).forEach(x=>x.hidden=+x.dataset.s!==s.step);
  P.steps[l]=P.steps[l]||[];if(!P.steps[l][s.step]){P.steps[l][s.step]=1;P.units[l]=P.units[l]||{status:'learning'};if(P.units[l].status==='now')P.units[l].status='learning';save()}
- if(s.step===7&&CONV[l]&&CONV[l].idle())CONV[l].start();
- renderStepper(l);$('.prev',r).disabled=s.step===0;$('.next',r).textContent=s.step===9?'إلى سجلّ التقدّم':'التالي: '+STEPS[s.step+1];
+ if(s.step===((LESSONS[l]&&LESSONS[l].convoStep)||7)&&CONV[l]&&CONV[l].idle())CONV[l].start();
+ renderStepper(l);$('.prev',r).disabled=s.step===0;$('.next',r).textContent=s.step===N-1?'إلى سجلّ التقدّم':'التالي: '+stepsOf(l)[s.step+1];
  const cur=$(`.stepper [data-go="${s.step}"]`,r);if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
  if(scroll)$('.lhead',r).scrollIntoView({block:'start'})}
 function renderTestArea(l){const r=lroot(l),A=$('.testArea',r);
@@ -1750,7 +2267,7 @@ function runQuiz(items,c){let idx=0;const res=[];
   const f=c.box.querySelector('input,textarea');if(f)f.focus({preventScroll:true})};
  c.next.onclick=()=>{if(idx<items.length-1){idx++;showQ()}else{c.bar.style.width='100%';c.done(res)}};showQ()}
 function analysis(items,res){
- const tags={},kinds={};items.forEach((it,i)=>{const r=res[i]||{ok:false,tag:'other'};const k=it.k||({mc:'اختيار',build:'ترتيب',fix:'تصحيح',tr:'ترجمة',match:'توصيل',cloze:'فقرة'}[it.t]);kinds[k]=kinds[k]||[0,0];kinds[k][1]++;if(r.ok)kinds[k][0]++;else{const t=TAGS[r.tag]?r.tag:'other';tags[t]=(tags[t]||0)+1}});
+ const tags={},kinds={};items.forEach((it,i)=>{const r=res[i]||{ok:false,tag:'other'};const k=it.k||({mc:'اختيار',build:'ترتيب',fix:'تصحيح',tr:'ترجمة',match:'توصيل',cloze:'فقرة',listen:'استماع',hunt:'صيد الأخطاء'}[it.t]);kinds[k]=kinds[k]||[0,0];kinds[k][1]++;if(r.ok)kinds[k][0]++;else{const t=TAGS[r.tag]?r.tag:'other';tags[t]=(tags[t]||0)+1}});
  const tagHTML=Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([t,n])=>`<div class="card"><b>${TAGS[t].n}</b> × ${n}<p style="margin:.3em 0 0">${TAGS[t].c}</p></div>`).join(''):'<p>لا أخطاء. ممتاز.</p>';
  const kindHTML=Object.entries(kinds).map(([k,[c,t]])=>`<div class="brow"><span>${k}</span><div class="btrack"><i style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`).join('');
  return {tagHTML,kindHTML}}
@@ -1758,14 +2275,14 @@ const IV={strong:[3,7,14,30,60],normal:[1,3,7,14,30],weak:[1,2,4,7,14]};
 function lessonResult(l,res){
  const L=LESSONS[l],items=L.test,auto=items.map((it,i)=>[it,res[i]]).filter(([it])=>it.t!=='free'),score=auto.filter(([,r])=>r&&r.ok).length,total=auto.length;
  const fr=res[items.findIndex(it=>it.t==='free')],prod=!!(fr&&fr.ok);
- const pct=score/total,mastered=score>=8&&prod,status=mastered?'mastered':pct<.6?'weak':'learning';
+ const pct=score/total,mastered=pct>=.8&&prod,status=mastered?'mastered':pct<.6?'weak':'learning';
  const ivk=pct>=.9?'strong':pct>=.6?'normal':'weak',iv=IV[ivk],U=P.units[l]||{};
- P.units[l]=Object.assign(U,{status:U.status==='mastered'&&!mastered?'mastered':status,best:Math.max(score,U.best||0),prod:prod||!!U.prod});
+ P.units[l]=Object.assign(U,{status:U.status==='mastered'&&!mastered?'mastered':status,best:Math.max(score,U.best||0),bestT:total,prod:prod||!!U.prod});
  P.tests.unshift({d:today(),u:l,s:score,t:total,prod});P.tests=P.tests.slice(0,30);
  P.rev[l]={step:0,iv,next:addDays(today(),iv[0])};save();
  const {tagHTML,kindHTML}=analysis(items,res),R=$('.tRes',lroot(l));R.hidden=false;
  R.innerHTML=`<div class="res"><div class="score en">${score}/${total}</div>
- <p class="lead">${mastered?`أتقنت ${L.name}: أجبت بدقة وكتبت جملًا صحيحة وحدك.`:prod?'اقتربت من الإتقان. تحتاج 8 من 10 على الأقل.':score>=8?'إجاباتك ممتازة، لكن مهمة الكتابة لم تنجح بعد. الإتقان يعني أن تكتب وحدك بشكل صحيح.':'تحتاج تقوية قبل الانتقال. راجع الأجزاء التي أخطأت فيها ثم أعد الاختبار.'}</p>
+ <p class="lead">${mastered?`أتقنت ${L.name}: أجبت بدقة وكتبت جملًا صحيحة وحدك.`:prod?'اقتربت من الإتقان. تحتاج 80% على الأقل.':pct>=.8?'إجاباتك ممتازة، لكن مهمة الكتابة لم تنجح بعد. الإتقان يعني أن تكتب وحدك بشكل صحيح.':'تحتاج تقوية قبل الانتقال. راجع الأجزاء التي أخطأت فيها ثم أعد الاختبار.'}</p>
  <h3>حسب نوع المهارة</h3><div class="bars">${kindHTML}</div>
  <h3>أخطاؤك وأسبابها</h3><div class="errs">${tagHTML}</div>
  <h3>مراجعتك القادمة</h3><p>${fmt(P.rev[l].next)}. المواعيد كلها: بعد ${iv.join(' و')} يومًا من اليوم. ${ivk==='strong'?'نتيجتك قوية، لذلك المسافات أطول.':ivk==='weak'?'المسافات أقصر لأن المفهوم ما زال يحتاج تثبيتًا.':''}</p>
@@ -1774,7 +2291,7 @@ function lessonResult(l,res){
  $('.retest',R).onclick=()=>startTest(l)}
 function startReview(){
  const B=$('#revBox'),units=Object.keys(LESSONS).filter(l=>P.rev[l]);
- if(!units.length){$('#revLead').textContent='لا توجد مراجعة بعد.';B.innerHTML='<p class="fb info">أكمل اختبار أي درس أولًا، وسنحدد لك مواعيد المراجعة.</p><a class="btn" href="#lesson-be" data-step="9">اذهب إلى اختبار الدرس 1</a>';return}
+ if(!units.length){$('#revLead').textContent='لا توجد مراجعة بعد.';B.innerHTML='<p class="fb info">أكمل اختبار أي درس أولًا، وسنحدد لك مواعيد المراجعة.</p><a class="btn" href="#lesson-be" data-step="test">اذهب إلى اختبار الدرس 1</a>';return}
  units.sort((a,b)=>(P.rev[a].next||'9999').localeCompare(P.rev[b].next||'9999'));const u=units[0],o=Object.keys(LESSONS).find(l=>l!==u&&P.units[l]);
  const pick=(a,n)=>shuffle(a).slice(0,n),pl=LESSONS[u].pool(),mc=pick(pl.mc,2),bd=pick(pl.build,1),fx=pick(pl.fix,1),tr=pick(pl.tr,2);
  let extra={it:tr[1],u};if(o){const op=LESSONS[o].pool();extra={it:pick(op.mc.concat(op.tr),1)[0],u:o}}
@@ -1798,7 +2315,7 @@ function recommend(){
  const ks=Object.keys(LESSONS),cur=ks.find(l=>(P.units[l]||{}).status!=='mastered');let s=P.check?`نتيجتك في الفحص: ${P.check.score} من ${CHECK.length}. `:'';
  if(cur==='be')s+=(P.check&&P.check.per.be&&P.check.per.be[0]===P.check.per.be[1]?'أجبت عن أسئلة am / is / are كلها بشكل صحيح، فاذهب إلى اختبار الدرس 1 مباشرة لإثبات الإتقان. ':'ابدأ بالدرس 1 وأنهِ اختباره، فهو أساس كل ما بعده. ')+'الدروس التالية متاحة أيضًا، وكل درس يبدأ بإحماء يراجع ما قبله. ';
  else if(cur)s+=`أتقنت ما قبله. خطوتك التالية: ${LESSONS[cur].name}. `;
- else s+='أتقنت كل الدروس المتاحة. الوحدة التالية: الملكية my / your / his / her، اطلب من Claude بناءها. ';
+ else{const nu=UNITS.find(u=>!LESSONS[u.id]);s+=nu?`أتقنت كل الدروس المتاحة. الوحدة التالية: ${nu.ar}، اطلب من Claude بناءها. `:'أتقنت كل وحدات A1. '}
  const weak=UNITS.filter(u=>unitStatus(u)==='focus').map(u=>u.ar.split(':')[0]);
  if(weak.length)s+='من الفحص، نحتاج التركيز على: '+weak.join('، ')+'. ';
  if(!P.check)s+='إذا كنت تعرف بعض الوحدات، خذ فحص A1 السريع لنعلّم ما يمكنك تخطّيه.';
@@ -1807,7 +2324,7 @@ function renderMeta(){
  const curId=Object.keys(LESSONS).find(l=>(P.units[l]||{}).status!=='mastered');
  $('#units').innerHTML=UNITS.map((u,i)=>{const st=unitStatus(u),[lab,cls]=ST[st];let act='<span class="note">يُبنى بعد إتقان ما قبله</span>';
   if(LESSONS[u.id]){const ck=P.check&&P.check.per[u.id]&&P.check.per[u.id][0]===P.check.per[u.id][1];
-   act=st==='mastered'?`<a class="btn ghost" href="#lesson-${u.id}">راجع الدرس</a>`:(ck?`<a class="btn ghost" href="#lesson-${u.id}" data-step="9">اختبرني مباشرة</a> `:'')+`<a class="btn" href="#lesson-${u.id}">افتح الدرس</a>`}
+   act=st==='mastered'?`<a class="btn ghost" href="#lesson-${u.id}">راجع الدرس</a>`:(ck?`<a class="btn ghost" href="#lesson-${u.id}" data-step="test">اختبرني مباشرة</a> `:'')+`<a class="btn" href="#lesson-${u.id}">افتح الدرس</a>`}
   return `<li class="unit ${u.id===curId?'cur':''} ${st}"><span class="num">${i+1}</span><div><h3>${esc(u.ar)} <span class="badge ${cls}">${lab}</span></h3><p class="ex en">${g(u.ex)}</p></div><div class="act row">${act}</div></li>`}).join('');
  $('#recText').textContent=recommend();
  const hg=$('#heroGo');if(curId==='be'){hg.href='#lesson-be';hg.innerHTML='ابدأ الدرس 1: <span class="en">am / is / are</span>'}else if(curId){hg.href='#lesson-'+curId;hg.textContent='تابع: '+LESSONS[curId].name}else{hg.href='#progress';hg.textContent='افتح سجلّ تقدّمك'}
@@ -1846,7 +2363,7 @@ function checkDone(){const per={};let score=0;
  <h3>حسب الوحدة</h3><div class="bars">${UNITS.filter(u=>per[u.id]).map(u=>{const [c,t]=per[u.id];return `<div class="brow"><span>${esc(u.ar.split(':')[0])}</span><div class="btrack"><i class="${c<t?'w':''}" style="width:${c/t*100}%"></i></div><span>${c}/${t}</span></div>`}).join('')}</div>
  ${wrong.length?`<h3>الأسئلة التي تحتاجها</h3><div class="items">${wrong.map(([c,a])=>`<div class="item"><p class="en" style="font-size:20px;margin:0;text-align:left">${esc(c.q.replace('___','['+c.o[c.a]+']'))}</p><p class="note" style="margin:0">${a<0?'اخترت «لا أعرف»':'إجابتك: <span class="en">'+esc(c.o[a])+'</span>'}</p></div>`).join('')}</div>`:''}
  <p class="note" style="margin-top:14px">هذا الفحص يقيس التعرّف فقط. الإتقان يُثبت عندما تكتب وتتكلم وحدك، لذلك لن نعلّم أي وحدة «متقنة» من هذا الفحص.</p>
- <div class="row"><a class="btn big" href="#lesson-be"${bePass?' data-step="9"':''}>${bePass?'اختبرني في الدرس 1 مباشرة':'ابدأ الدرس 1'}</a><a class="btn ghost" href="#roadmap">عرض الخطة</a><button type="button" class="ghost" id="chkAgain">أعد الفحص</button></div></div>`;
+ <div class="row"><a class="btn big" href="#lesson-be"${bePass?' data-step="test"':''}>${bePass?'اختبرني في الدرس 1 مباشرة':'ابدأ الدرس 1'}</a><a class="btn ghost" href="#roadmap">عرض الخطة</a><button type="button" class="ghost" id="chkAgain">أعد الفحص</button></div></div>`;
  $('#chkAgain').onclick=startCheck}
 
 /* ---------- progress view ---------- */
@@ -1854,7 +2371,7 @@ const testName=u=>LESSONS[u]?'اختبار '+LESSONS[u].name:'مراجعة '+((L
 function summary(){const m=Object.entries(P.mistakes).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
  return [`Visual English path: progress summary (${today()})`,`Native language: Arabic. Current level: A1 (estimated). Started: ${P.started}.`,
  P.check?`Quick A1 check (${P.check.d}): ${P.check.score}/${CHECK.length}. Gaps: ${UNITS.filter(u=>unitStatus(u)==='focus').map(u=>u.id).join(', ')||'none'}.`:'Quick A1 check: not taken.',
- ...Object.entries(LESSONS).map(([l,L])=>{const U=P.units[l]||{};return `Lesson ${L.n} (${l}): steps seen ${(P.steps[l]||[]).filter(Boolean).length}/10; status ${U.status||'not started'}; best test ${U.best!=null?U.best+'/10':'none'}; free writing ${U.prod?'passed':'not yet passed'}; role-play ${U.convo?'passed':'not yet'}; next review ${P.rev[l]&&P.rev[l].next?P.rev[l].next:'not scheduled'}.`}),
+ ...Object.entries(LESSONS).map(([l,L])=>{const U=P.units[l]||{};return `Lesson ${L.n} (${l}): steps seen ${(P.steps[l]||[]).filter(Boolean).length}/${stepsOf(l).length}; status ${U.status||'not started'}; best test ${U.best!=null?U.best+'/'+(U.bestT||10):'none'}; free writing ${U.prod?'passed':'not yet passed'}; role-play ${U.convo?'passed':'not yet'}; next review ${P.rev[l]&&P.rev[l].next?P.rev[l].next:'not scheduled'}.`}),
  `Recurring mistakes: ${m.length?m.map(([t,n])=>t+' x'+n).join(', '):'none yet'}.`,
  `Words learned: ${P.vocab.join(', ')||'none yet'}.`,
  P.log.length?'Recent errors:\n'+P.log.slice(0,10).map(e=>`- [${e.tag}${e.u?', '+e.u:''}] "${e.ans}"`).join('\n'):'Recent errors: none.'].join('\n')}
@@ -1863,7 +2380,7 @@ function renderProgress(){
  const mastered=UNITS.filter(u=>unitStatus(u)==='mastered').length,nextRev=Object.keys(LESSONS).map(l=>P.rev[l]&&P.rev[l].next).filter(Boolean).sort()[0];
  $('#kpis').innerHTML=[['<span class="en">A1</span>','المستوى التقديري الآن'],[`${mastered}/10`,'وحدات A1 أتقنتها'],[String(P.vocab.length),'كلمات تعرفها'],[nextRev?fmt(nextRev):'—','المراجعة القادمة']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
  $('#pLessons').innerHTML=`<div class="card">${Object.entries(LESSONS).map(([l,L])=>{const U=P.units[l]||{},seen=(P.steps[l]||[]).filter(Boolean).length,st=unitStatus(UNITS.find(u=>u.id===l)),[lab,cls]=ST[st];
-  return `<div class="lrow"><div><b>${L.name}</b><br><span class="badge ${cls}">${lab}</span></div><div><div class="btrack"><i style="width:${seen*10}%"></i></div><span class="note">فتحت ${seen} من 10 أجزاء · أفضل اختبار: ${U.best!=null?U.best+'/10':'لم يُؤخذ'} · الكتابة: ${U.prod?'ناجحة':'لم تنجح بعد'}</span></div><a class="btn ghost" href="#lesson-${l}">افتح</a></div>`}).join('')}</div>`;
+  return `<div class="lrow"><div><b>${L.name}</b><br><span class="badge ${cls}">${lab}</span></div><div><div class="btrack"><i style="width:${seen/stepsOf(l).length*100}%"></i></div><span class="note">فتحت ${seen} من ${stepsOf(l).length} أجزاء · أفضل اختبار: ${U.best!=null?U.best+'/'+(U.bestT||10):'لم يُؤخذ'} · الكتابة: ${U.prod?'ناجحة':'لم تنجح بعد'}</span></div><a class="btn ghost" href="#lesson-${l}">افتح</a></div>`}).join('')}</div>`;
  $('#ladder').innerHTML=LEVELS.map((L,i)=>`<div class="rung en ${i===0?'cur':''}">${i===0?`<i style="width:${Math.max(4,mastered*10)}%"></i>`:''}${L.c}</div>`).join('');
  $('#ladderNote').textContent='أنت في A1. الانتقال إلى A2 يكون عندما تتقن وحدات A1 العشر وتنجح في مهمة تواصل حقيقية، لا بعدد الدروس.';
  const mast=UNITS.filter(u=>unitStatus(u)==='mastered').map(u=>u.ar),known=UNITS.filter(u=>unitStatus(u)==='known').map(u=>u.ar+' (نجحت في الفحص، ويحتاج إثباتًا بالاستخدام)');
@@ -1887,14 +2404,14 @@ $('#resetYes').onclick=()=>{P=fresh();save();$('#resetAsk').hidden=true;restoreV
 /* ---------- global wiring ---------- */
 let pendingStep=null;
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&s.dataset.say)say(s.dataset.say,+(s.dataset.rate||1));
- const a=e.target.closest('a[data-step]');if(a)pendingStep=+a.dataset.step});
-const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','progress','review'];let checkStarted=false;
+ const a=e.target.closest('a[data-step]');if(a)pendingStep=a.dataset.step==='test'?'test':+a.dataset.step});
+const VIEWS=['roadmap','a1-check','lesson-be','lesson-intro','lesson-articles','lesson-poss','progress','review'];let checkStarted=false;
 function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h='roadmap';
  VIEWS.forEach(v=>$('#v-'+v).hidden=v!==h);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===h?'page':'false'));
  if(h==='a1-check'&&!checkStarted){checkStarted=true;startCheck()}
  if(h==='progress')renderProgress();
  if(h==='review')startReview();
- if(h.startsWith('lesson-')){const l=h.slice(7);go(l,pendingStep!=null?pendingStep:LS[l].step,false);pendingStep=null}
+ if(h.startsWith('lesson-')){const l=h.slice(7);go(l,pendingStep==='test'?stepsOf(l).length-1:pendingStep!=null?pendingStep:LS[l].step,false);pendingStep=null}
  window.scrollTo(0,0)}
 addEventListener('hashchange',route);
 
@@ -1906,9 +2423,9 @@ function start(d){
  $('#keyEx').insertAdjacentHTML('afterend','<p class="note">في الدرسين 1 و2 تكون am / is / are فعلًا رئيسيًا (أحمر). عندما تساعد فعلًا آخر، مثل is working، تصبح فعلًا مساعدًا (أصفر). ستراه في A2.</p>');
  $$('[data-g]').forEach(el=>el.innerHTML=g(el.dataset.g));
  $$('.spk').forEach(b=>{if(!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ICON.spk)});
- audioUI();buildBe();buildIntro();buildArticles();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
+ audioUI();buildBe();buildIntro();buildArticles();buildPoss();Object.keys(LESSONS).forEach(l=>{const r=lroot(l);renderTestArea(l);
   $('.stepper',r).onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(l,+b.dataset.go)};
-  $('.prev',r).onclick=()=>go(l,LS[l].step-1);$('.next',r).onclick=()=>{if(LS[l].step===9)location.hash='progress';else go(l,LS[l].step+1)}});
+  $('.prev',r).onclick=()=>go(l,LS[l].step-1);$('.next',r).onclick=()=>{if(LS[l].step===stepsOf(l).length-1)location.hash='progress';else go(l,LS[l].step+1)}});
  renderMeta();
  if(d&&d.steps)Object.keys(LS).forEach(l=>{if(typeof d.steps[l]==='number')LS[l].step=d.steps[l]});
  route();
