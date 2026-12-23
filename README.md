@@ -26,5 +26,5 @@ Open `index.html` in any modern browser. It is a single file with no build step.
 ## Notes for this hosted version
 
 - Progress is saved in the browser you use (localStorage), so each device keeps its own record.
-- Audio uses the browser's built-in English voice.
+- Audio uses the voices of your device and browser. The page starts with the best English one it finds, and the "الصوت" button lets you pick another.
 - Claude feedback on writing and the speaking check work only in the Claude artifact version of the page. Here the page uses simpler built-in checks.

@@ -58,6 +58,21 @@ button:disabled{opacity:.45;cursor:default}
 .spk svg,.mic svg{width:20px;height:20px}
 .sm{min-height:36px;min-width:36px;padding:4px 8px;border-radius:10px}
 body.noaudio .spk{display:none}
+#voiceBtn{min-height:44px;padding:6px 14px}
+@media(max-width:350px){#voiceBtn .vl{display:none}}
+#voiceDlg{border:2px solid var(--ln);border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));max-height:min(80vh,680px);background:var(--bg);color:var(--ink)}
+#voiceDlg::backdrop{background:rgb(10 14 22/.6)}
+.vbox{padding:18px 20px 20px}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.vhead h2{margin:0}
+#voiceList{display:grid;gap:8px}
+#voiceList h3{margin:10px 0 0;font-size:17px}
+.vrow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;text-align:start;justify-content:stretch;background:transparent;color:var(--ink);border-color:var(--ln);min-height:52px;padding:8px 14px}
+.vrow svg{width:22px;height:22px}
+.vrow .vd{color:var(--mute);font-weight:500;font-size:16px}
+.vrow .vk{font-size:14.5px}
+.vrow:hover{border-color:var(--mute)}
+.vrow[aria-pressed=true]{border-color:var(--ink);background:var(--sf)}
 body:not(.ai) .needai{display:none!important}
 input[type=text],textarea,select{font-size:16px;line-height:1.5;font-family:inherit;width:100%;padding:10px 14px;border-radius:12px;border:2px solid var(--ln);background:var(--bg);color:var(--ink);min-height:48px}
 textarea{min-height:110px;resize:vertical}
@@ -427,6 +442,7 @@ details.deep[open] summary{margin-bottom:8px}
 <header class="top">
  <div class="bar">
   <a class="brand" href="#roadmap"><span class="lvl en" id="lvlBadge">A1</span><span>رحلتي في الإنجليزية</span></a>
+  <button type="button" class="ghost spk" id="voiceBtn" aria-haspopup="dialog" aria-label="صوت النطق: اختر الصوت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span class="vl">الصوت</span></button>
   <nav class="tabs" aria-label="أقسام الصفحة">
    <a href="#roadmap" data-v="roadmap">الخريطة</a>
    <a href="#a1-check" data-v="a1-check">فحص A1</a>
@@ -441,6 +457,14 @@ details.deep[open] summary{margin-bottom:8px}
   </nav>
  </div>
 </header>
+
+<dialog id="voiceDlg" aria-labelledby="voiceH">
+ <div class="vbox">
+  <div class="vhead"><h2 id="voiceH">صوت النطق</h2><button type="button" class="ghost" id="voiceX">إغلاق</button></div>
+  <p class="note" id="voiceNote" aria-live="polite"></p>
+  <div id="voiceList"></div>
+ </div>
+</dialog>
 
 <main>
 <!-- ============ ROADMAP ============ -->
@@ -3183,6 +3207,7 @@ function setSave(m){saveMode=m;const el=$('#saveState');if(!el)return;
 async function initDb(C){
  const timer=setTimeout(()=>{if(!dbOk)setSave('local')},10000);
  try{db=await C.use('db');if(!db){clearTimeout(timer);setSave('local');return}
+  loadVoice();
   const snap=await db.doc('progress/main').get();clearTimeout(timer);
   if(snap.exists){const d=snap.data();
    if((d.upd||0)>(P.upd||0)){P=Object.assign(fresh(),JSON.parse(JSON.stringify(d)));try{localStorage.setItem(KEYP,JSON.stringify(P))}catch(e){}renderMeta();Object.keys(LESSONS).forEach(renderStepper);restoreVocab();fillProfile()}
@@ -3206,10 +3231,40 @@ function prof(){const p=Object.assign({name:'',country:'Jordan',job:'software de
 
 /* ---------- audio, dictation, Claude ---------- */
 let tts=null,dict=null,sample=null;const hasSS='speechSynthesis' in window;
-function audioUI(){document.body.classList.toggle('noaudio',!(tts||hasSS))}
+/* the learner's voice: a Claude voice inside Claude, a voice of the device elsewhere */
+const KEYV='vep:voice:v1',CV=[['airy','خفيف'],['buttery','ناعم'],['glassy','صافٍ'],['rounded','ممتلئ']],VSAMPLE='Hello! My name is Lina. Do you speak English?';
+const ACC={US:'أمريكي',GB:'بريطاني',AU:'أسترالي',CA:'كندي',IE:'أيرلندي',NZ:'نيوزيلندي',IN:'هندي',ZA:'جنوب أفريقي'};
+const VW=/\b(ava|aria|jenny|emma|michelle|zira|samantha|sonia|libby|hazel|susan|karen|moira|natasha|clara|female|google us english)/i,VM=/\b(andrew|brian|guy|christopher|eric|roger|steffan|david|mark|ryan|thomas|george|daniel|william|liam|male)\b/i;
+const VJOKE=/^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|kathy|ralph|princess|bruce|agnes|vicki|victoria|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+let VP={},vTouched=false,ttsOff=false;try{VP=JSON.parse(localStorage.getItem(KEYV))||{}}catch(e){}
+const canSay=()=>!!(tts||(hasSS&&!ttsOff)),claudeVoice=()=>CV.some(v=>v[0]===VP.c)?VP.c:'airy';
+function devVoices(){if(!hasSS)return [];const seen=new Set();
+ return speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)&&!VJOKE.test(v.name)&&!seen.has(v.voiceURI)&&seen.add(v.voiceURI)).map((v,i)=>{
+  const n=v.name,r=(v.lang.split(/[-_]/)[1]||'').toUpperCase(),q=/natural|neural/i.test(n)?50:/premium/i.test(n)?45:/enhanced|siri/i.test(n)?40:/google/i.test(n)?30:/samantha|daniel|karen|moira/i.test(n)?15:/zira/i.test(n)?5:0;
+  return {v,i,r,good:q>=15,sc:q+(r==='US'?10:r==='GB'?8:3)+(/\b(ava|aria|jenny|emma)/i.test(n)?1:0),
+   n:n.replace(/^Microsoft\s+/,'').replace(/\s+Online\b/,'').replace(/\s*\(Natural\)/i,'').replace(/\s+Desktop\b/,'').replace(/\s+-\s+English.*$/,'').replace(/Multilingual/,' 2').trim(),
+   g:/female/i.test(n)||VW.test(n)?'صوت امرأة':VM.test(n.replace(/Multilingual/,''))?'صوت رجل':''}}).sort((a,b)=>b.sc-a.sc||a.i-b.i)}
+function devVoice(){const L=devVoices(),x=L.find(x=>x.v.voiceURI===VP.d)||L[0];return x?x.v:null}
+function utter(text,rate){const v=devVoice(),u=new SpeechSynthesisUtterance(text);u.lang=v?v.lang.replace('_','-'):'en-US';if(v)u.voice=v;u.rate=rate;
+ if(v&&!v.localService)u.onerror=e=>{if(!/network|failed|unavailable/.test(e.error||''))return;const f=devVoices().find(x=>x.v.localService),w=new SpeechSynthesisUtterance(text);w.lang='en-US';w.rate=rate;if(f)w.voice=f.v;speechSynthesis.speak(w)};
+ return u}
+function ttsErr(e){if(e&&e.code==='not_granted'){tts=null;ttsOff=true;audioUI();$('#voiceDlg').close()}
+ else if(e&&e.code!=='stopped'&&$('#voiceDlg').open)$('#voiceNote').textContent='لم يعمل الصوت الآن. انتظر قليلًا ثم اضغط مرة أخرى.'}
+function audioUI(){document.body.classList.toggle('noaudio',!canSay());if($('#voiceDlg').open)drawVoices()}
 function say(text,rate=1){
- if(tts){tts.speak(text,{language:'en',rate:Math.max(.7,rate)}).catch(e=>{if(e&&e.code==='not_granted'){tts=null;audioUI();say(text,rate)}});return}
- if(hasSS){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=rate;speechSynthesis.speak(u)}catch(e){}}}
+ if(tts){tts.speak(text,{language:'en',voice:claudeVoice(),rate:Math.max(.7,rate)}).catch(ttsErr);return}
+ if(canSay()){try{speechSynthesis.cancel();speechSynthesis.speak(utter(text,rate))}catch(e){}}}
+function drawVoices(){const L=tts?[]:devVoices(),cur=tts?claudeVoice():(devVoice()||{}).voiceURI,
+  row=(id,n,d)=>`<button type="button" class="vrow" data-voice="${esc(id)}" aria-pressed="${id===cur}">${ICON.spk}<span class="en vn">${esc(n)}</span><span class="vd">${esc(d)}</span><span class="vk">${id===cur?'✓ مختار':''}</span></button>`;
+ $('#voiceNote').textContent=tts?'اضغط أي صوت لتسمعه وتختاره. يُستخدم اختيارك في كل الدروس، ويُحفظ في حسابك.':!L.length?'لم يجد المتصفح أصواتًا إنجليزية يمكن الاختيار منها على هذا الجهاز. جرّب متصفحًا آخر.':'اضغط أي صوت لتسمعه وتختاره. يُستخدم اختيارك في كل الدروس، ويُحفظ في هذا الجهاز.'+(L.some(x=>x.good)?'':' هذه أصوات جهازك فقط. على الحاسوب، تجد أصواتًا أقرب إلى الطبيعية إذا فتحت الصفحة في متصفح Microsoft Edge.');
+ const grp=[['US','لهجة أمريكية'],['GB','لهجة بريطانية'],['','لهجات أخرى']].map(([r,h])=>[h,L.filter(x=>r?x.r===r:x.r!=='US'&&x.r!=='GB'),r]).filter(x=>x[1].length);
+ $('#voiceList').innerHTML=tts?CV.map(v=>row(v[0],v[0][0].toUpperCase()+v[0].slice(1),v[1])).join(''):grp.map(([h,A,r])=>`<h3>${h}</h3>`+A.map(x=>row(x.v.voiceURI,x.n,[r?'':ACC[x.r]||x.r,x.g].filter(Boolean).join(' · '))).join('')).join('')}
+function pickVoice(id){vTouched=true;if(tts)VP.c=id;else VP.d=id;try{localStorage.setItem(KEYV,JSON.stringify(VP))}catch(e){}
+ if(tts&&db)db.doc('progress/voice').set({c:id}).catch(()=>{});drawVoices();const b=$('#voiceList [aria-pressed=true]');if(b)b.focus({preventScroll:true});say(VSAMPLE)}
+async function loadVoice(){try{const s=await db.doc('progress/voice').get();if(s.exists&&!vTouched){const c=s.data().c;if(CV.some(v=>v[0]===c)){VP.c=c;if($('#voiceDlg').open)drawVoices()}}}catch(e){}}
+$('#voiceBtn').onclick=()=>{drawVoices();$('#voiceDlg').showModal()};
+$('#voiceDlg').onclick=e=>{const b=e.target.closest('[data-voice]');if(b)pickVoice(b.dataset.voice);else if(e.target===$('#voiceDlg')||e.target.closest('#voiceX'))$('#voiceDlg').close()};
+if(hasSS)try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if($('#voiceDlg').open)drawVoices()}}catch(e){}
 let dT=null,dText='';
 function setupDict(){document.body.classList.add('mic');
  dict.onFinal(({text})=>{dText+=(dText?' ':'')+text;if(dT)dT.heard.textContent=dText});
@@ -3483,7 +3538,7 @@ function mountItem(box,it,mode,done,u){
    else{errs++;const q=sel.dataset.m;if(!miss.has(q)){miss.add(q);record(false,it.tag||'wh-word',b.textContent,{q:sel.textContent},u)}b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),700);show(fb,'bad',it.wrong||'ليس جواب هذا السؤال. انظر إلى كلمة السؤال: ماذا تطلب؟')}};
  }
  else if(it.t==='listen'){
-  if(!(tts||hasSS)){mountItem(box,Object.assign({},it,{t:'tr'}),mode,done,u);return}
+  if(!canSay()){mountItem(box,Object.assign({},it,{t:'tr'}),mode,done,u);return}
   box.innerHTML=`<p class="hint">اسمع الجملة، ثم اكتبها كما تسمعها.${it.note?' '+esc(it.note):''}</p><div class="row">${spkBtn(it.en,' استمع')}<button type="button" class="ghost spk" data-say="${esc(it.en)}" data-rate=".7">${ICON.spk} ببطء</button></div>
   <div class="row" style="margin-top:8px"><input type="text" class="en" id="${id}-in" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ما سمعته" placeholder="Type what you hear…" style="flex:1 1 240px"><button type="button" class="chk">تحقق</button></div><p class="heard"></p><div class="fb" aria-live="polite"></div>`;
   const inp=$('input',box),fb=$('.fb',box),hd=$('.heard',box);let over=false;
@@ -3607,8 +3662,8 @@ function mountLR(el,data){const p=el.id;
   dict.start().catch(err=>{const r=$('#'+p+'-r'+i);dT=null;if(err&&err.code==='not_granted')document.body.classList.remove('mic');r.textContent='لم يبدأ الاستماع. يمكنك المحاولة لاحقًا أو التدرّب بصوت عالٍ دون تسجيل.'})})}
 function mountCtx(el,data){el.innerHTML=data.map(c=>`<div class="card"><h3>${c.h}</h3>${c.l.map(l=>`<div class="line">${spkBtn(plain(l[0]))}<div><span class="en">${g(l[0])}</span><span class="tr">${esc(l[1])}</span></div></div>`).join('')}</div>`).join('')}
 function mountPats(el,data){el.innerHTML=data.map(p=>`<div class="pat"><span class="pl">${p.n}</span><div class="sent">${p.f.map((f,i)=>(i?'<span class="plus">+</span>':'')+`<span class="chip ${f[1]}">${esc(f[0])}</span>`).join('')}</div><p class="ex en">${g(p.ex)} ${spkBtn(plain(p.ex))}</p><p class="note" style="margin:0">${p.ar}</p></div>`).join('')}
-function sayAll(texts){if(tts){tts.speak(texts.map(t=>({text:t,language:'en'}))).catch(()=>{});return}
- if(hasSS){try{speechSynthesis.cancel();texts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';speechSynthesis.speak(u)})}catch(e){}}}
+function sayAll(texts){if(tts){tts.speak(texts.map(t=>({text:t,language:'en',voice:claudeVoice()}))).catch(ttsErr);return}
+ if(canSay()){try{speechSynthesis.cancel();texts.forEach(t=>speechSynthesis.speak(utter(t,1)))}catch(e){}}}
 function mountExplorer(el,data){let cur=0;
  el.innerHTML=`<div class="row xtabs">${data.map((c,i)=>`<button type="button" class="sm ${i?'ghost':''}" data-x="${i}">${c.h} <span class="note" style="color:inherit">(${c.l.length})</span></button>`).join('')}<button type="button" class="ghost sm spk xall">${ICON.spk} اسمع الكل</button></div><div class="card xbody"></div>`;
  const draw=()=>{const c=data[cur];$('.xbody',el).innerHTML=(c.n?`<p class="note">${c.n}</p>`:'')+c.l.map(l=>`<div class="line">${spkBtn(plain(l[0]))}<div><span class="en">${g(l[0])}</span><span class="tr">${esc(l[1])}</span></div></div>`).join('');$$('[data-x]',el).forEach(b=>b.classList.toggle('ghost',+b.dataset.x!==cur))};
